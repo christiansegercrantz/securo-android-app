@@ -73,9 +73,11 @@ checksums (`gradle/verification-metadata.xml`):
 - **`release.yml`** runs only when a `v*` tag is pushed; ordinary commits never release.
   It runs `.github/scripts/check-release.sh`, then all of `ci.yml`, then builds the signed
   APK and publishes a GitHub Release with `securo-<tag>.apk` and its `.sha256` (GitHub adds
-  the source archives). A tag with a hyphen (`v1.1-beta1`) is a pre-release.
+  the source archives). Versions are `MAJOR.MINOR.PATCH`: `0.x` is the beta (MINOR for new
+  features, PATCH for fixes only) and is published as a pre-release, like a tag with a hyphen
+  (`v1.1.0-rc1`); `v1.0.0` is the first release out of beta.
 - **Every release** must, compared with the previous tag (the release check fails otherwise):
-  1. set `securo.versionName` (`gradle.properties`) to the tag without its `v`;
+  1. set `securo.versionName` (`gradle.properties`) to the tag without its `v` (e.g. `0.1.0` for `v0.1.0`);
   2. raise `securo.versionCode` (`gradle.properties`);
   3. raise the database `version` in `SecuroDatabase.kt` and commit its exported
      `app-database/schemas/.../<version>.json`. Users' local caches are rebuilt on update

@@ -112,7 +112,7 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
             when {
                 uiState.isLoading -> ShimmerLines(Modifier.fillMaxWidth(), lines = 4)
                 uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry, modifier = Modifier.fillMaxWidth())
-                uiState.unsupported -> Note(R.string.feature_assets_ui_performance_load_error)
+                uiState.unsupported -> Note(R.string.feature_assets_ui_performance_unsupported)
                 else -> Results(uiState, palette, actions)
             }
             Methodology(uiState.method)
@@ -143,7 +143,7 @@ private fun WidePerformance(uiState: PerformanceUiState, palette: List<Color>, a
                     uiState.result != null -> ReturnCard(uiState, palette)
                     uiState.isLoading -> ShimmerCards(Modifier.fillMaxWidth(), heights = listOf(dims.skeleton.chartCard))
                     uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry, modifier = Modifier.fillMaxWidth())
-                    uiState.unsupported -> Note(R.string.feature_assets_ui_performance_load_error)
+                    uiState.unsupported -> Note(R.string.feature_assets_ui_performance_unsupported)
                 }
                 Methodology(uiState.method)
             }

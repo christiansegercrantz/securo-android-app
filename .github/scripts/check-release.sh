@@ -29,7 +29,8 @@ version_name=$(gradle_property "$TAG" securo.versionName)
 version_code=$(gradle_property "$TAG" securo.versionCode)
 database=$(db_version "$TAG")
 
-[[ -n "$version_name" ]] || fail "securo.versionName is missing from gradle.properties."
+[[ "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] ||
+    fail "securo.versionName is missing or isn't MAJOR.MINOR.PATCH (like 0.1.0) in gradle.properties."
 [[ "$version_code" =~ ^[0-9]+$ ]] || fail "securo.versionCode is missing or not a number in gradle.properties."
 [[ "$database" =~ ^[0-9]+$ ]] || fail "Could not read the database version from $DB_FILE."
 

@@ -80,6 +80,10 @@ checksums (`gradle/verification-metadata.xml`):
   3. raise the database `version` in `SecuroDatabase.kt` and commit its exported
      `app-database/schemas/.../<version>.json`. Users' local caches are rebuilt on update
      (`fallbackToDestructiveMigration`); changes not synced yet are lost.
+  4. set `securo.supportedServer` (`gradle.properties`) to the newest Securo release whose
+     changes the app has (e.g. `0.26`), and keep `securo.minimumServer` (`0.14.5`) the oldest one
+     the main screens work with. Preferences › About shows the range, since Securo's API doesn't
+     report its version yet; the release check fails if either is missing or malformed.
 - **Signing** reads `local.properties` first, then `SECURO_SIGNING_STOREFILE`,
   `_STOREPASSWORD`, `_KEYALIAS` and `_KEYPASSWORD`. In CI they come from the `release`
   environment's secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`);

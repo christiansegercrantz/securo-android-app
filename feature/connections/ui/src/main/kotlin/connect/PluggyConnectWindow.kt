@@ -2,6 +2,7 @@ package com.usesecuro.feature.connections.ui.connect
 
 import android.annotation.SuppressLint
 import android.content.pm.ApplicationInfo
+import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -54,6 +55,10 @@ internal fun PluggyConnectWindow(
         modifier = modifier,
         factory = { viewContext ->
             WebView(viewContext).apply {
+                // AndroidView hands its view wrap_content, and a WebView told to wrap its content
+                // lays the page out on a zero-high viewport: Connect sizes itself with
+                // `height: 100%`, so it drew nothing but its close button.
+                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 setBackgroundColor(background.toArgb())
                 settings.apply {
                     javaScriptEnabled = true

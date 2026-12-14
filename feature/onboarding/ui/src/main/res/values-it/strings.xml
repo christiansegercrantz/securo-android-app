@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Configura questo server sul web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Questo server consente solo l\'accesso singolo (SSO), quindi il primo account non può essere creato qui. Completa la configurazione in un browser, poi connettiti di nuovo.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">I tuoi soldi, in un unico posto</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Collega le tue banche, scopri dove va ogni euro e ricevi un avviso prima di sforare un budget.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Prova gratis per %1$d giorni</string>
     <string name="feature_onboarding_ui_welcome_create_account">Crea il mio account</string>
     <string name="feature_onboarding_ui_welcome_have_account">Ho già un account</string>
@@ -112,4 +111,11 @@
     <string name="feature_onboarding_ui_ready_body">Abbiamo inviato a %1$s un link per creare la password. Poi basta accedere.</string>
     <string name="feature_onboarding_ui_ready_open_email">Apri la mia email</string>
     <string name="feature_onboarding_ui_ready_sign_in">Ho creato la password, accedi</string>
+    <string name="feature_onboarding_ui_benefit_banks">Tutte le tue banche e carte insieme</string>
+    <string name="feature_onboarding_ui_benefit_spending">Scopri dove va ogni euro</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Ricevi un avviso prima di sforare il budget</string>
+    <string name="feature_onboarding_ui_proof_people">Oltre %1$s persone usano già Securo</string>
+    <string name="feature_onboarding_ui_proof_github_stars">%1$s stelle su GitHub</string>
+    <string name="feature_onboarding_ui_proof_open_source">Open source</string>
+    <string name="feature_onboarding_ui_plans_recommended">Consigliato</string>
 </resources>

@@ -5,12 +5,16 @@ import com.usesecuro.core.designsystem.theme.dims
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -36,6 +40,7 @@ enum class BadgeSize {
  *
  * Tinted by default: [text] in [color] over a light tint of it. For a neutral badge, pass a
  * container color ([containerColor] = `surfaceContainerHighest`, [color] = `onSurfaceVariant`).
+ * An [icon] goes before the text, in [iconTint] (the text's color by default).
  */
 @Composable
 fun StatusBadge(
@@ -44,6 +49,8 @@ fun StatusBadge(
     modifier: Modifier = Modifier,
     containerColor: Color = color.copy(alpha = BADGE_TINT_ALPHA),
     size: BadgeSize = BadgeSize.Small,
+    icon: ImageVector? = null,
+    iconTint: Color = color,
 ) {
     val spacing = MaterialTheme.dims.spacing
     val style: TextStyle =
@@ -54,14 +61,23 @@ fun StatusBadge(
         BadgeSize.Large -> PaddingValues(horizontal = spacing.sPlus, vertical = spacing.xs)
     }
     Surface(shape = CircleShape, color = containerColor, modifier = modifier) {
-        Text(
-            text,
-            style = style,
-            color = color,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.padding(padding)
-        )
+        Row(
+            modifier = Modifier.padding(padding),
+            horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) {
+                val iconSize = if (size == BadgeSize.Large) MaterialTheme.dims.icon.small else MaterialTheme.dims.icon.extraSmall
+                Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(iconSize))
+            }
+            Text(
+                text,
+                style = style,
+                color = color,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 

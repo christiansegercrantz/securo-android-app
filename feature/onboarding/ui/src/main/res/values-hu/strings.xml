@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Állítsd be ezt a szervert a weben</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Ez a szerver csak egyszeri bejelentkezést (SSO) enged, ezért az első fiók itt nem hozható létre. Fejezd be a beállítást böngészőben, majd csatlakozz újra.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">A pénzed egy helyen</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Kapcsold össze a bankjaidat, lásd, hová megy minden forint, és kapj figyelmeztetést, mielőtt túllépnéd a keretet.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Ingyenes kipróbálás %1$d napig</string>
     <string name="feature_onboarding_ui_welcome_create_account">Fiók létrehozása</string>
     <string name="feature_onboarding_ui_welcome_have_account">Már van fiókom</string>
@@ -112,4 +111,11 @@
     <string name="feature_onboarding_ui_ready_body">Elküldtük a jelszó létrehozásához szükséges linket ide: %1$s. Utána csak jelentkezz be.</string>
     <string name="feature_onboarding_ui_ready_open_email">E-mail megnyitása</string>
     <string name="feature_onboarding_ui_ready_sign_in">Megvan a jelszó, belépek</string>
+    <string name="feature_onboarding_ui_benefit_banks">Minden bankod és kártyád együtt</string>
+    <string name="feature_onboarding_ui_benefit_spending">Lásd, hová megy minden forint</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Kapj figyelmeztetést, mielőtt túllépnéd a keretet</string>
+    <string name="feature_onboarding_ui_proof_people">Már több mint %1$s ember használja a Securót</string>
+    <string name="feature_onboarding_ui_proof_github_stars">%1$s csillag a GitHubon</string>
+    <string name="feature_onboarding_ui_proof_open_source">Nyílt forráskód</string>
+    <string name="feature_onboarding_ui_plans_recommended">Ajánlott</string>
 </resources>

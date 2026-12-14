@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">请在网页端设置此服务器</string>
     <string name="feature_onboarding_ui_error_sso_only_body">此服务器仅允许单点登录（SSO），因此无法在这里创建第一个账号。请在浏览器中完成设置，然后重新连接。</string>
     <string name="feature_onboarding_ui_welcome_sell_title">你的钱，一处掌握</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">连接你的银行，看清每一分钱的去向，预算快超时提前提醒你。</string>
     <string name="feature_onboarding_ui_welcome_try_free">免费试用 %1$d 天</string>
     <string name="feature_onboarding_ui_welcome_create_account">创建我的账户</string>
     <string name="feature_onboarding_ui_welcome_have_account">我已有账户</string>
@@ -112,4 +111,11 @@
     <string name="feature_onboarding_ui_ready_body">我们已向 %1$s 发送设置密码的链接。设置后直接登录即可。</string>
     <string name="feature_onboarding_ui_ready_open_email">打开我的邮箱</string>
     <string name="feature_onboarding_ui_ready_sign_in">已设置密码，去登录</string>
+    <string name="feature_onboarding_ui_benefit_banks">所有银行和卡片汇于一处</string>
+    <string name="feature_onboarding_ui_benefit_spending">看清每一分钱的去向</string>
+    <string name="feature_onboarding_ui_benefit_alerts">预算超支前收到提醒</string>
+    <string name="feature_onboarding_ui_proof_people">已有超过 %1$s 人在使用 Securo</string>
+    <string name="feature_onboarding_ui_proof_github_stars">GitHub 上 %1$s 颗星</string>
+    <string name="feature_onboarding_ui_proof_open_source">开源</string>
+    <string name="feature_onboarding_ui_plans_recommended">推荐</string>
 </resources>

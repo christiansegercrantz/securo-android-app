@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Configurez ce serveur sur le Web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Ce serveur n\'autorise que l\'authentification unique, le premier compte ne peut donc pas être créé ici. Terminez la configuration dans un navigateur, puis reconnectez-vous.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Votre argent, au même endroit</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Connectez vos banques, voyez où part chaque euro et soyez prévenu avant de dépasser un budget.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Essayer gratuitement %1$d jours</string>
     <string name="feature_onboarding_ui_welcome_create_account">Créer mon compte</string>
     <string name="feature_onboarding_ui_welcome_have_account">J’ai déjà un compte</string>
@@ -112,4 +111,11 @@
     <string name="feature_onboarding_ui_ready_body">Nous avons envoyé à %1$s un lien pour créer votre mot de passe. Il ne reste qu’à vous connecter.</string>
     <string name="feature_onboarding_ui_ready_open_email">Ouvrir mes e-mails</string>
     <string name="feature_onboarding_ui_ready_sign_in">Mot de passe créé, me connecter</string>
+    <string name="feature_onboarding_ui_benefit_banks">Toutes vos banques et cartes réunies</string>
+    <string name="feature_onboarding_ui_benefit_spending">Voyez où part chaque euro</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Soyez prévenu avant de dépasser un budget</string>
+    <string name="feature_onboarding_ui_proof_people">Plus de %1$s personnes utilisent déjà Securo</string>
+    <string name="feature_onboarding_ui_proof_github_stars">%1$s étoiles sur GitHub</string>
+    <string name="feature_onboarding_ui_proof_open_source">Open source</string>
+    <string name="feature_onboarding_ui_plans_recommended">Recommandé</string>
 </resources>

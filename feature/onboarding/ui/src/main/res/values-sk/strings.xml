@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Nastavte tento server na webe</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Tento server povoľuje len jednotné prihlásenie, takže prvé konto tu nemožno vytvoriť. Dokončite nastavenie v prehliadači a potom sa pripojte znova.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Vaše peniaze na jednom mieste</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Prepojte svoje banky, uvidíte, kam ide každé euro, a dostanete upozornenie skôr, než prečerpáte rozpočet.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Vyskúšať zadarmo na %1$d dní</string>
     <string name="feature_onboarding_ui_welcome_create_account">Vytvoriť účet</string>
     <string name="feature_onboarding_ui_welcome_have_account">Už mám účet</string>
@@ -112,4 +111,11 @@
     <string name="feature_onboarding_ui_ready_body">Na %1$s sme poslali odkaz na vytvorenie hesla. Potom sa stačí prihlásiť.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otvoriť e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Heslo mám, prihlásiť sa</string>
+    <string name="feature_onboarding_ui_benefit_banks">Všetky banky a karty pokope</string>
+    <string name="feature_onboarding_ui_benefit_spending">Pozrite sa, kam ide každé euro</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Dostanete upozornenie skôr, než prekročíte rozpočet</string>
+    <string name="feature_onboarding_ui_proof_people">Securo už používa viac ako %1$s ľudí</string>
+    <string name="feature_onboarding_ui_proof_github_stars">%1$s hviezd na GitHube</string>
+    <string name="feature_onboarding_ui_proof_open_source">Otvorený kód</string>
+    <string name="feature_onboarding_ui_plans_recommended">Odporúčané</string>
 </resources>

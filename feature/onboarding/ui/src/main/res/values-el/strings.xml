@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Δείτε πού πηγαίνει κάθε ευρώ</string>
     <string name="feature_onboarding_ui_benefit_alerts">Λάβετε ειδοποίηση πριν ξεπεράσετε έναν προϋπολογισμό</string>
     <string name="feature_onboarding_ui_proof_people">Πάνω από %1$s άτομα χρησιμοποιούν ήδη το Securo</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s αστέρια στο GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">Ανοιχτός κώδικας</string>
+    <string name="feature_onboarding_ui_proof_banks">Πάνω από %1$d τράπεζες της Βραζιλίας μέσω Open Finance, μόνο ανάγνωση</string>
     <string name="feature_onboarding_ui_plans_recommended">Προτείνεται</string>
 </resources>

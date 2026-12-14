@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Mira a dónde va cada peso</string>
     <string name="feature_onboarding_ui_benefit_alerts">Recibe un aviso antes de pasarte del presupuesto</string>
     <string name="feature_onboarding_ui_proof_people">Más de %1$s personas ya usan Securo</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s estrellas en GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">Código abierto</string>
+    <string name="feature_onboarding_ui_proof_banks">Más de %1$d bancos de Brasil vía Open Finance, solo lectura</string>
     <string name="feature_onboarding_ui_plans_recommended">Recomendado</string>
 </resources>

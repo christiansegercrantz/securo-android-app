@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Смотрите, куда уходит каждый рубль</string>
     <string name="feature_onboarding_ui_benefit_alerts">Получайте предупреждение до того, как бюджет закончится</string>
     <string name="feature_onboarding_ui_proof_people">Securo уже пользуются более %1$s человек</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s звёзд на GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">Открытый код</string>
+    <string name="feature_onboarding_ui_proof_banks">Более %1$d банков Бразилии через Open Finance, только чтение</string>
     <string name="feature_onboarding_ui_plans_recommended">Рекомендуем</string>
 </resources>

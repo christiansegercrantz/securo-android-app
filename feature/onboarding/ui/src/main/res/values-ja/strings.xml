@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">お金の行き先がひと目でわかる</string>
     <string name="feature_onboarding_ui_benefit_alerts">予算を超える前にお知らせ</string>
     <string name="feature_onboarding_ui_proof_people">%1$s人以上がすでにSecuroを利用中</string>
-    <string name="feature_onboarding_ui_proof_github_stars">GitHubで%1$sスター</string>
-    <string name="feature_onboarding_ui_proof_open_source">オープンソース</string>
+    <string name="feature_onboarding_ui_proof_banks">Open Finance でブラジルの %1$d 以上の銀行に対応（読み取り専用）</string>
     <string name="feature_onboarding_ui_plans_recommended">おすすめ</string>
 </resources>

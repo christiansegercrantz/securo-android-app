@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,21 +30,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
-import com.usesecuro.core.designsystem.theme.FavoriteStar
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.ui.badge.BadgeSize
-import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.feature.onboarding.ui.R
 
 /**
- * The numbers the site shows (usesecuro.com, `site.ts` in securo-landing): people using Securo and
- * the project's GitHub stars, rounded down. Only true numbers go here: a claim the person can't
- * check costs more trust than it buys. Update them together with the site's.
+ * The numbers the site shows (usesecuro.com, securo-landing): people using Securo and the Brazilian
+ * banks and fintechs it connects through Open Finance, rounded down. Only true numbers go here: a
+ * claim the person can't check costs more trust than it buys. Update them together with the site's.
  */
 internal object SocialProofNumbers {
     const val PEOPLE = 10_000
-    const val GITHUB_STARS = 4_800
+    const val OPEN_FINANCE_BANKS = 200
 }
 
 /** The four faces of people who use Securo, the same ones as the site's. */
@@ -56,6 +50,20 @@ private val Faces = listOf(
     R.drawable.feature_onboarding_ui_face_2,
     R.drawable.feature_onboarding_ui_face_3,
     R.drawable.feature_onboarding_ui_face_4,
+)
+
+/**
+ * Six of the banks people in Brazil use most (Nubank, Itaú, Bradesco, Banco do Brasil, Caixa,
+ * Santander), on white tiles like the site's bank strip. They illustrate; the sentence under them
+ * makes the claim, so nobody reads them as the only banks that work.
+ */
+private val Banks = listOf(
+    R.drawable.feature_onboarding_ui_bank_1,
+    R.drawable.feature_onboarding_ui_bank_2,
+    R.drawable.feature_onboarding_ui_bank_3,
+    R.drawable.feature_onboarding_ui_bank_4,
+    R.drawable.feature_onboarding_ui_bank_5,
+    R.drawable.feature_onboarding_ui_bank_6,
 )
 
 /** A number the way the person's language shortens it: "10 mil", "10K", "1万". */
@@ -135,34 +143,38 @@ internal fun PeopleProof(modifier: Modifier = Modifier, compactSize: Boolean = f
 }
 
 /**
- * Two facts a cautious person checks before trusting an app with their bank data: the code is
- * open, and thousands of developers starred it on GitHub. Pills, quieter than the buttons above.
+ * The question a person asks before paying for a finance app: "will my bank work?". The logos of
+ * banks they know answer it at a glance, and the sentence says how many and that the link is
+ * Open Finance, the Central Bank's regulated, read-only way, which is what makes it safe to try.
  */
 @Composable
-internal fun TrustBadges(modifier: Modifier = Modifier) {
+internal fun BankProof(modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
+    val colors = MaterialTheme.colorScheme
+    val text = stringResource(R.string.feature_onboarding_ui_proof_banks, SocialProofNumbers.OPEN_FINANCE_BANKS)
+    Column(
+        modifier = modifier.clearAndSetSemantics { contentDescription = text },
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        val neutral = MaterialTheme.colorScheme.surfaceContainer
-        val label = MaterialTheme.colorScheme.onSurfaceVariant
-        StatusBadge(
-            text = stringResource(R.string.feature_onboarding_ui_proof_github_stars, compact(SocialProofNumbers.GITHUB_STARS)),
-            color = label,
-            containerColor = neutral,
-            size = BadgeSize.Large,
-            icon = Icons.Rounded.Star,
-            iconTint = FavoriteStar,
-        )
-        StatusBadge(
-            text = stringResource(R.string.feature_onboarding_ui_proof_open_source),
-            color = label,
-            containerColor = neutral,
-            size = BadgeSize.Large,
-            icon = Icons.Rounded.Code,
-            iconTint = MaterialTheme.colorScheme.primary,
+        Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s, Alignment.CenterHorizontally)) {
+            Banks.forEach { bank ->
+                Image(
+                    painter = painterResource(bank),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(dims.avatar.small)
+                        .clip(MaterialTheme.shapes.small)
+                        .border(dims.border.thin, colors.outlineVariant, MaterialTheme.shapes.small),
+                )
+            }
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }
@@ -201,7 +213,7 @@ private fun SocialProofPreview() {
             Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.l)) {
                 PeopleProof()
                 PeopleProof(compactSize = true)
-                TrustBadges()
+                BankProof()
             }
         }
     }

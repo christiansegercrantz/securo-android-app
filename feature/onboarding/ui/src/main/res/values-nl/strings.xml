@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Zie waar elke euro naartoe gaat</string>
     <string name="feature_onboarding_ui_benefit_alerts">Krijg een seintje voordat een budget op is</string>
     <string name="feature_onboarding_ui_proof_people">Meer dan %1$s mensen gebruiken Securo al</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s sterren op GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">Open source</string>
+    <string name="feature_onboarding_ui_proof_banks">Meer dan %1$d banken in Brazilië via Open Finance, alleen-lezen</string>
     <string name="feature_onboarding_ui_plans_recommended">Aanbevolen</string>
 </resources>

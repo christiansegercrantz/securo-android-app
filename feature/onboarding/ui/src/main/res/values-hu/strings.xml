@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Lásd, hová megy minden forint</string>
     <string name="feature_onboarding_ui_benefit_alerts">Kapj figyelmeztetést, mielőtt túllépnéd a keretet</string>
     <string name="feature_onboarding_ui_proof_people">Már több mint %1$s ember használja a Securót</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s csillag a GitHubon</string>
-    <string name="feature_onboarding_ui_proof_open_source">Nyílt forráskód</string>
+    <string name="feature_onboarding_ui_proof_banks">Több mint %1$d brazil bank Open Finance-szel, csak olvasás</string>
     <string name="feature_onboarding_ui_plans_recommended">Ajánlott</string>
 </resources>

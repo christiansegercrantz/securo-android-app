@@ -118,7 +118,6 @@
     <string name="feature_onboarding_ui_benefit_spending">ראו לאן הולך כל שקל</string>
     <string name="feature_onboarding_ui_benefit_alerts">קבלו התראה לפני שהתקציב נגמר</string>
     <string name="feature_onboarding_ui_proof_people">יותר מ־%1$s אנשים כבר משתמשים ב־Securo</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s כוכבים ב־GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">קוד פתוח</string>
+    <string name="feature_onboarding_ui_proof_banks">יותר מ־%1$d בנקים בברזיל דרך Open Finance, קריאה בלבד</string>
     <string name="feature_onboarding_ui_plans_recommended">מומלץ</string>
 </resources>

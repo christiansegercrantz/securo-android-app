@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">看清每一分钱的去向</string>
     <string name="feature_onboarding_ui_benefit_alerts">预算超支前收到提醒</string>
     <string name="feature_onboarding_ui_proof_people">已有超过 %1$s 人在使用 Securo</string>
-    <string name="feature_onboarding_ui_proof_github_stars">GitHub 上 %1$s 颗星</string>
-    <string name="feature_onboarding_ui_proof_open_source">开源</string>
+    <string name="feature_onboarding_ui_proof_banks">通过 Open Finance 连接巴西 %1$d 多家银行，只读</string>
     <string name="feature_onboarding_ui_plans_recommended">推荐</string>
 </resources>

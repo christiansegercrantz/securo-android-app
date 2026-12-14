@@ -99,7 +99,7 @@ internal fun WelcomeStep(
             ) {
                 Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
             }
-            TrustBadges(Modifier.padding(top = dims.spacing.xs))
+            BankProof(Modifier.padding(top = dims.spacing.xs))
         } else {
             StepHeader(
                 title = stringResource(R.string.feature_onboarding_ui_welcome_title),

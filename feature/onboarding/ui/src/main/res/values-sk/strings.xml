@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Pozrite sa, kam ide každé euro</string>
     <string name="feature_onboarding_ui_benefit_alerts">Dostanete upozornenie skôr, než prekročíte rozpočet</string>
     <string name="feature_onboarding_ui_proof_people">Securo už používa viac ako %1$s ľudí</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s hviezd na GitHube</string>
-    <string name="feature_onboarding_ui_proof_open_source">Otvorený kód</string>
+    <string name="feature_onboarding_ui_proof_banks">Viac ako %1$d bánk v Brazílii cez Open Finance, len čítanie</string>
     <string name="feature_onboarding_ui_plans_recommended">Odporúčané</string>
 </resources>

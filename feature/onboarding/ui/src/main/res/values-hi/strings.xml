@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">देखें कि हर रुपया कहाँ जाता है</string>
     <string name="feature_onboarding_ui_benefit_alerts">बजट खत्म होने से पहले चेतावनी पाएँ</string>
     <string name="feature_onboarding_ui_proof_people">%1$s से ज़्यादा लोग पहले से Securo इस्तेमाल करते हैं</string>
-    <string name="feature_onboarding_ui_proof_github_stars">GitHub पर %1$s स्टार</string>
-    <string name="feature_onboarding_ui_proof_open_source">ओपन सोर्स</string>
+    <string name="feature_onboarding_ui_proof_banks">Open Finance से ब्राज़ील के %1$d+ बैंक, सिर्फ़ पढ़ने के लिए</string>
     <string name="feature_onboarding_ui_plans_recommended">सुझाया गया</string>
 </resources>

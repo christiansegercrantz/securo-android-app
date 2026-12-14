@@ -115,7 +115,6 @@
     <string name="feature_onboarding_ui_benefit_spending">Scopri dove va ogni euro</string>
     <string name="feature_onboarding_ui_benefit_alerts">Ricevi un avviso prima di sforare il budget</string>
     <string name="feature_onboarding_ui_proof_people">Oltre %1$s persone usano già Securo</string>
-    <string name="feature_onboarding_ui_proof_github_stars">%1$s stelle su GitHub</string>
-    <string name="feature_onboarding_ui_proof_open_source">Open source</string>
+    <string name="feature_onboarding_ui_proof_banks">Oltre %1$d banche in Brasile via Open Finance, sola lettura</string>
     <string name="feature_onboarding_ui_plans_recommended">Consigliato</string>
 </resources>

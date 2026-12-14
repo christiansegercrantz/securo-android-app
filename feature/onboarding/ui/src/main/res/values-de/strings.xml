@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Wir haben an %1$s einen Link zum Erstellen deines Passworts geschickt. Danach einfach anmelden.</string>
     <string name="feature_onboarding_ui_ready_open_email">E-Mail öffnen</string>
     <string name="feature_onboarding_ui_ready_sign_in">Passwort erstellt, anmelden</string>
+    <string name="feature_onboarding_ui_ready_password_title">Passwort festlegen</string>
+    <string name="feature_onboarding_ui_ready_password_body">Dein Konto %1$s ist bereit. Wähle das Passwort, mit dem du dich anmeldest.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Bei Securo anmelden</string>
     <string name="feature_onboarding_ui_benefit_banks">Alle deine Banken und Karten zusammen</string>
     <string name="feature_onboarding_ui_benefit_spending">Sieh, wohin jeder Euro geht</string>
     <string name="feature_onboarding_ui_benefit_alerts">Werde gewarnt, bevor ein Budget aufgebraucht ist</string>

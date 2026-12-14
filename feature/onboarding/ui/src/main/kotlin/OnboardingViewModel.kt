@@ -7,9 +7,12 @@ import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.common.unit.BYTES_PER_KB
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileResult
+import com.usesecuro.feature.auth.repositoryapi.AuthRepository
+import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
+import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.OnboardingRepository
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
@@ -21,6 +24,7 @@ import com.usesecuro.feature.onboarding.ui.OnboardingUiState.EnterServer
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.FirstRunSetup
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.Welcome
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +33,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import java.util.Optional
 import javax.inject.Inject
@@ -40,6 +45,7 @@ internal class OnboardingViewModel @Inject constructor(
     private val defaultServer: DefaultServer,
     subscriptionStore: Optional<SubscriptionStore>,
     dayClock: DayClock,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
 
     private val hasDefaultServer = defaultServer.url != null
@@ -97,6 +103,10 @@ internal class OnboardingViewModel @Inject constructor(
                 }
             }
             OnboardingAction.SignInToDefaultServer -> signInToDefaultServer()
+            is OnboardingAction.FirstPasswordChanged -> updateStep<AccountReady> {
+                if (it.isConnecting) it else it.copy(password = action.password, passwordTooShort = false)
+            }
+            OnboardingAction.SetFirstPassword -> setFirstPassword()
             OnboardingAction.UseOwnServer -> updateStep<Welcome> { if (it.isConnecting) it else ownServer() }
             OnboardingAction.BackToWelcome -> updateStep<EnterServer> {
                 if (it.canGoBack && !it.isConnecting) welcome() else it
@@ -158,6 +168,47 @@ internal class OnboardingViewModel @Inject constructor(
             else -> Unit
         }
     }
+
+    /**
+     * Sets the first password of the account just bought, then signs in with it: the person goes from
+     * paying to their money without leaving the app or retyping what they just chose.
+     */
+    private fun setFirstPassword() {
+        val url = defaultServer.url ?: return
+        val step = _uiState.value as? AccountReady ?: return
+        val token = step.firstAccessToken ?: return
+        if (step.isConnecting) return
+        val password = step.password
+        if (!AccountRules.isValidPassword(password)) {
+            _uiState.value = step.copy(passwordTooShort = true)
+            return
+        }
+        _uiState.value = step.copy(isConnecting = true, failure = null)
+        viewModelScope.launch {
+            when (val result = onboardingRepository.setFirstPassword(url, token, password)) {
+                FirstPasswordResult.Set -> _uiState.value = signInAfterFirstPassword(url, step.email, password)
+                // The link did its job already: the account has a password, so signing in is the way.
+                FirstPasswordResult.LinkSpent -> _uiState.value = complete(url)
+                FirstPasswordResult.Rejected -> _uiState.value = step.copy(passwordTooShort = true)
+                is FirstPasswordResult.Failure ->
+                    _uiState.value = step.copy(failure = OnboardingFailure.HostedUnavailable)
+            }
+        }
+    }
+
+    /**
+     * Saving the server swaps this screen for sign-in, which ends this ViewModel's scope; the sign-in
+     * runs to the end anyway. Should it not go through (a second step, the network), the sign-in
+     * screen that opens takes over with the e-mail and the new password.
+     */
+    private suspend fun signInAfterFirstPassword(url: ServerUrl, email: String, password: String): OnboardingUiState =
+        withContext(NonCancellable) {
+            onboardingRepository.completeOnboarding(url)
+            if (authRepository.signIn(email, password) == SignInResult.Authenticated) {
+                authRepository.completeSignIn(fingerprintCipher = null)
+            }
+            Completed
+        }
 
     // Also builds the first state, before the subscribe flow exists: 0 free days until the offer is read.
     private fun welcome() = Welcome(canSubscribe = canSubscribe, trialDays = subscribe?.trialDays ?: 0)

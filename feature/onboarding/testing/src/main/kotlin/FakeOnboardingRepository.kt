@@ -5,6 +5,7 @@ import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
+import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.OnboardingRepository
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerDetails
@@ -25,6 +26,10 @@ class FakeOnboardingRepository : OnboardingRepository {
 
     var nextServerCheckResult: ServerCheckResult = ServerCheckResult.Compatible(ExistingServer)
     var nextCreateAdminResult: CreateAdminResult = CreateAdminResult.Success
+    var nextFirstPasswordResult: FirstPasswordResult = FirstPasswordResult.Set
+
+    /** Token and password received by [setFirstPassword], oldest first. */
+    val firstPasswords = mutableListOf<Pair<String, String>>()
 
     /** When set, the server check waits for it, so a test can look at the "connecting" state. */
     var serverCheckGate: CompletableDeferred<Unit>? = null
@@ -48,6 +53,11 @@ class FakeOnboardingRepository : OnboardingRepository {
 
     override suspend fun completeOnboarding(url: ServerUrl) {
         serverConfigFlow.value = ServerConfig(url.value)
+    }
+
+    override suspend fun setFirstPassword(url: ServerUrl, token: String, password: String): FirstPasswordResult {
+        firstPasswords += token to password
+        return nextFirstPasswordResult
     }
 
     override suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult {

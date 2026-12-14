@@ -20,6 +20,18 @@ internal interface SecuroPublicApi {
 
     @POST("api/setup/create-admin")
     suspend fun createAdmin(@Body body: CreateAdminDto): TokenDto
+
+    /** A first-access token sets the first password and answers with a session, which the app drops. */
+    @POST("api/auth/reset-password")
+    suspend fun resetPassword(@Body body: ResetPasswordDto): JsonElement
+}
+
+@Serializable
+internal data class ResetPasswordDto(
+    val token: String,
+    val password: String,
+) {
+    override fun toString(): String = "ResetPasswordDto(***)"
 }
 
 @Serializable

@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">हमने %1$s पर पासवर्ड बनाने का लिंक भेजा है। फिर बस साइन इन करें।</string>
     <string name="feature_onboarding_ui_ready_open_email">मेरा ईमेल खोलें</string>
     <string name="feature_onboarding_ui_ready_sign_in">पासवर्ड बना लिया, साइन इन करें</string>
+    <string name="feature_onboarding_ui_ready_password_title">अपना पासवर्ड बनाएँ</string>
+    <string name="feature_onboarding_ui_ready_password_body">आपका खाता %1$s तैयार है। साइन इन के लिए पासवर्ड चुनें।</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Securo में साइन इन करें</string>
     <string name="feature_onboarding_ui_benefit_banks">आपके सभी बैंक और कार्ड एक साथ</string>
     <string name="feature_onboarding_ui_benefit_spending">देखें कि हर रुपया कहाँ जाता है</string>
     <string name="feature_onboarding_ui_benefit_alerts">बजट खत्म होने से पहले चेतावनी पाएँ</string>

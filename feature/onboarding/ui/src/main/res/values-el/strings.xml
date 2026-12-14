@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Στείλαμε στο %1$s έναν σύνδεσμο για να δημιουργήσετε κωδικό. Μετά απλώς συνδεθείτε.</string>
     <string name="feature_onboarding_ui_ready_open_email">Άνοιγμα email</string>
     <string name="feature_onboarding_ui_ready_sign_in">Έφτιαξα κωδικό, σύνδεση</string>
+    <string name="feature_onboarding_ui_ready_password_title">Δημιουργήστε κωδικό</string>
+    <string name="feature_onboarding_ui_ready_password_body">Ο λογαριασμός σας %1$s είναι έτοιμος. Επιλέξτε τον κωδικό με τον οποίο θα συνδέεστε.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Σύνδεση στο Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Όλες οι τράπεζες και οι κάρτες σας μαζί</string>
     <string name="feature_onboarding_ui_benefit_spending">Δείτε πού πηγαίνει κάθε ευρώ</string>
     <string name="feature_onboarding_ui_benefit_alerts">Λάβετε ειδοποίηση πριν ξεπεράσετε έναν προϋπολογισμό</string>

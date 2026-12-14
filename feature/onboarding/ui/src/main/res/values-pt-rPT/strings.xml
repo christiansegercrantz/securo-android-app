@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Enviámos para %1$s uma ligação para criar a sua palavra-passe. Depois é só entrar.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir o meu e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Já criei a palavra-passe, entrar</string>
+    <string name="feature_onboarding_ui_ready_password_title">Crie a sua palavra-passe</string>
+    <string name="feature_onboarding_ui_ready_password_body">A sua conta %1$s está pronta. Escolha a palavra-passe com que vai entrar.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Entrar no Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Todos os seus bancos e cartões juntos</string>
     <string name="feature_onboarding_ui_benefit_spending">Veja para onde vai cada euro</string>
     <string name="feature_onboarding_ui_benefit_alerts">Receba um aviso antes de esgotar o orçamento</string>

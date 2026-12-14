@@ -9,6 +9,7 @@ import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
+import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerDetails
 import com.usesecuro.feature.onboarding.repositoryapi.ServerFeatures
@@ -24,6 +25,9 @@ import java.io.IOException
 import javax.inject.Inject
 
 const val HEALTHY_STATUS = "healthy"
+
+/** fastapi-users' answer to a recovery or first-access link it can't use. */
+private const val BAD_TOKEN = "RESET_PASSWORD_BAD_TOKEN"
 
 /**
  * Talks to a candidate server during onboarding, over the app's shared TLS configuration
@@ -89,6 +93,28 @@ class OnboardingRemoteDataSource @Inject internal constructor(
                 }
             } catch (exception: IOException) {
                 CreateAdminResult.Failure(exception.toConnectionError())
+            }
+        }
+
+    suspend fun setFirstPassword(url: ServerUrl, token: String, password: String): FirstPasswordResult =
+        withContext(ioDispatcher) {
+            try {
+                // The answer is a session; like create-admin's it is dropped, since only the auth
+                // feature stores sessions: the app signs in with the new password right after.
+                api(url).resetPassword(ResetPasswordDto(token = token, password = password))
+                FirstPasswordResult.Set
+            } catch (exception: HttpException) {
+                when {
+                    exception.code() != StatusCodes.BAD_REQUEST.code -> FirstPasswordResult.Failure(ConnectionError.SERVER_ERROR)
+                    // A spent or expired link answers a plain code; a refused password, an object.
+                    exception.errorDetail() == BAD_TOKEN -> FirstPasswordResult.LinkSpent
+                    else -> FirstPasswordResult.Rejected
+                }
+            } catch (_: SerializationException) {
+                // A 2xx whose body isn't JSON: the password was still set.
+                FirstPasswordResult.Set
+            } catch (exception: IOException) {
+                FirstPasswordResult.Failure(exception.toConnectionError())
             }
         }
 

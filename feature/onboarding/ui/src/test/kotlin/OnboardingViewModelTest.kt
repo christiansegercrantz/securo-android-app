@@ -8,6 +8,7 @@ import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
+import com.usesecuro.feature.auth.testing.FakeAuthRepository
 import com.usesecuro.feature.onboarding.testing.FakeOnboardingRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
@@ -32,6 +33,7 @@ class OnboardingViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = FakeOnboardingRepository()
+    private val auth = FakeAuthRepository()
     private val files = FakeDocumentFiles().apply {
         put("content://alex.p12", "alex.p12", byteArrayOf(1, 2, 3))
         put("content://huge.p12", "huge.p12", ByteArray(256 * 1024 + 1))
@@ -41,7 +43,7 @@ class OnboardingViewModelTest {
     @Before
     fun setUp() {
         Locale.setDefault(Locale.US)
-        viewModel = OnboardingViewModel(repository, files, DefaultServer(null), Optional.empty(), TODAY)
+        viewModel = OnboardingViewModel(repository, files, DefaultServer(null), Optional.empty(), TODAY, auth)
     }
 
     private val state get() = viewModel.uiState.value
@@ -52,7 +54,7 @@ class OnboardingViewModelTest {
     }
 
     private fun withDefaultServer(value: String = "https://homolog.usesecuro.com") =
-        OnboardingViewModel(repository, files, DefaultServer.from(value), Optional.empty(), TODAY)
+        OnboardingViewModel(repository, files, DefaultServer.from(value), Optional.empty(), TODAY, auth)
 
     @Test
     fun buildWithoutDefaultServerOpensOnAddressStep() {

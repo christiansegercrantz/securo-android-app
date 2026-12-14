@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Ми надіслали на %1$s посилання для створення пароля. Потім просто увійдіть.</string>
     <string name="feature_onboarding_ui_ready_open_email">Відкрити пошту</string>
     <string name="feature_onboarding_ui_ready_sign_in">Пароль створено, увійти</string>
+    <string name="feature_onboarding_ui_ready_password_title">Створіть пароль</string>
+    <string name="feature_onboarding_ui_ready_password_body">Ваш обліковий запис %1$s готовий. Виберіть пароль для входу.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Увійти в Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Усі ваші банки й картки разом</string>
     <string name="feature_onboarding_ui_benefit_spending">Дивіться, куди йде кожна гривня</string>
     <string name="feature_onboarding_ui_benefit_alerts">Отримуйте попередження, перш ніж бюджет закінчиться</string>

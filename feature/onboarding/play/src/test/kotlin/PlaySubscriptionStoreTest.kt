@@ -98,6 +98,32 @@ class PlaySubscriptionStoreTest {
     }
 
     @Test
+    fun `a first-access link handed back by the site gives the app its token`() = runTest {
+        val plan = readyPlan("essencial")
+        site.enqueue(
+            MockResponse(
+                body = """{"active":true,"trial":true,"endsAt":null,""" +
+                    """"firstAccess":{"link":"https://homolog.usesecuro.com/reset-password?token=abc.def&lang=pt-BR"}}""",
+            ),
+        )
+
+        val result = store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com")
+
+        assertEquals(SubscribeResult.Subscribed("ana@example.com", firstAccessToken = "abc.def"), result)
+    }
+
+    @Test
+    fun `a link without a token leaves the password to the e-mail`() = runTest {
+        val plan = readyPlan("essencial")
+        site.enqueue(MockResponse(body = """{"firstAccess":{"link":"not a link"}}"""))
+
+        assertEquals(
+            SubscribeResult.Subscribed("ana@example.com"),
+            store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com"),
+        )
+    }
+
+    @Test
     fun `the purchase token and e-mail go to the site`() = runTest {
         val plan = readyPlan("essencial")
         site.enqueue(MockResponse(body = "{}"))

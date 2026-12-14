@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">We hebben een link naar %1$s gestuurd om je wachtwoord te maken. Daarna log je gewoon in.</string>
     <string name="feature_onboarding_ui_ready_open_email">Mijn e-mail openen</string>
     <string name="feature_onboarding_ui_ready_sign_in">Wachtwoord gemaakt, inloggen</string>
+    <string name="feature_onboarding_ui_ready_password_title">Maak je wachtwoord</string>
+    <string name="feature_onboarding_ui_ready_password_body">Je account %1$s is klaar. Kies het wachtwoord waarmee je inlogt.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Inloggen bij Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Al je banken en kaarten bij elkaar</string>
     <string name="feature_onboarding_ui_benefit_spending">Zie waar elke euro naartoe gaat</string>
     <string name="feature_onboarding_ui_benefit_alerts">Krijg een seintje voordat een budget op is</string>

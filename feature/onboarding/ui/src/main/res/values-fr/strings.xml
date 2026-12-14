@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Nous avons envoyé à %1$s un lien pour créer votre mot de passe. Il ne reste qu’à vous connecter.</string>
     <string name="feature_onboarding_ui_ready_open_email">Ouvrir mes e-mails</string>
     <string name="feature_onboarding_ui_ready_sign_in">Mot de passe créé, me connecter</string>
+    <string name="feature_onboarding_ui_ready_password_title">Créez votre mot de passe</string>
+    <string name="feature_onboarding_ui_ready_password_body">Votre compte %1$s est prêt. Choisissez le mot de passe pour vous connecter.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Se connecter à Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Toutes vos banques et cartes réunies</string>
     <string name="feature_onboarding_ui_benefit_spending">Voyez où part chaque euro</string>
     <string name="feature_onboarding_ui_benefit_alerts">Soyez prévenu avant de dépasser un budget</string>

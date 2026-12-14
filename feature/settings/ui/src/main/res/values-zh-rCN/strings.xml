@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">退出登录</string>
     <string name="feature_settings_ui_sign_out_title">退出登录？</string>
     <string name="feature_settings_ui_sign_out_body">你的数据将从此设备移除，但仍保留在你的服务器上，你可以随时重新登录。尚未同步的更改将会丢失。</string>
-    <string name="feature_settings_ui_change_server">使用其他服务器</string>
-    <string name="feature_settings_ui_change_server_title">使用其他服务器？</string>
-    <string name="feature_settings_ui_change_server_body">你将退出登录，数据也会从此设备移除。之后可以连接到其他 Securo 服务器。</string>
     <string name="feature_settings_ui_section_appearance">外观</string>
     <string name="feature_settings_ui_theme">主题</string>
     <string name="feature_settings_ui_theme_system">跟随系统</string>

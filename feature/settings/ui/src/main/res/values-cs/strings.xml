@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Odhlásit se</string>
     <string name="feature_settings_ui_sign_out_title">Odhlásit se?</string>
     <string name="feature_settings_ui_sign_out_body">Vaše data budou z tohoto zařízení odstraněna. Zůstanou na vašem serveru a kdykoli se můžete znovu přihlásit. Změny, které se ještě nesynchronizovaly, budou ztraceny.</string>
-    <string name="feature_settings_ui_change_server">Použít jiný server</string>
-    <string name="feature_settings_ui_change_server_title">Použít jiný server?</string>
-    <string name="feature_settings_ui_change_server_body">Budete odhlášeni a vaše data budou z tohoto zařízení odstraněna. Pak se můžete připojit k jinému serveru Securo.</string>
     <string name="feature_settings_ui_section_appearance">Vzhled</string>
     <string name="feature_settings_ui_theme">Motiv</string>
     <string name="feature_settings_ui_theme_system">Podle zařízení</string>

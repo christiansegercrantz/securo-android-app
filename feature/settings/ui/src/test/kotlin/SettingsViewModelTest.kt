@@ -16,6 +16,7 @@ import com.usesecuro.core.files.FileProblem
 import com.usesecuro.core.testing.files.FakeDocumentFiles
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -229,11 +230,10 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun signOutAndChangeServerGoThroughAuth() = runTest {
+    fun signOutGoesThroughAuthAndKeepsTheServer() = runTest {
         viewModel.onAction(SettingsAction.SignOut)
         assertEquals(SessionState.SignedOut(SignOutReason.USER), auth.sessionStateFlow.value)
-
-        viewModel.onAction(SettingsAction.ChangeServer)
-        assertTrue(auth.forgotServer)
+        // Changing servers lives only on the sign-in screen, outside an account.
+        assertFalse(auth.forgotServer)
     }
 }

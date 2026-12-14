@@ -112,7 +112,6 @@ internal sealed interface SettingsAction {
     /** Sent after the user confirmed the change. */
     data class SetPrimaryCurrency(val code: String) : SettingsAction
     data object SignOut : SettingsAction
-    data object ChangeServer : SettingsAction
     data object MessageShown : SettingsAction
 
     /** [uri]: the GGUF file picked by the user. */
@@ -295,7 +294,6 @@ internal class SettingsViewModel @Inject constructor(
 
             is SettingsAction.SetPrimaryCurrency -> setPrimaryCurrency(action.code)
             SettingsAction.SignOut -> launch { authRepository.signOut() }
-            SettingsAction.ChangeServer -> launch { authRepository.forgetServer() }
             SettingsAction.MessageShown -> local.update { it.copy(message = null) }
         }
     }

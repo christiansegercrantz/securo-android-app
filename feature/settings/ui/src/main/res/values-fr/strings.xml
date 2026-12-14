@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Se déconnecter</string>
     <string name="feature_settings_ui_sign_out_title">Se déconnecter ?</string>
     <string name="feature_settings_ui_sign_out_body">Vos données sont supprimées de cet appareil. Elles restent sur votre serveur, et vous pouvez vous reconnecter à tout moment. Les modifications non synchronisées seront perdues.</string>
-    <string name="feature_settings_ui_change_server">Utiliser un autre serveur</string>
-    <string name="feature_settings_ui_change_server_title">Utiliser un autre serveur ?</string>
-    <string name="feature_settings_ui_change_server_body">Vous serez déconnecté et vos données seront supprimées de cet appareil. Vous pourrez ensuite vous connecter à un autre serveur Securo.</string>
     <string name="feature_settings_ui_section_appearance">Apparence</string>
     <string name="feature_settings_ui_theme">Thème</string>
     <string name="feature_settings_ui_theme_system">Comme l\'appareil</string>

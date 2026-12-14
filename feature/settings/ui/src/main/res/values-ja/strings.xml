@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">ログアウト</string>
     <string name="feature_settings_ui_sign_out_title">ログアウトしますか?</string>
     <string name="feature_settings_ui_sign_out_body">データはこの端末から削除されます。サーバーには残っているので、いつでも再ログインできます。まだ同期していない変更は失われます。</string>
-    <string name="feature_settings_ui_change_server">別のサーバーを使用</string>
-    <string name="feature_settings_ui_change_server_title">別のサーバーを使用しますか?</string>
-    <string name="feature_settings_ui_change_server_body">ログアウトし、データをこの端末から削除します。その後、別の Securo サーバーに接続できます。</string>
     <string name="feature_settings_ui_section_appearance">外観</string>
     <string name="feature_settings_ui_theme">テーマ</string>
     <string name="feature_settings_ui_theme_system">端末の設定に合わせる</string>

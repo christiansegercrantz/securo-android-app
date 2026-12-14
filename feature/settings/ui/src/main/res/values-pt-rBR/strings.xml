@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Sair</string>
     <string name="feature_settings_ui_sign_out_title">Sair?</string>
     <string name="feature_settings_ui_sign_out_body">Seus dados são removidos deste dispositivo. Eles continuam no seu servidor, e você pode entrar de novo quando quiser. As alterações ainda não sincronizadas serão perdidas.</string>
-    <string name="feature_settings_ui_change_server">Usar outro servidor</string>
-    <string name="feature_settings_ui_change_server_title">Usar outro servidor?</string>
-    <string name="feature_settings_ui_change_server_body">Você vai sair e seus dados serão removidos deste dispositivo. Depois, poderá se conectar a outro servidor Securo.</string>
     <string name="feature_settings_ui_section_appearance">Aparência</string>
     <string name="feature_settings_ui_theme">Tema</string>
     <string name="feature_settings_ui_theme_system">Igual ao dispositivo</string>

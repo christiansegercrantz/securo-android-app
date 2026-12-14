@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Αποσύνδεση</string>
     <string name="feature_settings_ui_sign_out_title">Αποσύνδεση;</string>
     <string name="feature_settings_ui_sign_out_body">Τα δεδομένα σας αφαιρούνται από αυτήν τη συσκευή. Παραμένουν στον διακομιστή σας και μπορείτε να συνδεθείτε ξανά οποιαδήποτε στιγμή. Οι αλλαγές που δεν έχουν συγχρονιστεί θα χαθούν.</string>
-    <string name="feature_settings_ui_change_server">Χρήση άλλου διακομιστή</string>
-    <string name="feature_settings_ui_change_server_title">Χρήση άλλου διακομιστή;</string>
-    <string name="feature_settings_ui_change_server_body">Θα αποσυνδεθείτε και τα δεδομένα σας θα αφαιρεθούν από αυτήν τη συσκευή. Έπειτα μπορείτε να συνδεθείτε σε άλλον διακομιστή Securo.</string>
     <string name="feature_settings_ui_section_appearance">Εμφάνιση</string>
     <string name="feature_settings_ui_theme">Θέμα</string>
     <string name="feature_settings_ui_theme_system">Όπως η συσκευή</string>

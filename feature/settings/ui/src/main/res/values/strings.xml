@@ -12,9 +12,6 @@
     <string name="feature_settings_ui_sign_out">Sign out</string>
     <string name="feature_settings_ui_sign_out_title">Sign out?</string>
     <string name="feature_settings_ui_sign_out_body">Your data is removed from this device. It stays on your server, and you can sign in again anytime. Changes that haven\'t synced yet will be lost.</string>
-    <string name="feature_settings_ui_change_server">Use a different server</string>
-    <string name="feature_settings_ui_change_server_title">Use a different server?</string>
-    <string name="feature_settings_ui_change_server_body">You\'ll be signed out and your data removed from this device. Then you can connect to another Securo server.</string>
 
     <!-- Appearance -->
     <string name="feature_settings_ui_section_appearance">Appearance</string>

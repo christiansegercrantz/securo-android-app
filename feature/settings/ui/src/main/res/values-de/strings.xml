@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Abmelden</string>
     <string name="feature_settings_ui_sign_out_title">Abmelden?</string>
     <string name="feature_settings_ui_sign_out_body">Deine Daten werden von diesem Gerät entfernt. Sie bleiben auf deinem Server, und du kannst dich jederzeit wieder anmelden. Noch nicht synchronisierte Änderungen gehen verloren.</string>
-    <string name="feature_settings_ui_change_server">Anderen Server verwenden</string>
-    <string name="feature_settings_ui_change_server_title">Anderen Server verwenden?</string>
-    <string name="feature_settings_ui_change_server_body">Du wirst abgemeldet und deine Daten werden von diesem Gerät entfernt. Danach kannst du dich mit einem anderen Securo-Server verbinden.</string>
     <string name="feature_settings_ui_section_appearance">Darstellung</string>
     <string name="feature_settings_ui_theme">Design</string>
     <string name="feature_settings_ui_theme_system">Wie Gerät</string>

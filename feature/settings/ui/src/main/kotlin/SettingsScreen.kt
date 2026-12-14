@@ -104,7 +104,7 @@ internal fun SettingsRoute(
 }
 
 /** Which dialog is open; one at a time. */
-private enum class Dialog { ATTACHMENT_SIZE, CURRENCY, THEME, FINGERPRINT_PASSWORD, PASSWORD, EXPORT, CLEAR_CACHE, SIGN_OUT, CHANGE_SERVER, DELETE_ACCOUNT }
+private enum class Dialog { ATTACHMENT_SIZE, CURRENCY, THEME, FINGERPRINT_PASSWORD, PASSWORD, EXPORT, CLEAR_CACHE, SIGN_OUT, DELETE_ACCOUNT }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -251,7 +251,6 @@ internal fun SettingsScreen(
                     onOpenWorkspaces = onOpenWorkspaces,
                     onOpenNotifications = onOpenNotifications,
                     onPickCurrency = { dialog = Dialog.CURRENCY },
-                    onChangeServer = { dialog = Dialog.CHANGE_SERVER },
                     onSignOut = { dialog = Dialog.SIGN_OUT },
                     onDeleteAccount = { dialog = Dialog.DELETE_ACCOUNT },
                     onManageSubscription = { url -> runCatching { pageOpener.openUri(url) } },
@@ -426,18 +425,6 @@ internal fun SettingsScreen(
                 dialog = null
                 onAction(SettingsAction.SignOut)
             },
-            onDismiss = { dialog = null },
-        )
-
-        Dialog.CHANGE_SERVER -> ConfirmDialog(
-            title = stringResource(R.string.feature_settings_ui_change_server_title),
-            body = stringResource(R.string.feature_settings_ui_change_server_body),
-            confirm = stringResource(R.string.feature_settings_ui_change_server),
-            onConfirm = {
-                dialog = null
-                afterIdentityCheck { onAction(SettingsAction.ChangeServer) }
-            },
-            destructive = true,
             onDismiss = { dialog = null },
         )
 

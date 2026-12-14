@@ -36,7 +36,7 @@ class OnboardingViewModelTest {
     @Before
     fun setUp() {
         Locale.setDefault(Locale.US)
-        viewModel = OnboardingViewModel(repository, files)
+        viewModel = OnboardingViewModel(repository, files, DefaultServer(null))
     }
 
     private val state get() = viewModel.uiState.value
@@ -44,6 +44,90 @@ class OnboardingViewModelTest {
     private fun connectTo(input: String) {
         viewModel.onAction(OnboardingAction.ServerInputChanged(input))
         viewModel.onAction(OnboardingAction.Connect)
+    }
+
+    private fun withDefaultServer(value: String = "https://homolog.usesecuro.com") =
+        OnboardingViewModel(repository, files, DefaultServer.from(value))
+
+    @Test
+    fun buildWithoutDefaultServerOpensOnAddressStep() {
+        assertEquals(OnboardingUiState.EnterServer(), state)
+        // Nothing to go back to.
+        viewModel.onAction(OnboardingAction.BackToWelcome)
+        assertEquals(OnboardingUiState.EnterServer(), state)
+    }
+
+    @Test
+    fun blankOrInvalidDefaultServerMeansNone() {
+        assertEquals(null, DefaultServer.from("").url)
+        assertEquals(null, DefaultServer.from("http://insecure.lan").url)
+        assertEquals("https://homolog.usesecuro.com/", DefaultServer.from("https://homolog.usesecuro.com").url?.value)
+    }
+
+    @Test
+    fun buildWithDefaultServerOpensOnWelcome() {
+        viewModel = withDefaultServer()
+
+        assertEquals(OnboardingUiState.Welcome(), state)
+    }
+
+    @Test
+    fun signInToDefaultServerSavesItAndCompletes() = runTest {
+        viewModel = withDefaultServer()
+
+        viewModel.onAction(OnboardingAction.SignInToDefaultServer)
+
+        assertEquals(OnboardingUiState.Completed, state)
+        assertEquals("https://homolog.usesecuro.com/", repository.serverConfig.first()!!.baseUrl)
+    }
+
+    @Test
+    fun welcomeLocksWhileConnectingToDefaultServer() = runTest {
+        viewModel = withDefaultServer()
+        val gate = CompletableDeferred<Unit>()
+        repository.serverCheckGate = gate
+
+        viewModel.onAction(OnboardingAction.SignInToDefaultServer)
+        assertEquals(OnboardingUiState.Welcome(isConnecting = true), state)
+        // Neither a second tap nor the own-server link leaves the screen mid-check.
+        viewModel.onAction(OnboardingAction.UseOwnServer)
+        assertEquals(OnboardingUiState.Welcome(isConnecting = true), state)
+
+        gate.complete(Unit)
+        assertEquals(OnboardingUiState.Completed, state)
+    }
+
+    @Test
+    fun unreachableDefaultServerSaysSoPlainlyAndRetryClearsIt() {
+        viewModel = withDefaultServer()
+        repository.nextServerCheckResult = ServerCheckResult.Failure(ConnectionError.TIMEOUT)
+
+        viewModel.onAction(OnboardingAction.SignInToDefaultServer)
+        assertEquals(OnboardingUiState.Welcome(failure = OnboardingFailure.HostedUnavailable), state)
+
+        viewModel.onAction(OnboardingAction.Retry)
+        assertEquals(OnboardingUiState.Welcome(), state)
+    }
+
+    @Test
+    fun defaultServerAnsweringAsSomethingElseIsAlsoUnavailable() {
+        viewModel = withDefaultServer()
+        repository.nextServerCheckResult = ServerCheckResult.NotSecuro
+
+        viewModel.onAction(OnboardingAction.SignInToDefaultServer)
+
+        assertEquals(OnboardingUiState.Welcome(failure = OnboardingFailure.HostedUnavailable), state)
+    }
+
+    @Test
+    fun ownServerOpensAddressStepAndBackReturnsToWelcome() {
+        viewModel = withDefaultServer()
+
+        viewModel.onAction(OnboardingAction.UseOwnServer)
+        assertEquals(OnboardingUiState.EnterServer(canGoBack = true), state)
+
+        viewModel.onAction(OnboardingAction.BackToWelcome)
+        assertEquals(OnboardingUiState.Welcome(), state)
     }
 
     @Test

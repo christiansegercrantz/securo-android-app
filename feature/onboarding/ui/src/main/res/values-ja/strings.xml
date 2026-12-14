@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Securo へようこそ</string>
+    <string name="feature_onboarding_ui_welcome_body">Securo アカウントにサインインするか、ご自身でホストしているサーバーに接続してください。</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Securo にサインイン</string>
+    <string name="feature_onboarding_ui_welcome_own_server">自分のサーバーを使う</string>
+    <string name="feature_onboarding_ui_error_hosted_title">現在 Securo を利用できません</string>
+    <string name="feature_onboarding_ui_error_hosted_body">インターネット接続を確認して、しばらくしてからもう一度お試しください。</string>
     <string name="feature_onboarding_ui_server_title">Securo サーバーに接続</string>
     <string name="feature_onboarding_ui_server_body">Securo はあなたが管理するサーバーで動作します。続けるにはそのアドレスを入力してください。</string>
     <string name="feature_onboarding_ui_server_label">サーバーのアドレス</string>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">ברוכים הבאים ל-Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">היכנסו לחשבון Securo שלכם או חברו שרת שאתם מארחים בעצמכם.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">כניסה ל-Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">שימוש בשרת משלי</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Securo לא זמין כרגע</string>
+    <string name="feature_onboarding_ui_error_hosted_body">בדקו את החיבור לאינטרנט ונסו שוב בעוד רגע.</string>
     <string name="feature_onboarding_ui_server_title">התחברות לשרת Securo שלכם</string>
     <string name="feature_onboarding_ui_server_body">Securo פועל על שרת שבשליטתכם. הזינו את הכתובת שלו כדי להמשיך.</string>
     <string name="feature_onboarding_ui_server_label">כתובת השרת</string>

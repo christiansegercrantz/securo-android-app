@@ -48,6 +48,8 @@ internal fun FailureDialog(
 private fun OnboardingFailure.messages(): Pair<Int, Int> = when (this) {
     OnboardingFailure.NotSecuro ->
         R.string.feature_onboarding_ui_error_not_securo_title to R.string.feature_onboarding_ui_error_not_securo_body
+    OnboardingFailure.HostedUnavailable ->
+        R.string.feature_onboarding_ui_error_hosted_title to R.string.feature_onboarding_ui_error_hosted_body
     OnboardingFailure.LocalAuthDisabled ->
         R.string.feature_onboarding_ui_error_sso_only_title to R.string.feature_onboarding_ui_error_sso_only_body
     is OnboardingFailure.Connection -> when (error) {

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Вітаємо в Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">Увійдіть у свій обліковий запис Securo або підключіть власний сервер.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Увійти в Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">Використати власний сервер</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Securo зараз недоступний</string>
+    <string name="feature_onboarding_ui_error_hosted_body">Перевірте підключення до інтернету й спробуйте ще раз трохи згодом.</string>
     <string name="feature_onboarding_ui_server_title">Підключіться до свого сервера Securo</string>
     <string name="feature_onboarding_ui_server_body">Securo працює на сервері, яким керуєте ви. Введіть його адресу, щоб продовжити.</string>
     <string name="feature_onboarding_ui_server_label">Адреса сервера</string>

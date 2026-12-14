@@ -6,7 +6,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.net.URI
 import java.net.URLDecoder
 import java.net.URLEncoder
-import java.nio.charset.StandardCharsets
 
 /**
  * Pluggy Connect's page, loaded the way its React Native SDK loads it (`react-native-pluggy-connect`),
@@ -75,7 +74,7 @@ internal fun pluggyConnectUrl(token: String, updateItemId: String?, language: St
         add("lang" to pluggyLanguage(language))
         add("theme" to if (dark) "dark" else "light")
     }
-    return PLUGGY_CONNECT_URL + "/?" + params.joinToString("&") { (key, value) -> key + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8) }
+    return PLUGGY_CONNECT_URL + "/?" + params.joinToString("&") { (key, value) -> key + "=" + URLEncoder.encode(value, UTF_8) }
 }
 
 /** Connect speaks Portuguese, Spanish and English. */
@@ -110,7 +109,10 @@ private fun queryParams(url: String): Map<String, String> {
     }.toMap()
 }
 
-private fun decode(text: String): String = runCatching { URLDecoder.decode(text, StandardCharsets.UTF_8) }.getOrDefault(text)
+private fun decode(text: String): String = runCatching { URLDecoder.decode(text, UTF_8) }.getOrDefault(text)
+
+/** The charset by name: `URLEncoder` and `URLDecoder` take a `Charset` only from API 33. */
+private const val UTF_8 = "UTF-8"
 
 /** Connect's messages are a few hundred characters; anything far larger isn't one of them. */
 private const val MAX_MESSAGE_CHARS = 16_384

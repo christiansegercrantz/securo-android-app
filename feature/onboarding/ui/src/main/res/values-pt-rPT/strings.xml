@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Configure este servidor na web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Este servidor só permite início de sessão único, por isso a primeira conta não pode ser criada aqui. Conclua a configuração num navegador e volte a ligar.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">O seu dinheiro num só lugar</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Ligue os seus bancos, veja para onde vai cada euro e receba um aviso antes de ultrapassar o orçamento.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Experimentar grátis durante %1$d dias</string>
     <string name="feature_onboarding_ui_welcome_create_account">Criar a minha conta</string>
     <string name="feature_onboarding_ui_welcome_have_account">Já tenho uma conta</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">Enviámos para %1$s uma ligação para criar a sua palavra-passe. Depois é só entrar.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir o meu e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Já criei a palavra-passe, entrar</string>
+    <string name="feature_onboarding_ui_benefit_banks">Todos os seus bancos e cartões juntos</string>
+    <string name="feature_onboarding_ui_benefit_spending">Veja para onde vai cada euro</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Receba um aviso antes de esgotar o orçamento</string>
+    <string name="feature_onboarding_ui_proof_people">Mais de %1$s pessoas já usam o Securo</string>
+    <string name="feature_onboarding_ui_proof_banks">Mais de %1$d bancos do Brasil via Open Finance, só leitura</string>
+    <string name="feature_onboarding_ui_plans_recommended">Recomendado</string>
 </resources>

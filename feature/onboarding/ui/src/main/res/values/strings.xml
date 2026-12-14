@@ -78,7 +78,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Set up this server on the web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">This server only allows single sign-on, so the first account can\'t be created here. Finish setup in a browser, then connect again.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Your money, in one place</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Connect your banks, see where every penny goes and get a heads-up before a budget runs out.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Try it free for %1$d days</string>
     <string name="feature_onboarding_ui_welcome_create_account">Create my account</string>
     <string name="feature_onboarding_ui_welcome_have_account">I already have an account</string>
@@ -121,4 +120,10 @@
     <string name="feature_onboarding_ui_ready_body">We sent a link to %1$s to create your password. Then just sign in.</string>
     <string name="feature_onboarding_ui_ready_open_email">Open my email</string>
     <string name="feature_onboarding_ui_ready_sign_in">I\'ve set my password, sign in</string>
+    <string name="feature_onboarding_ui_benefit_banks">All your banks and cards together</string>
+    <string name="feature_onboarding_ui_benefit_spending">See where every bit of money goes</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Get warned before a budget runs out</string>
+    <string name="feature_onboarding_ui_proof_people">More than %1$s people already use Securo</string>
+    <string name="feature_onboarding_ui_proof_banks">More than %1$d banks in Brazil via Open Finance, read-only</string>
+    <string name="feature_onboarding_ui_plans_recommended">Recommended</string>
 </resources>

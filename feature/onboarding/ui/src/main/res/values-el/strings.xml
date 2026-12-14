@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Ρυθμίστε αυτόν τον διακομιστή στο web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Αυτός ο διακομιστής επιτρέπει μόνο ενιαία σύνδεση (SSO), οπότε ο πρώτος λογαριασμός δεν μπορεί να δημιουργηθεί εδώ. Ολοκληρώστε τη ρύθμιση σε πρόγραμμα περιήγησης και συνδεθείτε ξανά.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Τα χρήματά σας σε ένα μέρος</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Συνδέστε τις τράπεζές σας, δείτε πού πηγαίνει κάθε ευρώ και λάβετε ειδοποίηση πριν ξεπεράσετε έναν προϋπολογισμό.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Δοκιμάστε δωρεάν για %1$d ημέρες</string>
     <string name="feature_onboarding_ui_welcome_create_account">Δημιουργία λογαριασμού</string>
     <string name="feature_onboarding_ui_welcome_have_account">Έχω ήδη λογαριασμό</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">Στείλαμε στο %1$s έναν σύνδεσμο για να δημιουργήσετε κωδικό. Μετά απλώς συνδεθείτε.</string>
     <string name="feature_onboarding_ui_ready_open_email">Άνοιγμα email</string>
     <string name="feature_onboarding_ui_ready_sign_in">Έφτιαξα κωδικό, σύνδεση</string>
+    <string name="feature_onboarding_ui_benefit_banks">Όλες οι τράπεζες και οι κάρτες σας μαζί</string>
+    <string name="feature_onboarding_ui_benefit_spending">Δείτε πού πηγαίνει κάθε ευρώ</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Λάβετε ειδοποίηση πριν ξεπεράσετε έναν προϋπολογισμό</string>
+    <string name="feature_onboarding_ui_proof_people">Πάνω από %1$s άτομα χρησιμοποιούν ήδη το Securo</string>
+    <string name="feature_onboarding_ui_proof_banks">Πάνω από %1$d τράπεζες της Βραζιλίας μέσω Open Finance, μόνο ανάγνωση</string>
+    <string name="feature_onboarding_ui_plans_recommended">Προτείνεται</string>
 </resources>

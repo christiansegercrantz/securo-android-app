@@ -4,7 +4,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.PieChart
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -15,6 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.usesecuro.core.designsystem.R as DesignR
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -25,7 +33,9 @@ import com.usesecuro.feature.onboarding.ui.R
 
 /**
  * The first screen on builds with a default server. Most people have a hosted account, so signing
- * in to it is the one filled button; a server of one's own is the quieter way below it.
+ * in to it is the one filled button; a server of one's own is the quieter way below it. On store
+ * builds the screen sells: what Securo does, how many people use it and why it can be trusted, each
+ * one true and checkable, between the title and the decision.
  */
 @Composable
 internal fun WelcomeStep(
@@ -48,10 +58,27 @@ internal fun WelcomeStep(
         if (state.canSubscribe) {
             // Sold in a store: most people here have no account yet, so trying it is the filled
             // button, and the free days are in its words, where the decision is made.
-            StepHeader(
-                title = stringResource(R.string.feature_onboarding_ui_welcome_sell_title),
-                body = stringResource(R.string.feature_onboarding_ui_welcome_sell_body),
+            Text(
+                text = stringResource(R.string.feature_onboarding_ui_welcome_sell_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
             )
+            // What Securo does as three scannable lines with icons, where a paragraph was: people
+            // deciding whether to try an app skim, they don't read.
+            Column(
+                modifier = Modifier.padding(vertical = dims.spacing.xs),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+            ) {
+                BenefitRow(Icons.Rounded.AccountBalance, stringResource(R.string.feature_onboarding_ui_benefit_banks))
+                BenefitRow(Icons.Rounded.PieChart, stringResource(R.string.feature_onboarding_ui_benefit_spending))
+                BenefitRow(
+                    Icons.Rounded.NotificationsActive,
+                    stringResource(R.string.feature_onboarding_ui_benefit_alerts),
+                )
+            }
+            PeopleProof()
             Button(
                 onClick = { onAction(OnboardingAction.StartSubscription) },
                 enabled = !state.isConnecting,
@@ -72,6 +99,7 @@ internal fun WelcomeStep(
             ) {
                 Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
             }
+            BankProof(Modifier.padding(top = dims.spacing.xs))
         } else {
             StepHeader(
                 title = stringResource(R.string.feature_onboarding_ui_welcome_title),

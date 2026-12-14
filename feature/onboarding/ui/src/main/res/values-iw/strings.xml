@@ -72,7 +72,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">הגדרת השרת דרך הדפדפן</string>
     <string name="feature_onboarding_ui_error_sso_only_body">השרת הזה מאפשר רק כניסה יחידה (SSO), ולכן אי אפשר ליצור כאן את המשתמש הראשון. סיימו את ההגדרה בדפדפן, ואז התחברו שוב.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">הכסף שלך במקום אחד</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">חברו את הבנקים, ראו לאן הולך כל שקל וקבלו התראה לפני שתקציב נגמר.</string>
     <string name="feature_onboarding_ui_welcome_try_free">נסו בחינם ל־%1$d ימים</string>
     <string name="feature_onboarding_ui_welcome_create_account">יצירת חשבון</string>
     <string name="feature_onboarding_ui_welcome_have_account">כבר יש לי חשבון</string>
@@ -115,4 +114,10 @@
     <string name="feature_onboarding_ui_ready_body">שלחנו אל %1$s קישור ליצירת סיסמה. אחר כך פשוט מתחברים.</string>
     <string name="feature_onboarding_ui_ready_open_email">פתיחת האימייל</string>
     <string name="feature_onboarding_ui_ready_sign_in">יצרתי סיסמה, להתחברות</string>
+    <string name="feature_onboarding_ui_benefit_banks">כל הבנקים והכרטיסים שלכם יחד</string>
+    <string name="feature_onboarding_ui_benefit_spending">ראו לאן הולך כל שקל</string>
+    <string name="feature_onboarding_ui_benefit_alerts">קבלו התראה לפני שהתקציב נגמר</string>
+    <string name="feature_onboarding_ui_proof_people">יותר מ־%1$s אנשים כבר משתמשים ב־Securo</string>
+    <string name="feature_onboarding_ui_proof_banks">יותר מ־%1$d בנקים בברזיל דרך Open Finance, קריאה בלבד</string>
+    <string name="feature_onboarding_ui_plans_recommended">מומלץ</string>
 </resources>

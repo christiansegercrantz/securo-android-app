@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Настройте этот сервер в веб-версии</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Этот сервер допускает только единый вход (SSO), поэтому первую учётную запись здесь создать нельзя. Завершите настройку в браузере и подключитесь снова.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Ваши деньги в одном месте</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Подключите банки, смотрите, куда уходит каждый рубль, и получайте предупреждение до того, как бюджет закончится.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Попробовать бесплатно %1$d дн.</string>
     <string name="feature_onboarding_ui_welcome_create_account">Создать аккаунт</string>
     <string name="feature_onboarding_ui_welcome_have_account">У меня уже есть аккаунт</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">Мы отправили на %1$s ссылку для создания пароля. Затем просто войдите.</string>
     <string name="feature_onboarding_ui_ready_open_email">Открыть почту</string>
     <string name="feature_onboarding_ui_ready_sign_in">Пароль создан, войти</string>
+    <string name="feature_onboarding_ui_benefit_banks">Все ваши банки и карты вместе</string>
+    <string name="feature_onboarding_ui_benefit_spending">Смотрите, куда уходит каждый рубль</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Получайте предупреждение до того, как бюджет закончится</string>
+    <string name="feature_onboarding_ui_proof_people">Securo уже пользуются более %1$s человек</string>
+    <string name="feature_onboarding_ui_proof_banks">Более %1$d банков Бразилии через Open Finance, только чтение</string>
+    <string name="feature_onboarding_ui_plans_recommended">Рекомендуем</string>
 </resources>

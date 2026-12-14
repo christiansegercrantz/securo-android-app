@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Stel deze server in via het web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Deze server staat alleen eenmalige aanmelding toe, dus het eerste account kan hier niet worden gemaakt. Rond de installatie af in een browser en maak daarna opnieuw verbinding.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Je geld op één plek</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Koppel je banken, zie waar elke euro heen gaat en krijg een seintje voordat een budget op is.</string>
     <string name="feature_onboarding_ui_welcome_try_free">%1$d dagen gratis proberen</string>
     <string name="feature_onboarding_ui_welcome_create_account">Mijn account maken</string>
     <string name="feature_onboarding_ui_welcome_have_account">Ik heb al een account</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">We hebben een link naar %1$s gestuurd om je wachtwoord te maken. Daarna log je gewoon in.</string>
     <string name="feature_onboarding_ui_ready_open_email">Mijn e-mail openen</string>
     <string name="feature_onboarding_ui_ready_sign_in">Wachtwoord gemaakt, inloggen</string>
+    <string name="feature_onboarding_ui_benefit_banks">Al je banken en kaarten bij elkaar</string>
+    <string name="feature_onboarding_ui_benefit_spending">Zie waar elke euro naartoe gaat</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Krijg een seintje voordat een budget op is</string>
+    <string name="feature_onboarding_ui_proof_people">Meer dan %1$s mensen gebruiken Securo al</string>
+    <string name="feature_onboarding_ui_proof_banks">Meer dan %1$d banken in Brazilië via Open Finance, alleen-lezen</string>
+    <string name="feature_onboarding_ui_plans_recommended">Aanbevolen</string>
 </resources>

@@ -3,6 +3,7 @@ package com.usesecuro.feature.onboarding.ui.component
 import android.text.format.DateFormat
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,8 +14,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -28,6 +32,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -38,6 +44,8 @@ import com.usesecuro.core.designsystem.component.ShimmerContainer
 import com.usesecuro.core.designsystem.component.loadingSemantics
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.badge.BadgeSize
+import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
 import com.usesecuro.feature.onboarding.repositoryapi.OfferPlan
@@ -92,6 +100,8 @@ internal fun PlansStep(
                             plan = plan,
                             cycle = state.cycle,
                             selected = plan.id == state.selectedPlanId,
+                            // The larger plan, the one the step opens with (SubscribeFlow.plansFor).
+                            recommended = plan == offer.plans.last(),
                             onSelect = { onAction(OnboardingAction.PlanSelected(plan.id)) },
                         )
                     }
@@ -120,11 +130,14 @@ internal fun PlansFooter(
     modifier: Modifier = Modifier,
 ) {
     val offer = state.offer ?: return
+    val dims = MaterialTheme.dims
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // The crowd next to the button: the last doubt before tapping is "do others pay for this?".
+        PeopleProof(compactSize = true, modifier = Modifier.padding(bottom = dims.spacing.xs))
         Button(
             onClick = { onAction(OnboardingAction.ContinueToEmail) },
             enabled = state.selectedPlan != null,
@@ -170,10 +183,17 @@ private fun CycleSwitch(cycle: BillingCycle, savingsPercent: Int, onSelect: (Bil
 
 /** One plan: a radio card with its price per month and what it adds, the whole card tappable. */
 @Composable
-private fun PlanCard(plan: OfferPlan, cycle: BillingCycle, selected: Boolean, onSelect: () -> Unit) {
+private fun PlanCard(
+    plan: OfferPlan,
+    cycle: BillingCycle,
+    selected: Boolean,
+    recommended: Boolean,
+    onSelect: () -> Unit,
+) {
     val dims = MaterialTheme.dims
     val colors = MaterialTheme.colorScheme
     val price = plan.price(cycle)
+    Box {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = if (selected) colors.primaryContainer else colors.surfaceContainer,
@@ -238,6 +258,30 @@ private fun PlanCard(plan: OfferPlan, cycle: BillingCycle, selected: Boolean, on
             }
         }
     }
+        if (recommended) RecommendedBadge(Modifier.align(Alignment.TopEnd))
+    }
+}
+
+/**
+ * "Recommended" on the card's top edge, half outside it like a tag: it marks the plan without
+ * taking a line of the card, so the decision still fits on one screen.
+ */
+@Composable
+private fun RecommendedBadge(modifier: Modifier = Modifier) {
+    StatusBadge(
+        text = stringResource(R.string.feature_onboarding_ui_plans_recommended),
+        color = MaterialTheme.colorScheme.onPrimary,
+        containerColor = MaterialTheme.colorScheme.primary,
+        size = BadgeSize.Regular,
+        icon = Icons.Rounded.AutoAwesome,
+        modifier = modifier
+            .padding(end = MaterialTheme.dims.spacing.l)
+            .layout { measurable, constraints ->
+                // Centred on the card's border: half of the tag sits above the card.
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, -placeable.height / 2) }
+            },
+    )
 }
 
 /** What each plan adds, in three lines; the site's price page has the full list. */
@@ -268,15 +312,18 @@ private fun ChargeTimeline(trialDays: Int, firstCharge: LocalDate, price: String
     ) {
         if (trialDays > 0) {
             TimelineRow(
+                icon = Icons.Rounded.LockOpen,
                 title = stringResource(R.string.feature_onboarding_ui_plans_today),
                 body = stringResource(R.string.feature_onboarding_ui_plans_today_body),
             )
             TimelineRow(
+                icon = Icons.Rounded.Event,
                 title = day,
                 body = stringResource(R.string.feature_onboarding_ui_plans_first_charge, price),
             )
         } else {
             TimelineRow(
+                icon = Icons.Rounded.Event,
                 title = stringResource(R.string.feature_onboarding_ui_plans_today),
                 body = stringResource(R.string.feature_onboarding_ui_plans_charge_now, price),
             )
@@ -285,9 +332,15 @@ private fun ChargeTimeline(trialDays: Int, firstCharge: LocalDate, price: String
 }
 
 @Composable
-private fun TimelineRow(title: String, body: String) {
+private fun TimelineRow(icon: ImageVector, title: String, body: String) {
     val dims = MaterialTheme.dims
     Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(dims.icon.regular),
+        )
         Text(
             text = title,
             style = MaterialTheme.typography.labelLarge,

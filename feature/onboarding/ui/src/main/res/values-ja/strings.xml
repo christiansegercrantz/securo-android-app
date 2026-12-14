@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">このサーバーはウェブでセットアップしてください</string>
     <string name="feature_onboarding_ui_error_sso_only_body">このサーバーはシングルサインオンのみを許可しているため、ここでは最初のアカウントを作成できません。ブラウザでセットアップを完了してから、もう一度接続してください。</string>
     <string name="feature_onboarding_ui_welcome_sell_title">お金のことを、ひとつの場所で</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">銀行を連携して、お金の行き先をひと目で。予算を超える前にお知らせします。</string>
     <string name="feature_onboarding_ui_welcome_try_free">%1$d日間無料で試す</string>
     <string name="feature_onboarding_ui_welcome_create_account">アカウントを作成</string>
     <string name="feature_onboarding_ui_welcome_have_account">アカウントをお持ちの方</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">%1$s にパスワード作成用のリンクを送りました。作成したらログインしてください。</string>
     <string name="feature_onboarding_ui_ready_open_email">メールを開く</string>
     <string name="feature_onboarding_ui_ready_sign_in">パスワードを作成済み、ログイン</string>
+    <string name="feature_onboarding_ui_benefit_banks">銀行もカードもまとめて</string>
+    <string name="feature_onboarding_ui_benefit_spending">お金の行き先がひと目でわかる</string>
+    <string name="feature_onboarding_ui_benefit_alerts">予算を超える前にお知らせ</string>
+    <string name="feature_onboarding_ui_proof_people">%1$s人以上がすでにSecuroを利用中</string>
+    <string name="feature_onboarding_ui_proof_banks">Open Finance でブラジルの %1$d 以上の銀行に対応（読み取り専用）</string>
+    <string name="feature_onboarding_ui_plans_recommended">おすすめ</string>
 </resources>

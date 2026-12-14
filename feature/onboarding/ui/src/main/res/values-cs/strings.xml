@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">Nastavte tento server na webu</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Tento server povoluje jen jednotné přihlášení (SSO), takže první účet tu nelze vytvořit. Dokončete nastavení v prohlížeči a pak se připojte znovu.</string>
     <string name="feature_onboarding_ui_welcome_sell_title">Vaše peníze na jednom místě</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">Propojte své banky, uvidíte, kam jde každá koruna, a dostanete upozornění dřív, než přečerpáte rozpočet.</string>
     <string name="feature_onboarding_ui_welcome_try_free">Vyzkoušet zdarma na %1$d dní</string>
     <string name="feature_onboarding_ui_welcome_create_account">Vytvořit účet</string>
     <string name="feature_onboarding_ui_welcome_have_account">Už mám účet</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">Na %1$s jsme poslali odkaz pro vytvoření hesla. Pak se stačí přihlásit.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otevřít e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Heslo mám, přihlásit se</string>
+    <string name="feature_onboarding_ui_benefit_banks">Všechny banky a karty pohromadě</string>
+    <string name="feature_onboarding_ui_benefit_spending">Podívejte se, kam jde každá koruna</string>
+    <string name="feature_onboarding_ui_benefit_alerts">Dostanete upozornění dřív, než překročíte rozpočet</string>
+    <string name="feature_onboarding_ui_proof_people">Securo už používá přes %1$s lidí</string>
+    <string name="feature_onboarding_ui_proof_banks">Přes %1$d bank v Brazílii přes Open Finance, jen čtení</string>
+    <string name="feature_onboarding_ui_plans_recommended">Doporučeno</string>
 </resources>

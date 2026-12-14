@@ -69,7 +69,6 @@
     <string name="feature_onboarding_ui_error_sso_only_title">इस सर्वर को वेब पर सेट करें</string>
     <string name="feature_onboarding_ui_error_sso_only_body">यह सर्वर केवल सिंगल साइन-ऑन की अनुमति देता है, इसलिए पहला अकाउंट यहाँ नहीं बनाया जा सकता। ब्राउज़र में सेटअप पूरा करें, फिर से कनेक्ट करें।</string>
     <string name="feature_onboarding_ui_welcome_sell_title">आपका पैसा, एक ही जगह</string>
-    <string name="feature_onboarding_ui_welcome_sell_body">अपने बैंक जोड़ें, देखें हर रुपया कहाँ जाता है, और बजट खत्म होने से पहले सूचना पाएँ।</string>
     <string name="feature_onboarding_ui_welcome_try_free">%1$d दिन मुफ़्त आज़माएँ</string>
     <string name="feature_onboarding_ui_welcome_create_account">मेरा खाता बनाएँ</string>
     <string name="feature_onboarding_ui_welcome_have_account">मेरे पास पहले से खाता है</string>
@@ -112,4 +111,10 @@
     <string name="feature_onboarding_ui_ready_body">हमने %1$s पर पासवर्ड बनाने का लिंक भेजा है। फिर बस साइन इन करें।</string>
     <string name="feature_onboarding_ui_ready_open_email">मेरा ईमेल खोलें</string>
     <string name="feature_onboarding_ui_ready_sign_in">पासवर्ड बना लिया, साइन इन करें</string>
+    <string name="feature_onboarding_ui_benefit_banks">आपके सभी बैंक और कार्ड एक साथ</string>
+    <string name="feature_onboarding_ui_benefit_spending">देखें कि हर रुपया कहाँ जाता है</string>
+    <string name="feature_onboarding_ui_benefit_alerts">बजट खत्म होने से पहले चेतावनी पाएँ</string>
+    <string name="feature_onboarding_ui_proof_people">%1$s से ज़्यादा लोग पहले से Securo इस्तेमाल करते हैं</string>
+    <string name="feature_onboarding_ui_proof_banks">Open Finance से ब्राज़ील के %1$d+ बैंक, सिर्फ़ पढ़ने के लिए</string>
+    <string name="feature_onboarding_ui_plans_recommended">सुझाया गया</string>
 </resources>

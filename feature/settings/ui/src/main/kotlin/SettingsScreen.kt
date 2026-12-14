@@ -1,5 +1,10 @@
 package com.usesecuro.feature.settings.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.core.net.toUri
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.theme.contentSidePadding
@@ -390,7 +395,28 @@ internal fun SettingsScreen(
             onDismiss = { dialog = null },
         )
 
-        Dialog.DELETE_ACCOUNT -> DeleteAccountDialog(
+        Dialog.DELETE_ACCOUNT -> if (isHostedSecuro(uiState.serverHost)) {
+            val context = LocalContext.current
+            val uriHandler = LocalUriHandler.current
+            val email = uiState.user?.email
+                ?: stringResource(R.string.feature_settings_ui_delete_account_unknown_email)
+            val subject = stringResource(R.string.feature_settings_ui_delete_account_mail_subject)
+            val body = stringResource(R.string.feature_settings_ui_delete_account_mail_body, email)
+            HostedDeleteAccountDialog(
+                email = uiState.user?.email,
+                onRequest = {
+                    dialog = null
+                    val intent = Intent(Intent.ACTION_SENDTO, HostedSecuro.deletionMailto(subject, body).toUri())
+                    // No e-mail app: the privacy policy has the address and the other ways to ask.
+                    try {
+                        context.startActivity(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        uriHandler.openUri(HostedSecuro.PRIVACY_URL)
+                    }
+                },
+                onDismiss = { dialog = null },
+            )
+        } else DeleteAccountDialog(
             email = uiState.user?.email,
             serverHost = uiState.serverHost,
             onSignOut = {

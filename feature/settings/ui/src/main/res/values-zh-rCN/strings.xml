@@ -97,6 +97,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">其地址</string>
     <string name="feature_settings_ui_delete_account_confirm">退出登录并从此设备移除</string>
     <string name="feature_settings_ui_delete_account_close">关闭</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">向 Securo 团队发送请求</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">你的账户（%1$s）及其在 Securo 中的所有数据将被删除。我们会打开一封已写好请求的邮件：发送即可，我们会通过邮件确认删除。财务数据会在 90 天内清除。\n\n如果你通过 Google Play 订阅，也请在那里取消订阅：删除账户不会停止 Google Play 的扣费。</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">申请删除</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">删除我的 Securo 账户</string>
+    <string name="feature_settings_ui_delete_account_mail_body">请删除我的 Securo 账户及其数据。\n\n账户：%1$s</string>
     <string name="feature_settings_ui_workspaces">工作区</string>
     <string name="feature_settings_ui_workspace_subtitle">工作区</string>
     <string name="feature_settings_ui_workspace_subtitle_role">工作区 · %1$s</string>

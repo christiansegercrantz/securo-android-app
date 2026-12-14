@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">son adresse</string>
     <string name="feature_settings_ui_delete_account_confirm">Se déconnecter et effacer de cet appareil</string>
     <string name="feature_settings_ui_delete_account_close">Fermer</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Envoie une demande à l\'équipe Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Votre compte (%1$s) et toutes ses données dans Securo seront supprimés. Nous ouvrons un e-mail avec la demande déjà rédigée : envoyez-le, et nous confirmerons la suppression par e-mail. Les données financières sont effacées sous 90 jours.\n\nSi vous êtes abonné via Google Play, résiliez aussi l\'abonnement là-bas : supprimer le compte n\'arrête pas la facturation Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Demander la suppression</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Supprimer mon compte Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Merci de supprimer mon compte Securo et ses données.\n\nCompte : %1$s</string>
     <string name="feature_settings_ui_workspaces">Espaces de travail</string>
     <string name="feature_settings_ui_workspace_subtitle">Espace de travail</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Espace de travail · %1$s</string>

@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">su dirección</string>
     <string name="feature_settings_ui_delete_account_confirm">Cerrar sesión y quitar de este dispositivo</string>
     <string name="feature_settings_ui_delete_account_close">Cerrar</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Envía una solicitud al equipo de Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Tu cuenta (%1$s) y todos sus datos en Securo se eliminarán. Abriremos un correo con la solicitud ya escrita: envíalo y te confirmaremos la eliminación por correo. Los datos financieros se borran en un plazo de 90 días.\n\nSi te suscribiste a través de Google Play, cancela también allí la suscripción: eliminar la cuenta no detiene el cobro de Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Solicitar eliminación</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Eliminar mi cuenta de Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Solicito la eliminación de mi cuenta de Securo y de sus datos.\n\nCuenta: %1$s</string>
     <string name="feature_settings_ui_workspaces">Espacios de trabajo</string>
     <string name="feature_settings_ui_workspace_subtitle">Espacio de trabajo</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Espacio de trabajo · %1$s</string>

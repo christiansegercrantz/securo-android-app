@@ -98,11 +98,18 @@ internal fun LazyListScope.accountSection(uiState: SettingsUiState, workspace: W
     }
     item { ActionRow(R.string.feature_settings_ui_change_server, onClick = actions.onChangeServer) }
     item { ActionRow(R.string.feature_settings_ui_sign_out, onClick = actions.onSignOut) }
-    // Play's account deletion requirement: Securo only lets its administrator delete accounts.
+    // Play's account deletion requirement. On the hosted Securo it is a request to the team; on a
+    // server of one's own only its administrator deletes accounts.
     item {
         ActionRow(
             R.string.feature_settings_ui_delete_account,
-            subtitle = stringResource(R.string.feature_settings_ui_delete_account_subtitle),
+            subtitle = stringResource(
+                if (isHostedSecuro(uiState.serverHost)) {
+                    R.string.feature_settings_ui_delete_account_hosted_subtitle
+                } else {
+                    R.string.feature_settings_ui_delete_account_subtitle
+                },
+            ),
             destructive = true,
             onClick = actions.onDeleteAccount,
         )

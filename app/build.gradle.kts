@@ -105,6 +105,10 @@ dependencies {
         runtimeOnly(project(":feature:$feature:repository"))
         runtimeOnly(project(":feature:$feature:data"))
     }
+    // The build sold on Google Play also sells the hosted Securo (gradle.properties, securo.store).
+    if (providers.gradleProperty("securo.store").orNull == "play") {
+        runtimeOnly(projects.feature.onboarding.play)
+    }
     // Document-AI is a screenless shared feature (no ui/navigation): its bindings are wired here.
     runtimeOnly(projects.feature.documentai.repository)
     runtimeOnly(projects.feature.documentai.data)

@@ -108,6 +108,10 @@ securoFeatures.forEach { feature ->
 }
 gradle.extra["securo.features"] = securoFeatures
 
+// Selling the hosted Securo through Google Play. Always built and tested; only the Play build ships
+// it (-Psecuro.store=play), so the APK on GitHub carries no Google code.
+include(":feature:onboarding:play")
+
 // Document-AI (Securo 0.22) is a shared service feature: reading receipts and statements through the
 // workspace's LLM connection. It has no screens of its own (the transactions and imports features
 // host its UI), so only these layers exist, and :app wires its bindings explicitly.

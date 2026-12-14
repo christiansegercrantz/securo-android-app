@@ -3,6 +3,7 @@ package com.usesecuro.feature.onboarding.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.account.AccountRules
+import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.common.unit.BYTES_PER_KB
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileResult
@@ -13,6 +14,8 @@ import com.usesecuro.feature.onboarding.repositoryapi.OnboardingRepository
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlParseResult
+import com.usesecuro.feature.onboarding.repositoryapi.SubscriptionStore
+import com.usesecuro.feature.onboarding.ui.OnboardingUiState.AccountReady
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.Completed
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.EnterServer
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.FirstRunSetup
@@ -27,6 +30,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
+import java.util.Optional
 import javax.inject.Inject
 
 @HiltViewModel
@@ -34,12 +38,21 @@ internal class OnboardingViewModel @Inject constructor(
     private val onboardingRepository: OnboardingRepository,
     private val documentFiles: DocumentFiles,
     private val defaultServer: DefaultServer,
+    subscriptionStore: Optional<SubscriptionStore>,
+    dayClock: DayClock,
 ) : ViewModel() {
 
     private val hasDefaultServer = defaultServer.url != null
 
-    private val _uiState = MutableStateFlow<OnboardingUiState>(if (hasDefaultServer) Welcome() else ownServer())
+    /** Only builds sold in a store, with a hosted server to open the account on, offer plans. */
+    private val canSubscribe = hasDefaultServer && subscriptionStore.isPresent
+
+    private val _uiState = MutableStateFlow<OnboardingUiState>(if (hasDefaultServer) welcome() else ownServer())
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
+
+    private val subscribe: SubscribeFlow? = subscriptionStore.orElse(null)?.takeIf { canSubscribe }
+        ?.let { SubscribeFlow(it, dayClock, viewModelScope, _uiState) }
+        ?.also { it.preload() }
 
     private val certificateState = MutableStateFlow(ClientCertificateUiState())
     val clientCertificate: StateFlow<ClientCertificateUiState> = combine(
@@ -79,14 +92,20 @@ internal class OnboardingViewModel @Inject constructor(
                 when (it) {
                     is EnterServer -> it.copy(failure = null)
                     is Welcome -> it.copy(failure = null)
+                    is AccountReady -> it.copy(failure = null)
                     else -> it
                 }
             }
             OnboardingAction.SignInToDefaultServer -> signInToDefaultServer()
             OnboardingAction.UseOwnServer -> updateStep<Welcome> { if (it.isConnecting) it else ownServer() }
             OnboardingAction.BackToWelcome -> updateStep<EnterServer> {
-                if (it.canGoBack && !it.isConnecting) Welcome() else it
+                if (it.canGoBack && !it.isConnecting) welcome() else it
             }
+            OnboardingAction.StartSubscription, is OnboardingAction.PlanSelected,
+            is OnboardingAction.CycleSelected, OnboardingAction.ContinueToEmail,
+            is OnboardingAction.EmailChanged, OnboardingAction.Pay,
+            OnboardingAction.DismissPaymentProblem, OnboardingAction.Back,
+            -> subscribe?.onAction(action)
             is OnboardingAction.SystemCertificateChosen -> useSystemCertificate(action.alias)
             is OnboardingAction.CertificateFilePicked -> readCertificateFile(action.uri)
             is OnboardingAction.CertificatePasswordEntered -> importCertificate(action.password)
@@ -119,12 +138,29 @@ internal class OnboardingViewModel @Inject constructor(
 
     /** One tap to the hosted Securo: the same check as an address typed in, without the typing. */
     private fun signInToDefaultServer() {
-        val step = _uiState.value as? Welcome ?: return
         val url = defaultServer.url ?: return
-        if (step.isConnecting) return
-        _uiState.value = step.copy(isConnecting = true)
-        check(url) { step.copy(failure = OnboardingFailure.HostedUnavailable) }
+        when (val step = _uiState.value) {
+            is Welcome -> if (!step.isConnecting) {
+                _uiState.value = step.copy(isConnecting = true)
+                check(url) { step.copy(failure = OnboardingFailure.HostedUnavailable) }
+            }
+            // The account was just opened: signing in is the same check, from the "ready" screen.
+            is AccountReady -> if (!step.isConnecting) {
+                _uiState.value = step.copy(isConnecting = true)
+                check(url) { step.copy(failure = OnboardingFailure.HostedUnavailable) }
+            }
+            // The e-mail already has an account: sign in to it instead.
+            is OnboardingUiState.Email -> if (!step.isPaying) {
+                val signingIn = welcome().copy(isConnecting = true)
+                _uiState.value = signingIn
+                check(url) { signingIn.copy(isConnecting = false, failure = OnboardingFailure.HostedUnavailable) }
+            }
+            else -> Unit
+        }
     }
+
+    // Also builds the first state, before the subscribe flow exists: 0 free days until the offer is read.
+    private fun welcome() = Welcome(canSubscribe = canSubscribe, trialDays = subscribe?.trialDays ?: 0)
 
     /** Checks [url] and moves on to sign-in or first-run setup, or back to [failed] with why not. */
     private fun check(url: ServerUrl, failed: (OnboardingFailure) -> OnboardingUiState) {

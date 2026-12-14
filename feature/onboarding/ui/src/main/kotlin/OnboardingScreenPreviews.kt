@@ -9,6 +9,7 @@ import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlParseResult
+import kotlinx.datetime.LocalDate
 
 @PreviewLightDark
 @LargeTextPreview
@@ -92,4 +93,87 @@ private fun OnboardingFirstRunSetupPreview() {
             onAction = {},
         )
     }
+}
+
+/** A store build's welcome: the free trial first, signing in second. */
+@Composable
+internal fun OnboardingWelcomeSellingSample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.Welcome(canSubscribe = true, trialDays = PreviewOffer.trialDays),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+/** The plans, the larger one selected on the annual price, with the day of the first charge. */
+@Composable
+internal fun OnboardingPlansSample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = PreviewPlans,
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+/** The e-mail step, the last thing asked before the store's payment sheet. */
+@Composable
+internal fun OnboardingEmailSample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.Email(plans = PreviewPlans, email = "ana@example.com"),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+/** Paid: the link to set a password went to the e-mail. */
+@Composable
+internal fun OnboardingAccountReadySample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.AccountReady(email = "ana@example.com"),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+private val PreviewPlans = OnboardingUiState.Plans(
+    offer = PreviewOffer,
+    selectedPlanId = PreviewOffer.plans.last().id,
+    firstCharge = LocalDate(PREVIEW_YEAR, 1, PREVIEW_DAY),
+)
+
+private const val PREVIEW_YEAR = 2027
+private const val PREVIEW_DAY = 16
+
+@PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun OnboardingWelcomeSellingPreview() {
+    OnboardingWelcomeSellingSample()
+}
+
+@PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun OnboardingPlansPreview() {
+    OnboardingPlansSample()
+}
+
+@PreviewLightDark
+@Composable
+private fun OnboardingEmailPreview() {
+    OnboardingEmailSample()
+}
+
+@PreviewLightDark
+@Composable
+private fun OnboardingAccountReadyPreview() {
+    OnboardingAccountReadySample()
 }

@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Wysłaliśmy na %1$s link do utworzenia hasła. Potem wystarczy się zalogować.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otwórz pocztę</string>
     <string name="feature_onboarding_ui_ready_sign_in">Hasło utworzone, zaloguj się</string>
+    <string name="feature_onboarding_ui_ready_password_title">Utwórz hasło</string>
+    <string name="feature_onboarding_ui_ready_password_body">Twoje konto %1$s jest gotowe. Wybierz hasło, którym będziesz się logować.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Zaloguj się do Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Wszystkie banki i karty razem</string>
     <string name="feature_onboarding_ui_benefit_spending">Zobacz, na co idzie każdy złoty</string>
     <string name="feature_onboarding_ui_benefit_alerts">Dostań ostrzeżenie, zanim przekroczysz budżet</string>

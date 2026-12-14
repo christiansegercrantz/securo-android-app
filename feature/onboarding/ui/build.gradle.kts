@@ -20,6 +20,9 @@ android {
 dependencies {
     // Reading the picked client certificate file.
     implementation(projects.core.files)
+    // Signing in right after the first password is set, so it isn't typed twice.
+    implementation(projects.feature.auth.repositoryApi)
+    testImplementation(projects.feature.auth.testing)
 
     screenshotTestImplementation(libs.screenshot.validation.api)
     screenshotTestImplementation(libs.androidx.compose.ui.tooling)

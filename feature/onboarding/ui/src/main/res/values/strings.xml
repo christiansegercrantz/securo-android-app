@@ -120,6 +120,9 @@
     <string name="feature_onboarding_ui_ready_body">We sent a link to %1$s to create your password. Then just sign in.</string>
     <string name="feature_onboarding_ui_ready_open_email">Open my email</string>
     <string name="feature_onboarding_ui_ready_sign_in">I\'ve set my password, sign in</string>
+    <string name="feature_onboarding_ui_ready_password_title">Create your password</string>
+    <string name="feature_onboarding_ui_ready_password_body">Your account %1$s is ready. Choose the password you\'ll sign in with.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Sign in to Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">All your banks and cards together</string>
     <string name="feature_onboarding_ui_benefit_spending">See where every bit of money goes</string>
     <string name="feature_onboarding_ui_benefit_alerts">Get warned before a budget runs out</string>

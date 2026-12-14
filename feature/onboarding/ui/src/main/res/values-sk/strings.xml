@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Na %1$s sme poslali odkaz na vytvorenie hesla. Potom sa stačí prihlásiť.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otvoriť e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Heslo mám, prihlásiť sa</string>
+    <string name="feature_onboarding_ui_ready_password_title">Vytvorte si heslo</string>
+    <string name="feature_onboarding_ui_ready_password_body">Váš účet %1$s je pripravený. Zvoľte heslo, ktorým sa budete prihlasovať.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Prihlásiť sa do Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Všetky banky a karty pokope</string>
     <string name="feature_onboarding_ui_benefit_spending">Pozrite sa, kam ide každé euro</string>
     <string name="feature_onboarding_ui_benefit_alerts">Dostanete upozornenie skôr, než prekročíte rozpočet</string>

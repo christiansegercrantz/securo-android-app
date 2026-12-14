@@ -26,6 +26,9 @@ interface OnboardingRepository {
 
     suspend fun completeOnboarding(url: ServerUrl)
 
+    /** Sets the first password of an account the hosted Securo just opened, with its first-access [token]. */
+    suspend fun setFirstPassword(url: ServerUrl, token: String, password: String): FirstPasswordResult
+
     /** Uses a certificate the user picked from Android's credential storage. */
     suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult
 

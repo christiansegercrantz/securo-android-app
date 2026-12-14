@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">%1$s にパスワード作成用のリンクを送りました。作成したらログインしてください。</string>
     <string name="feature_onboarding_ui_ready_open_email">メールを開く</string>
     <string name="feature_onboarding_ui_ready_sign_in">パスワードを作成済み、ログイン</string>
+    <string name="feature_onboarding_ui_ready_password_title">パスワードを作成</string>
+    <string name="feature_onboarding_ui_ready_password_body">アカウント %1$s の準備ができました。サインインに使うパスワードを決めてください。</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Securo にサインイン</string>
     <string name="feature_onboarding_ui_benefit_banks">銀行もカードもまとめて</string>
     <string name="feature_onboarding_ui_benefit_spending">お金の行き先がひと目でわかる</string>
     <string name="feature_onboarding_ui_benefit_alerts">予算を超える前にお知らせ</string>

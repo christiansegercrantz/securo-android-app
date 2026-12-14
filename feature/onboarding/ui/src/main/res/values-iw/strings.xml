@@ -114,6 +114,9 @@
     <string name="feature_onboarding_ui_ready_body">שלחנו אל %1$s קישור ליצירת סיסמה. אחר כך פשוט מתחברים.</string>
     <string name="feature_onboarding_ui_ready_open_email">פתיחת האימייל</string>
     <string name="feature_onboarding_ui_ready_sign_in">יצרתי סיסמה, להתחברות</string>
+    <string name="feature_onboarding_ui_ready_password_title">צרו סיסמה</string>
+    <string name="feature_onboarding_ui_ready_password_body">החשבון %1$s מוכן. בחרו את הסיסמה שבה תתחברו.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">כניסה ל-Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">כל הבנקים והכרטיסים שלכם יחד</string>
     <string name="feature_onboarding_ui_benefit_spending">ראו לאן הולך כל שקל</string>
     <string name="feature_onboarding_ui_benefit_alerts">קבלו התראה לפני שהתקציב נגמר</string>

@@ -131,6 +131,18 @@ internal fun OnboardingEmailSample() {
     }
 }
 
+/** Paid, and the site handed back the link: the password is chosen in the app. */
+@Composable
+internal fun OnboardingFirstPasswordSample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.AccountReady(email = "ana@example.com", firstAccessToken = "token"),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
 /** Paid: the link to set a password went to the e-mail. */
 @Composable
 internal fun OnboardingAccountReadySample() {
@@ -176,4 +188,10 @@ private fun OnboardingEmailPreview() {
 @Composable
 private fun OnboardingAccountReadyPreview() {
     OnboardingAccountReadySample()
+}
+
+@PreviewLightDark
+@Composable
+private fun OnboardingFirstPasswordPreview() {
+    OnboardingFirstPasswordSample()
 }

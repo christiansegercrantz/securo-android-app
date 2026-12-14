@@ -6,6 +6,7 @@ import com.usesecuro.core.network.auth.SessionTokenProvider
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
+import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerDetails
 import com.usesecuro.feature.onboarding.repositoryapi.ServerFeatures
@@ -176,6 +177,36 @@ class OnboardingRemoteDataSourceTest {
         server.enqueue(MockResponse(code = 403, body = """{"detail":"Setup already completed"}"""))
 
         assertEquals(CreateAdminResult.AlreadyCompleted, dataSource().createAdmin(url, adminRequest))
+    }
+
+    @Test
+    fun firstPasswordIsSetWithTheLinkToken() = runTest {
+        serveCertificate()
+        server.enqueue(MockResponse(body = """{"access_token":"session","token_type":"bearer"}"""))
+
+        val result = dataSource().setFirstPassword(url, "abc.def", "correct horse")
+
+        assertEquals(FirstPasswordResult.Set, result)
+        val request = server.takeRequest()
+        assertEquals("/api/auth/reset-password", request.url.encodedPath)
+        assertEquals("""{"token":"abc.def","password":"correct horse"}""", request.body?.utf8())
+    }
+
+    @Test
+    fun spentLinkAndRefusedPasswordAreToldApart() = runTest {
+        serveCertificate()
+        server.enqueue(MockResponse(code = 400, body = """{"detail":"RESET_PASSWORD_BAD_TOKEN"}"""))
+        server.enqueue(
+            MockResponse(code = 400, body = """{"detail":{"code":"RESET_PASSWORD_INVALID_PASSWORD","reason":"short"}}"""),
+        )
+        server.enqueue(MockResponse(code = 503))
+
+        assertEquals(FirstPasswordResult.LinkSpent, dataSource().setFirstPassword(url, "t", "correct horse"))
+        assertEquals(FirstPasswordResult.Rejected, dataSource().setFirstPassword(url, "t", "short"))
+        assertEquals(
+            FirstPasswordResult.Failure(ConnectionError.SERVER_ERROR),
+            dataSource().setFirstPassword(url, "t", "correct horse"),
+        )
     }
 
     private object NoSession : SessionTokenProvider {

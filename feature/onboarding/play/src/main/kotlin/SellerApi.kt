@@ -4,7 +4,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -41,7 +46,7 @@ internal class SellerApi(
         try {
             client.newCall(request).execute().use { response ->
                 when {
-                    response.isSuccessful -> SubscribeAnswer.Opened
+                    response.isSuccessful -> SubscribeAnswer.Opened(firstAccessTokenOf(response.body.string()))
                     response.code == HTTP_CONFLICT && errorOf(response.body.string()) == "email_taken" ->
                         SubscribeAnswer.EmailTaken
                     else -> SubscribeAnswer.Failed
@@ -51,6 +56,17 @@ internal class SellerApi(
             SubscribeAnswer.Failed
         }
     }
+
+    /**
+     * The token of the first-access link, when the site hands the link back (`firstAccess: { link }`)
+     * instead of e-mailing it. The link is the server's `/reset-password?token=…` page; only the token
+     * is kept, so the app sets the password itself.
+     */
+    private fun firstAccessTokenOf(body: String): String? = runCatching {
+        val link = json.decodeFromString(OpenedDto.serializer(), body).firstAccess
+            ?.let { it as? JsonObject }?.get("link")?.jsonPrimitive?.contentOrNull
+        link?.toHttpUrlOrNull()?.queryParameter("token")?.takeIf { it.isNotBlank() }
+    }.getOrNull()
 
     private fun errorOf(body: String): String? =
         runCatching { json.decodeFromString(ErrorDto.serializer(), body).error }.getOrNull()
@@ -65,7 +81,18 @@ internal class SellerApi(
     }
 }
 
-internal enum class SubscribeAnswer { Opened, EmailTaken, Failed }
+internal sealed interface SubscribeAnswer {
+    /** [firstAccessToken]: set when the site handed back the first-access link instead of e-mailing it. */
+    data class Opened(val firstAccessToken: String? = null) : SubscribeAnswer {
+        override fun toString(): String = "Opened(firstAccessToken=${firstAccessToken?.let { "***" }})"
+    }
+    data object EmailTaken : SubscribeAnswer
+    data object Failed : SubscribeAnswer
+}
+
+/** `firstAccess` is `{ link }`, or a word (`email`, `sign_in`) when there is no link to hand back. */
+@Serializable
+internal data class OpenedDto(val firstAccess: JsonElement? = null)
 
 @Serializable
 internal data class OfferDto(

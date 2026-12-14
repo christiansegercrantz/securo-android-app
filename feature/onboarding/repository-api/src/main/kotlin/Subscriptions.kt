@@ -48,8 +48,16 @@ sealed interface OfferResult {
 }
 
 sealed interface SubscribeResult {
-    /** Paid (or trial started) and the account was opened; the link to set a password went to [email]. */
-    data class Subscribed(val email: String) : SubscribeResult
+    /**
+     * Paid (or trial started) and the account was opened for [email].
+     *
+     * @property firstAccessToken the token that sets the account's first password, when the site hands
+     * it back so the password is chosen in the app; `null` when the link went to [email] instead.
+     */
+    data class Subscribed(val email: String, val firstAccessToken: String? = null) : SubscribeResult {
+        /** Never print the token: whoever holds it can take the account until it is used. */
+        override fun toString(): String = "Subscribed(email=$email, firstAccessToken=${firstAccessToken?.let { "***" }})"
+    }
 
     /** The e-mail already has an account. The purchase was not confirmed, so the store refunds it. */
     data object EmailTaken : SubscribeResult

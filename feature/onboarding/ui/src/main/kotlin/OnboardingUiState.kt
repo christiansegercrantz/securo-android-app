@@ -58,12 +58,26 @@ internal sealed interface OnboardingUiState {
         val paymentFailed: Boolean = false,
     ) : OnboardingUiState
 
-    /** Paid (or the free days started) and the account is open: the password is set from the e-mail. */
+    /**
+     * Paid (or the free days started) and the account is open. With a [firstAccessToken] the password
+     * is chosen right here; without one, it is set from the link sent to [email].
+     *
+     * @property passwordTooShort the password was refused for its length.
+     */
     data class AccountReady(
         val email: String,
+        val firstAccessToken: String? = null,
+        val password: String = "",
+        val passwordTooShort: Boolean = false,
         val isConnecting: Boolean = false,
         val failure: OnboardingFailure? = null,
-    ) : OnboardingUiState
+    ) : OnboardingUiState {
+        val choosesPassword: Boolean get() = firstAccessToken != null
+
+        /** Never print the token or the password, even in logs of UI state. */
+        override fun toString(): String =
+            "AccountReady(email=$email, choosesPassword=$choosesPassword, isConnecting=$isConnecting, failure=$failure)"
+    }
 
     /**
      * @property isConnecting the server is being checked; the form stays on screen, disabled,
@@ -159,6 +173,12 @@ internal sealed interface OnboardingAction {
     data object Pay : OnboardingAction
     data object DismissPaymentProblem : OnboardingAction
     data object Back : OnboardingAction
+
+    // Account ready
+    data class FirstPasswordChanged(val password: String) : OnboardingAction {
+        override fun toString(): String = "FirstPasswordChanged(***)"
+    }
+    data object SetFirstPassword : OnboardingAction
 
     // Client certificate
     data class SystemCertificateChosen(val alias: String) : OnboardingAction

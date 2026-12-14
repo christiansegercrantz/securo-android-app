@@ -9,6 +9,7 @@ import com.usesecuro.feature.onboarding.data.remote.OnboardingRemoteDataSource
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
+import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.OnboardingRepository
 import com.usesecuro.feature.onboarding.repositoryapi.ServerCheckResult
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
@@ -34,6 +35,9 @@ internal class DefaultOnboardingRepository @Inject constructor(
     override suspend fun completeOnboarding(url: ServerUrl) {
         serverConfigDataSource.setServerConfig(ServerConfig(baseUrl = url.value))
     }
+
+    override suspend fun setFirstPassword(url: ServerUrl, token: String, password: String): FirstPasswordResult =
+        remoteDataSource.setFirstPassword(url, token, password)
 
     override suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult =
         clientCertificateManager.useSystemCertificate(alias)

@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Elküldtük a jelszó létrehozásához szükséges linket ide: %1$s. Utána csak jelentkezz be.</string>
     <string name="feature_onboarding_ui_ready_open_email">E-mail megnyitása</string>
     <string name="feature_onboarding_ui_ready_sign_in">Megvan a jelszó, belépek</string>
+    <string name="feature_onboarding_ui_ready_password_title">Hozd létre a jelszavad</string>
+    <string name="feature_onboarding_ui_ready_password_body">A(z) %1$s fiókod készen áll. Válaszd ki a jelszót, amellyel belépsz.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Belépés a Securóba</string>
     <string name="feature_onboarding_ui_benefit_banks">Minden bankod és kártyád együtt</string>
     <string name="feature_onboarding_ui_benefit_spending">Lásd, hová megy minden forint</string>
     <string name="feature_onboarding_ui_benefit_alerts">Kapj figyelmeztetést, mielőtt túllépnéd a keretet</string>

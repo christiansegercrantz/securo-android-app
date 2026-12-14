@@ -61,9 +61,9 @@ internal class PlaySubscriptionStore(
             PlayPurchase.Canceled -> SubscribeResult.Canceled
             PlayPurchase.Failed, PlayPurchase.Pending -> SubscribeResult.Failed
             is PlayPurchase.Bought -> when (
-                seller.subscribe(SubscribeDto(purchase.purchaseToken, email, locale = locale().toLanguageTag()))
+                val answer = seller.subscribe(SubscribeDto(purchase.purchaseToken, email, locale = locale().toLanguageTag()))
             ) {
-                SubscribeAnswer.Opened -> SubscribeResult.Subscribed(email)
+                is SubscribeAnswer.Opened -> SubscribeResult.Subscribed(email, answer.firstAccessToken)
                 SubscribeAnswer.EmailTaken -> SubscribeResult.EmailTaken
                 SubscribeAnswer.Failed -> SubscribeResult.Failed
             }

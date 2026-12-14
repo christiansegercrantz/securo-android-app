@@ -105,7 +105,8 @@ internal class SubscribeFlow(
             state.update { current ->
                 if (current !is Email) return@update current
                 when (result) {
-                    is SubscribeResult.Subscribed -> AccountReady(email = result.email)
+                    is SubscribeResult.Subscribed ->
+                        AccountReady(email = result.email, firstAccessToken = result.firstAccessToken)
                     SubscribeResult.EmailTaken -> current.copy(isPaying = false, emailTaken = true)
                     SubscribeResult.Canceled -> current.copy(isPaying = false)
                     SubscribeResult.Failed -> current.copy(isPaying = false, paymentFailed = true)

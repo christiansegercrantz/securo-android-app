@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Мы отправили на %1$s ссылку для создания пароля. Затем просто войдите.</string>
     <string name="feature_onboarding_ui_ready_open_email">Открыть почту</string>
     <string name="feature_onboarding_ui_ready_sign_in">Пароль создан, войти</string>
+    <string name="feature_onboarding_ui_ready_password_title">Создайте пароль</string>
+    <string name="feature_onboarding_ui_ready_password_body">Ваш аккаунт %1$s готов. Выберите пароль для входа.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Войти в Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Все ваши банки и карты вместе</string>
     <string name="feature_onboarding_ui_benefit_spending">Смотрите, куда уходит каждый рубль</string>
     <string name="feature_onboarding_ui_benefit_alerts">Получайте предупреждение до того, как бюджет закончится</string>

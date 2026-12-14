@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">我们已向 %1$s 发送设置密码的链接。设置后直接登录即可。</string>
     <string name="feature_onboarding_ui_ready_open_email">打开我的邮箱</string>
     <string name="feature_onboarding_ui_ready_sign_in">已设置密码，去登录</string>
+    <string name="feature_onboarding_ui_ready_password_title">创建密码</string>
+    <string name="feature_onboarding_ui_ready_password_body">你的账户 %1$s 已就绪。请设置用于登录的密码。</string>
+    <string name="feature_onboarding_ui_ready_password_submit">登录 Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">所有银行和卡片汇于一处</string>
     <string name="feature_onboarding_ui_benefit_spending">看清每一分钱的去向</string>
     <string name="feature_onboarding_ui_benefit_alerts">预算超支前收到提醒</string>

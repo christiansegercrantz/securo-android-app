@@ -111,6 +111,9 @@
     <string name="feature_onboarding_ui_ready_body">Enviamos a %1$s un enlace para crear tu contraseña. Después, solo entra.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir mi correo</string>
     <string name="feature_onboarding_ui_ready_sign_in">Ya creé la contraseña, entrar</string>
+    <string name="feature_onboarding_ui_ready_password_title">Crea tu contraseña</string>
+    <string name="feature_onboarding_ui_ready_password_body">Tu cuenta %1$s está lista. Elige la contraseña con la que vas a entrar.</string>
+    <string name="feature_onboarding_ui_ready_password_submit">Entrar en Securo</string>
     <string name="feature_onboarding_ui_benefit_banks">Todos tus bancos y tarjetas juntos</string>
     <string name="feature_onboarding_ui_benefit_spending">Mira a dónde va cada peso</string>
     <string name="feature_onboarding_ui_benefit_alerts">Recibe un aviso antes de pasarte del presupuesto</string>

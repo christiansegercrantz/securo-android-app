@@ -1,9 +1,13 @@
 package com.usesecuro.feature.onboarding.ui
 
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
+import com.usesecuro.feature.onboarding.repositoryapi.Offer
+import com.usesecuro.feature.onboarding.repositoryapi.OfferPlan
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
+import kotlinx.datetime.LocalDate
 
 /** Onboarding steps, in order. Each step carries everything its screen shows. */
 internal sealed interface OnboardingUiState {
@@ -13,6 +17,50 @@ internal sealed interface OnboardingUiState {
      * or go on to enter the address of a server of one's own.
      */
     data class Welcome(
+        val isConnecting: Boolean = false,
+        val failure: OnboardingFailure? = null,
+        /**
+         * The build sells the hosted Securo in a store: the first button starts a subscription and
+         * signing in becomes the second.
+         */
+        val canSubscribe: Boolean = false,
+        /** Free days of the current offer, once it is known; names the first button. */
+        val trialDays: Int = 0,
+    ) : OnboardingUiState
+
+    /**
+     * Choosing a plan. Everything the store will charge is on this screen before the payment sheet
+     * opens: the price, how often, when the free days end and that cancelling is in the store.
+     *
+     * @property offer null while it loads.
+     * @property firstCharge the day the first charge happens (today when there are no free days).
+     */
+    data class Plans(
+        val offer: Offer? = null,
+        val unavailable: Boolean = false,
+        val selectedPlanId: String? = null,
+        val cycle: BillingCycle = BillingCycle.ANNUAL,
+        val firstCharge: LocalDate? = null,
+    ) : OnboardingUiState {
+        val selectedPlan: OfferPlan? get() = offer?.plans?.firstOrNull { it.id == selectedPlanId }
+    }
+
+    /**
+     * The e-mail the account opens with, asked right before paying: the account needs it, and asking
+     * after the plan is chosen keeps the first screens free of forms.
+     */
+    data class Email(
+        val plans: Plans,
+        val email: String = "",
+        val invalid: Boolean = false,
+        val isPaying: Boolean = false,
+        val emailTaken: Boolean = false,
+        val paymentFailed: Boolean = false,
+    ) : OnboardingUiState
+
+    /** Paid (or the free days started) and the account is open: the password is set from the e-mail. */
+    data class AccountReady(
+        val email: String,
         val isConnecting: Boolean = false,
         val failure: OnboardingFailure? = null,
     ) : OnboardingUiState
@@ -101,6 +149,16 @@ internal sealed interface OnboardingAction {
     data object SignInToDefaultServer : OnboardingAction
     data object UseOwnServer : OnboardingAction
     data object BackToWelcome : OnboardingAction
+
+    // Subscribing
+    data object StartSubscription : OnboardingAction
+    data class PlanSelected(val planId: String) : OnboardingAction
+    data class CycleSelected(val cycle: BillingCycle) : OnboardingAction
+    data object ContinueToEmail : OnboardingAction
+    data class EmailChanged(val email: String) : OnboardingAction
+    data object Pay : OnboardingAction
+    data object DismissPaymentProblem : OnboardingAction
+    data object Back : OnboardingAction
 
     // Client certificate
     data class SystemCertificateChosen(val alias: String) : OnboardingAction

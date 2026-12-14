@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,16 +45,45 @@ internal fun WelcomeStep(
             contentDescription = null,
             modifier = Modifier.width(dims.component.logo),
         )
-        StepHeader(
-            title = stringResource(R.string.feature_onboarding_ui_welcome_title),
-            body = stringResource(R.string.feature_onboarding_ui_welcome_body),
-        )
-        Button(
-            onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
-            enabled = !state.isConnecting,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.feature_onboarding_ui_welcome_sign_in))
+        if (state.canSubscribe) {
+            // Sold in a store: most people here have no account yet, so trying it is the filled
+            // button, and the free days are in its words, where the decision is made.
+            StepHeader(
+                title = stringResource(R.string.feature_onboarding_ui_welcome_sell_title),
+                body = stringResource(R.string.feature_onboarding_ui_welcome_sell_body),
+            )
+            Button(
+                onClick = { onAction(OnboardingAction.StartSubscription) },
+                enabled = !state.isConnecting,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    if (state.trialDays > 0) {
+                        stringResource(R.string.feature_onboarding_ui_welcome_try_free, state.trialDays)
+                    } else {
+                        stringResource(R.string.feature_onboarding_ui_welcome_create_account)
+                    },
+                )
+            }
+            OutlinedButton(
+                onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+                enabled = !state.isConnecting,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
+            }
+        } else {
+            StepHeader(
+                title = stringResource(R.string.feature_onboarding_ui_welcome_title),
+                body = stringResource(R.string.feature_onboarding_ui_welcome_body),
+            )
+            Button(
+                onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+                enabled = !state.isConnecting,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.feature_onboarding_ui_welcome_sign_in))
+            }
         }
         TextButton(
             onClick = { onAction(OnboardingAction.UseOwnServer) },
@@ -69,5 +99,13 @@ internal fun WelcomeStep(
 private fun WelcomeStepPreview() {
     SecuroTheme {
         WelcomeStep(state = OnboardingUiState.Welcome(), onAction = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun WelcomeStepSellingPreview() {
+    SecuroTheme {
+        WelcomeStep(state = OnboardingUiState.Welcome(canSubscribe = true, trialDays = 33), onAction = {})
     }
 }

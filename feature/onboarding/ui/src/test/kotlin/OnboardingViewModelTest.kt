@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.ui
 
 import app.cash.turbine.test
+import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.model.ClientCertificate
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
@@ -11,6 +12,7 @@ import com.usesecuro.feature.onboarding.testing.FakeOnboardingRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,6 +22,9 @@ import com.usesecuro.core.files.FileProblem
 import com.usesecuro.core.testing.files.FakeDocumentFiles
 import org.junit.Test
 import java.util.Locale
+import java.util.Optional
+
+private val TODAY = DayClock { LocalDate(2026, 12, 14) }
 
 class OnboardingViewModelTest {
 
@@ -36,7 +41,7 @@ class OnboardingViewModelTest {
     @Before
     fun setUp() {
         Locale.setDefault(Locale.US)
-        viewModel = OnboardingViewModel(repository, files, DefaultServer(null))
+        viewModel = OnboardingViewModel(repository, files, DefaultServer(null), Optional.empty(), TODAY)
     }
 
     private val state get() = viewModel.uiState.value
@@ -47,7 +52,7 @@ class OnboardingViewModelTest {
     }
 
     private fun withDefaultServer(value: String = "https://homolog.usesecuro.com") =
-        OnboardingViewModel(repository, files, DefaultServer.from(value))
+        OnboardingViewModel(repository, files, DefaultServer.from(value), Optional.empty(), TODAY)
 
     @Test
     fun buildWithoutDefaultServerOpensOnAddressStep() {

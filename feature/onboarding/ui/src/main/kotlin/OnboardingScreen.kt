@@ -5,6 +5,8 @@ import com.usesecuro.core.designsystem.theme.dims
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -24,6 +26,11 @@ import com.usesecuro.core.designsystem.component.ContentLoadingProgressIndicator
 import com.usesecuro.feature.onboarding.ui.component.EnterServerStep
 import com.usesecuro.feature.onboarding.ui.component.FailureDialog
 import com.usesecuro.feature.onboarding.ui.component.FirstRunSetupStep
+import com.usesecuro.feature.onboarding.ui.component.AccountReadyStep
+import com.usesecuro.feature.onboarding.ui.component.EmailStep
+import com.usesecuro.feature.onboarding.ui.component.PlansFooter
+import com.usesecuro.feature.onboarding.ui.component.PlansStep
+import com.usesecuro.feature.onboarding.ui.component.StepBackButton
 import com.usesecuro.feature.onboarding.ui.component.WelcomeStep
 
 @Composable
@@ -56,53 +63,88 @@ internal fun OnboardingScreen(
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
+    val hasBackButton = uiState is OnboardingUiState.Plans || uiState is OnboardingUiState.Email
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = dims.spacing.xl, vertical = dims.spacing.xxl)
                 .safeDrawingPadding()
-                .imePadding()
-                .verticalScroll(rememberScrollState()),
-            contentAlignment = Alignment.Center,
+                .imePadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // At most the content width, centered, on tablets.
-            if (uiState is OnboardingUiState.Welcome) {
-                WelcomeStep(uiState, onAction, modifier = Modifier.contentWidth())
-            } else {
-                EnterServerStep(
-                    uiState,
-                    clientCertificate,
-                    onAction,
-                    modifier = Modifier.contentWidth()
+            if (hasBackButton) {
+                StepBackButton(
+                    onBack = { onAction(OnboardingAction.Back) },
+                    enabled = (uiState as? OnboardingUiState.Email)?.isPaying != true,
+                    modifier = Modifier.padding(horizontal = dims.spacing.s, vertical = dims.spacing.s),
                 )
             }
-
-            // Back from the address step returns to the welcome screen, on builds that have one.
-            BackHandler(enabled = (uiState as? OnboardingUiState.EnterServer)?.canGoBack == true) {
-                onAction(OnboardingAction.BackToWelcome)
-            }
-
-            ContentLoadingProgressIndicator(
-                showLoadingDialog = true,
-                isLoading = when (uiState) {
-                    is OnboardingUiState.EnterServer -> uiState.isConnecting
-                    is OnboardingUiState.Welcome -> uiState.isConnecting
-                    else -> false
-                },
-            )
-
-            when (uiState) {
-                is OnboardingUiState.Welcome -> uiState.failure?.let { FailureDialog(it, onAction) }
-                is OnboardingUiState.EnterServer -> uiState.failure?.let {
-                    FailureDialog(
-                        it,
-                        onAction
-                    )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        start = dims.spacing.xl,
+                        end = dims.spacing.xl,
+                        // Under the back arrow and above the pinned button, the step needs less air.
+                        top = if (hasBackButton) dims.spacing.s else dims.spacing.xxl,
+                        bottom = if (uiState is OnboardingUiState.Plans) dims.spacing.s else dims.spacing.xxl,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                // At most the content width, centered, on tablets.
+                when (uiState) {
+                    is OnboardingUiState.Welcome -> WelcomeStep(uiState, onAction, modifier = Modifier.contentWidth())
+                    is OnboardingUiState.Plans -> PlansStep(uiState, onAction, modifier = Modifier.contentWidth())
+                    is OnboardingUiState.Email -> EmailStep(uiState, onAction, modifier = Modifier.contentWidth())
+                    is OnboardingUiState.AccountReady ->
+                        AccountReadyStep(uiState, onAction, modifier = Modifier.contentWidth())
+                    else -> EnterServerStep(uiState, clientCertificate, onAction, modifier = Modifier.contentWidth())
                 }
 
-                is OnboardingUiState.FirstRunSetup -> FirstRunSetupStep(uiState, onAction)
-                else -> Unit
+                // Back from the address step returns to the welcome screen, on builds that have one.
+                BackHandler(enabled = (uiState as? OnboardingUiState.EnterServer)?.canGoBack == true) {
+                    onAction(OnboardingAction.BackToWelcome)
+                }
+                // Back from the plans and the e-mail steps goes one step back, like their arrow.
+                BackHandler(enabled = uiState is OnboardingUiState.Plans || uiState is OnboardingUiState.Email) {
+                    onAction(OnboardingAction.Back)
+                }
+
+                ContentLoadingProgressIndicator(
+                    showLoadingDialog = true,
+                    isLoading = when (uiState) {
+                        is OnboardingUiState.EnterServer -> uiState.isConnecting
+                        is OnboardingUiState.Welcome -> uiState.isConnecting
+                        is OnboardingUiState.Email -> uiState.isPaying
+                        is OnboardingUiState.AccountReady -> uiState.isConnecting
+                        else -> false
+                    },
+                )
+
+                when (uiState) {
+                    is OnboardingUiState.Welcome -> uiState.failure?.let { FailureDialog(it, onAction) }
+                    is OnboardingUiState.AccountReady -> uiState.failure?.let { FailureDialog(it, onAction) }
+                    is OnboardingUiState.EnterServer -> uiState.failure?.let {
+                        FailureDialog(
+                            it,
+                            onAction
+                        )
+                    }
+
+                    is OnboardingUiState.FirstRunSetup -> FirstRunSetupStep(uiState, onAction)
+                    else -> Unit
+                }
+            }
+            if (uiState is OnboardingUiState.Plans) {
+                PlansFooter(
+                    state = uiState,
+                    onAction = onAction,
+                    modifier = Modifier
+                        .padding(horizontal = dims.spacing.xl, vertical = dims.spacing.l)
+                        .contentWidth(),
+                )
             }
         }
     }

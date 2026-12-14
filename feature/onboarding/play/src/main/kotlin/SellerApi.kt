@@ -49,11 +49,12 @@ internal class SellerApi(
                     response.isSuccessful -> SubscribeAnswer.Opened(firstAccessTokenOf(response.body.string()))
                     response.code == HTTP_CONFLICT && errorOf(response.body.string()) == "email_taken" ->
                         SubscribeAnswer.EmailTaken
+                    response.code >= HTTP_SERVER_ERROR -> SubscribeAnswer.Unavailable
                     else -> SubscribeAnswer.Failed
                 }
             }
         } catch (_: IOException) {
-            SubscribeAnswer.Failed
+            SubscribeAnswer.Unavailable
         }
     }
 
@@ -74,6 +75,7 @@ internal class SellerApi(
     private companion object {
         val JSON = "application/json".toMediaType()
         const val HTTP_CONFLICT = 409
+        const val HTTP_SERVER_ERROR = 500
         val json = Json {
             ignoreUnknownKeys = true
             explicitNulls = false
@@ -87,6 +89,9 @@ internal sealed interface SubscribeAnswer {
         override fun toString(): String = "Opened(firstAccessToken=${firstAccessToken?.let { "***" }})"
     }
     data object EmailTaken : SubscribeAnswer
+
+    /** The site or the network failed (5xx, timeout): nothing was acknowledged, the same token can be sent again. */
+    data object Unavailable : SubscribeAnswer
     data object Failed : SubscribeAnswer
 }
 

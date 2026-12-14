@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">欢迎使用 Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">登录你的 Securo 账户，或连接你自己托管的服务器。</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">登录 Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">使用我自己的服务器</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Securo 暂时无法使用</string>
+    <string name="feature_onboarding_ui_error_hosted_body">请检查网络连接，稍后再试。</string>
     <string name="feature_onboarding_ui_server_title">连接到你的 Securo 服务器</string>
     <string name="feature_onboarding_ui_server_body">Securo 运行在你自己掌控的服务器上。输入服务器地址以继续。</string>
     <string name="feature_onboarding_ui_server_label">服务器地址</string>

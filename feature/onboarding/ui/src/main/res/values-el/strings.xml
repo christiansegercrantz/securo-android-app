@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Καλώς ήρθατε στο Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">Συνδεθείτε στον λογαριασμό σας στο Securo ή συνδέστε έναν διακομιστή που φιλοξενείτε εσείς.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Σύνδεση στο Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">Χρήση δικού μου διακομιστή</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Το Securo δεν είναι διαθέσιμο αυτή τη στιγμή</string>
+    <string name="feature_onboarding_ui_error_hosted_body">Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά σε λίγο.</string>
     <string name="feature_onboarding_ui_server_title">Συνδεθείτε στον διακομιστή Securo σας</string>
     <string name="feature_onboarding_ui_server_body">Το Securo εκτελείται σε διακομιστή που ελέγχετε εσείς. Εισαγάγετε τη διεύθυνσή του για να συνεχίσετε.</string>
     <string name="feature_onboarding_ui_server_label">Διεύθυνση διακομιστή</string>

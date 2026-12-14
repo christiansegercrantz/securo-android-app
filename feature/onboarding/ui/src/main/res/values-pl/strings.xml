@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Witaj w Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">Zaloguj się na swoje konto Securo lub połącz własny serwer.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Zaloguj się do Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">Użyj własnego serwera</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Securo jest teraz niedostępne</string>
+    <string name="feature_onboarding_ui_error_hosted_body">Sprawdź połączenie z internetem i spróbuj ponownie za chwilę.</string>
     <string name="feature_onboarding_ui_server_title">Połącz się z serwerem Securo</string>
     <string name="feature_onboarding_ui_server_body">Securo działa na serwerze, który kontrolujesz. Wpisz jego adres, aby kontynuować.</string>
     <string name="feature_onboarding_ui_server_label">Adres serwera</string>

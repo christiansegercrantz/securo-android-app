@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Benvenuto in Securo</string>
+    <string name="feature_onboarding_ui_welcome_body">Accedi al tuo account Securo o connetti un server che ospiti tu.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Accedi a Securo</string>
+    <string name="feature_onboarding_ui_welcome_own_server">Usa il mio server</string>
+    <string name="feature_onboarding_ui_error_hosted_title">Securo non è disponibile al momento</string>
+    <string name="feature_onboarding_ui_error_hosted_body">Controlla la connessione a internet e riprova tra poco.</string>
     <string name="feature_onboarding_ui_server_title">Connettiti al tuo server Securo</string>
     <string name="feature_onboarding_ui_server_body">Securo gira su un server che controlli tu. Inserisci il suo indirizzo per continuare.</string>
     <string name="feature_onboarding_ui_server_label">Indirizzo del server</string>

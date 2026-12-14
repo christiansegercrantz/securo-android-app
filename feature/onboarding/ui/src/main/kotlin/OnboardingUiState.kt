@@ -9,6 +9,15 @@ import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
 internal sealed interface OnboardingUiState {
 
     /**
+     * The first screen on builds with a [DefaultServer]: sign in to the hosted Securo with one tap,
+     * or go on to enter the address of a server of one's own.
+     */
+    data class Welcome(
+        val isConnecting: Boolean = false,
+        val failure: OnboardingFailure? = null,
+    ) : OnboardingUiState
+
+    /**
      * @property isConnecting the server is being checked; the form stays on screen, disabled,
      * under the loading dialog.
      * @property failure why the server can't be used, shown as a dialog over the form.
@@ -18,6 +27,8 @@ internal sealed interface OnboardingUiState {
         val error: ServerUrlError? = null,
         val isConnecting: Boolean = false,
         val failure: OnboardingFailure? = null,
+        /** Back returns to [Welcome] (builds with a default server). */
+        val canGoBack: Boolean = false,
     ) : OnboardingUiState
 
     /** The server has no accounts yet: create the first (admin) one. */
@@ -71,6 +82,12 @@ internal sealed interface OnboardingFailure {
     data class Connection(val error: ConnectionError) : OnboardingFailure
     data object NotSecuro : OnboardingFailure
     data object LocalAuthDisabled : OnboardingFailure
+
+    /**
+     * The hosted Securo didn't answer as expected. People who tapped "Sign in to Securo" typed no
+     * address and run no server, so the self-hosting advice (logs, certificates) doesn't apply.
+     */
+    data object HostedUnavailable : OnboardingFailure
 }
 
 internal sealed interface OnboardingAction {
@@ -79,6 +96,11 @@ internal sealed interface OnboardingAction {
     data class AdminFormChanged(val form: AdminForm) : OnboardingAction
     data object CreateAdmin : OnboardingAction
     data object Retry : OnboardingAction
+
+    // Welcome
+    data object SignInToDefaultServer : OnboardingAction
+    data object UseOwnServer : OnboardingAction
+    data object BackToWelcome : OnboardingAction
 
     // Client certificate
     data class SystemCertificateChosen(val alias: String) : OnboardingAction

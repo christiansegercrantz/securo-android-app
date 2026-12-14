@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Welcome step -->
+    <string name="feature_onboarding_ui_welcome_title">Üdv a Securóban</string>
+    <string name="feature_onboarding_ui_welcome_body">Jelentkezz be a Securo-fiókodba, vagy csatlakoztass egy saját szervert.</string>
+    <string name="feature_onboarding_ui_welcome_sign_in">Bejelentkezés a Securóba</string>
+    <string name="feature_onboarding_ui_welcome_own_server">Saját szerver használata</string>
+    <string name="feature_onboarding_ui_error_hosted_title">A Securo most nem érhető el</string>
+    <string name="feature_onboarding_ui_error_hosted_body">Ellenőrizd az internetkapcsolatot, és próbáld újra egy kicsit később.</string>
     <string name="feature_onboarding_ui_server_title">Csatlakozás a Securo-szerveredhez</string>
     <string name="feature_onboarding_ui_server_body">A Securo egy általad kezelt szerveren fut. A folytatáshoz add meg a címét.</string>
     <string name="feature_onboarding_ui_server_label">Szerver címe</string>

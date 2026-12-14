@@ -16,6 +16,7 @@ import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlParseResult
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.Completed
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.EnterServer
 import com.usesecuro.feature.onboarding.ui.OnboardingUiState.FirstRunSetup
+import com.usesecuro.feature.onboarding.ui.OnboardingUiState.Welcome
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,9 +33,12 @@ import javax.inject.Inject
 internal class OnboardingViewModel @Inject constructor(
     private val onboardingRepository: OnboardingRepository,
     private val documentFiles: DocumentFiles,
+    private val defaultServer: DefaultServer,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<OnboardingUiState>(EnterServer())
+    private val hasDefaultServer = defaultServer.url != null
+
+    private val _uiState = MutableStateFlow<OnboardingUiState>(if (hasDefaultServer) Welcome() else ownServer())
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
     private val certificateState = MutableStateFlow(ClientCertificateUiState())
@@ -71,7 +75,18 @@ internal class OnboardingViewModel @Inject constructor(
                 it.copy(form = action.form, errors = emptySet(), serverMessage = null)
             }
             OnboardingAction.CreateAdmin -> createAdmin()
-            OnboardingAction.Retry -> updateStep<EnterServer> { it.copy(failure = null) }
+            OnboardingAction.Retry -> _uiState.update {
+                when (it) {
+                    is EnterServer -> it.copy(failure = null)
+                    is Welcome -> it.copy(failure = null)
+                    else -> it
+                }
+            }
+            OnboardingAction.SignInToDefaultServer -> signInToDefaultServer()
+            OnboardingAction.UseOwnServer -> updateStep<Welcome> { if (it.isConnecting) it else ownServer() }
+            OnboardingAction.BackToWelcome -> updateStep<EnterServer> {
+                if (it.canGoBack && !it.isConnecting) Welcome() else it
+            }
             is OnboardingAction.SystemCertificateChosen -> useSystemCertificate(action.alias)
             is OnboardingAction.CertificateFilePicked -> readCertificateFile(action.uri)
             is OnboardingAction.CertificatePasswordEntered -> importCertificate(action.password)
@@ -99,6 +114,20 @@ internal class OnboardingViewModel @Inject constructor(
         }
 
         _uiState.value = step.copy(isConnecting = true)
+        check(url) { failure -> step.copy(failure = failure) }
+    }
+
+    /** One tap to the hosted Securo: the same check as an address typed in, without the typing. */
+    private fun signInToDefaultServer() {
+        val step = _uiState.value as? Welcome ?: return
+        val url = defaultServer.url ?: return
+        if (step.isConnecting) return
+        _uiState.value = step.copy(isConnecting = true)
+        check(url) { step.copy(failure = OnboardingFailure.HostedUnavailable) }
+    }
+
+    /** Checks [url] and moves on to sign-in or first-run setup, or back to [failed] with why not. */
+    private fun check(url: ServerUrl, failed: (OnboardingFailure) -> OnboardingUiState) {
         viewModelScope.launch {
             _uiState.value = when (val result = onboardingRepository.checkServer(url)) {
                 is ServerCheckResult.Compatible ->
@@ -107,11 +136,14 @@ internal class OnboardingViewModel @Inject constructor(
                     } else {
                         FirstRunSetup(url = url, form = AdminForm(currency = AccountRules.defaultCurrency()))
                     }
-                ServerCheckResult.NotSecuro -> step.copy(failure = OnboardingFailure.NotSecuro)
-                is ServerCheckResult.Failure -> step.copy(failure = OnboardingFailure.Connection(result.error))
+                ServerCheckResult.NotSecuro -> failed(OnboardingFailure.NotSecuro)
+                is ServerCheckResult.Failure -> failed(OnboardingFailure.Connection(result.error))
             }
         }
     }
+
+    private fun ownServer(input: String = "", failure: OnboardingFailure? = null) =
+        EnterServer(input = input, failure = failure, canGoBack = hasDefaultServer)
 
     private fun createAdmin() {
         val step = _uiState.value as? FirstRunSetup ?: return
@@ -135,9 +167,9 @@ internal class OnboardingViewModel @Inject constructor(
                 // AlreadyCompleted: another client created the first account meanwhile; the
                 // server is set up either way, so continue to sign-in.
                 CreateAdminResult.Success, CreateAdminResult.AlreadyCompleted -> complete(step.url)
-                CreateAdminResult.LocalAuthDisabled -> EnterServer(step.url.value, failure = OnboardingFailure.LocalAuthDisabled)
+                CreateAdminResult.LocalAuthDisabled -> ownServer(step.url.value, OnboardingFailure.LocalAuthDisabled)
                 is CreateAdminResult.Rejected -> step.copy(isSubmitting = false, serverMessage = result.message.orEmpty())
-                is CreateAdminResult.Failure -> EnterServer(step.url.value, failure = OnboardingFailure.Connection(result.error))
+                is CreateAdminResult.Failure -> ownServer(step.url.value, OnboardingFailure.Connection(result.error))
             }
         }
     }

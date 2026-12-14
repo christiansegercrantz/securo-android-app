@@ -2,6 +2,7 @@ package com.usesecuro.feature.onboarding.ui
 
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -23,6 +24,7 @@ import com.usesecuro.core.designsystem.component.ContentLoadingProgressIndicator
 import com.usesecuro.feature.onboarding.ui.component.EnterServerStep
 import com.usesecuro.feature.onboarding.ui.component.FailureDialog
 import com.usesecuro.feature.onboarding.ui.component.FirstRunSetupStep
+import com.usesecuro.feature.onboarding.ui.component.WelcomeStep
 
 @Composable
 internal fun OnboardingRoute(
@@ -65,19 +67,33 @@ internal fun OnboardingScreen(
             contentAlignment = Alignment.Center,
         ) {
             // At most the content width, centered, on tablets.
-            EnterServerStep(
-                uiState,
-                clientCertificate,
-                onAction,
-                modifier = Modifier.contentWidth()
-            )
+            if (uiState is OnboardingUiState.Welcome) {
+                WelcomeStep(uiState, onAction, modifier = Modifier.contentWidth())
+            } else {
+                EnterServerStep(
+                    uiState,
+                    clientCertificate,
+                    onAction,
+                    modifier = Modifier.contentWidth()
+                )
+            }
+
+            // Back from the address step returns to the welcome screen, on builds that have one.
+            BackHandler(enabled = (uiState as? OnboardingUiState.EnterServer)?.canGoBack == true) {
+                onAction(OnboardingAction.BackToWelcome)
+            }
 
             ContentLoadingProgressIndicator(
                 showLoadingDialog = true,
-                isLoading = (uiState as? OnboardingUiState.EnterServer)?.isConnecting == true,
+                isLoading = when (uiState) {
+                    is OnboardingUiState.EnterServer -> uiState.isConnecting
+                    is OnboardingUiState.Welcome -> uiState.isConnecting
+                    else -> false
+                },
             )
 
             when (uiState) {
+                is OnboardingUiState.Welcome -> uiState.failure?.let { FailureDialog(it, onAction) }
                 is OnboardingUiState.EnterServer -> uiState.failure?.let {
                     FailureDialog(
                         it,

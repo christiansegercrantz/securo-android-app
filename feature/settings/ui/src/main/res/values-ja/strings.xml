@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">そのアドレス</string>
     <string name="feature_settings_ui_delete_account_confirm">ログアウトしてこの端末から削除</string>
     <string name="feature_settings_ui_delete_account_close">閉じる</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Securo チームにリクエストを送ります</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">アカウント（%1$s）と Securo 上のすべてのデータが削除されます。リクエストを記入済みのメールを開きますので、そのまま送信してください。削除はメールでお知らせします。金融データは 90 日以内に消去されます。\n\nGoogle Play で購読している場合は、そちらでも購読を解約してください。アカウントを削除しても Google Play の請求は止まりません。</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">削除をリクエスト</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Securo アカウントの削除</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Securo アカウントとそのデータの削除をお願いします。\n\nアカウント: %1$s</string>
     <string name="feature_settings_ui_workspaces">ワークスペース</string>
     <string name="feature_settings_ui_workspace_subtitle">ワークスペース</string>
     <string name="feature_settings_ui_workspace_subtitle_role">ワークスペース · %1$s</string>

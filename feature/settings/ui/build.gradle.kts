@@ -16,6 +16,12 @@ android {
             "feature_settings_ui_supported_server_version",
             providers.gradleProperty("securo.supportedServer").get(),
         )
+        // The hosted Securo (gradle.properties): its accounts are deleted on request by e-mail.
+        resValue(
+            "string",
+            "feature_settings_ui_hosted_server",
+            providers.gradleProperty("securo.defaultServer").orElse("").get(),
+        )
     }
 }
 

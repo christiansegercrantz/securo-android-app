@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">a címe</string>
     <string name="feature_settings_ui_delete_account_confirm">Kijelentkezés és eltávolítás az eszközről</string>
     <string name="feature_settings_ui_delete_account_close">Bezárás</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Kérést küld a Securo csapatának</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">A fiókod (%1$s) és minden adata törlődik a Securóból. Megnyitunk egy e-mailt a már megírt kéréssel: küldd el, és e-mailben megerősítjük a törlést. A pénzügyi adatokat 90 napon belül töröljük.\n\nHa a Google Playen keresztül fizetsz elő, ott is mondd le az előfizetést: a fiók törlése nem állítja le a Google Play számlázását.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Törlés kérése</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Securo-fiókom törlése</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Kérem a Securo-fiókom és adatainak törlését.\n\nFiók: %1$s</string>
     <string name="feature_settings_ui_workspaces">Munkaterületek</string>
     <string name="feature_settings_ui_workspace_subtitle">Munkaterület</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Munkaterület · %1$s</string>

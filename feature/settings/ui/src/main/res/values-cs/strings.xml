@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">jeho adresa</string>
     <string name="feature_settings_ui_delete_account_confirm">Odhlásit se a odstranit z tohoto zařízení</string>
     <string name="feature_settings_ui_delete_account_close">Zavřít</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Odešle žádost týmu Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Váš účet (%1$s) a všechna jeho data v Securo budou smazána. Otevřeme e-mail s předvyplněnou žádostí: odešlete ho a smazání potvrdíme e-mailem. Finanční data se vymažou do 90 dnů.\n\nPokud předplácíte přes Google Play, zrušte předplatné i tam: smazání účtu nezastaví platby v Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Požádat o smazání</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Smazat můj účet Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Prosím o smazání mého účtu Securo a jeho dat.\n\nÚčet: %1$s</string>
     <string name="feature_settings_ui_workspaces">Pracovní prostory</string>
     <string name="feature_settings_ui_workspace_subtitle">Pracovní prostor</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Pracovní prostor · %1$s</string>

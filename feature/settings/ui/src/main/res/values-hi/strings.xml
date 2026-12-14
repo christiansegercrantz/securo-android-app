@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">उसका पता</string>
     <string name="feature_settings_ui_delete_account_confirm">साइन आउट करें और इस डिवाइस से हटाएँ</string>
     <string name="feature_settings_ui_delete_account_close">बंद करें</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Securo टीम को अनुरोध भेजता है</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">आपका खाता (%1$s) और Securo में उसका सारा डेटा हटा दिया जाएगा। हम पहले से लिखे अनुरोध के साथ एक ईमेल खोलेंगे: उसे भेजें, और हम ईमेल से हटाने की पुष्टि करेंगे। वित्तीय डेटा 90 दिनों के भीतर मिटा दिया जाता है।\n\nअगर आपने Google Play से सदस्यता ली है, तो उसे वहाँ भी रद्द करें: खाता हटाने से Google Play का बिल बंद नहीं होता।</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">हटाने का अनुरोध करें</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">मेरा Securo खाता हटाएँ</string>
+    <string name="feature_settings_ui_delete_account_mail_body">कृपया मेरा Securo खाता और उसका डेटा हटा दें।\n\nखाता: %1$s</string>
     <string name="feature_settings_ui_workspaces">वर्कस्पेस</string>
     <string name="feature_settings_ui_workspace_subtitle">वर्कस्पेस</string>
     <string name="feature_settings_ui_workspace_subtitle_role">वर्कस्पेस · %1$s</string>

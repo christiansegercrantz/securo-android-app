@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">o endereço dele</string>
     <string name="feature_settings_ui_delete_account_confirm">Sair e remover deste dispositivo</string>
     <string name="feature_settings_ui_delete_account_close">Fechar</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Envia um pedido para a equipe do Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Sua conta (%1$s) e todos os dados dela no Securo serão excluídos. Vamos abrir um e-mail com o pedido já escrito: é só enviar, e confirmamos a exclusão por e-mail. Os dados financeiros são apagados em até 90 dias.\n\nSe você assina pela Google Play, cancele a assinatura lá também: excluir a conta não interrompe a cobrança da Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Pedir exclusão</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Excluir minha conta do Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Peço a exclusão da minha conta do Securo e dos dados dela.\n\nConta: %1$s</string>
     <string name="feature_settings_ui_workspaces">Espaços de trabalho</string>
     <string name="feature_settings_ui_workspace_subtitle">Espaço de trabalho</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Espaço de trabalho · %1$s</string>

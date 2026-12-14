@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">його адресу</string>
     <string name="feature_settings_ui_delete_account_confirm">Вийти й видалити з цього пристрою</string>
     <string name="feature_settings_ui_delete_account_close">Закрити</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Надсилає запит команді Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Ваш обліковий запис (%1$s) і всі його дані в Securo буде видалено. Ми відкриємо лист із уже написаним запитом: надішліть його, і ми підтвердимо видалення листом. Фінансові дані стираються протягом 90 днів.\n\nЯкщо ви оформили підписку через Google Play, скасуйте її і там: видалення облікового запису не зупиняє списання Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Запросити видалення</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Видалити мій обліковий запис Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Прошу видалити мій обліковий запис Securo і його дані.\n\nОбліковий запис: %1$s</string>
     <string name="feature_settings_ui_workspaces">Робочі простори</string>
     <string name="feature_settings_ui_workspace_subtitle">Робочий простір</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Робочий простір · %1$s</string>

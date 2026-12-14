@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">het adres ervan</string>
     <string name="feature_settings_ui_delete_account_confirm">Uitloggen en van dit apparaat verwijderen</string>
     <string name="feature_settings_ui_delete_account_close">Sluiten</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Stuurt een verzoek naar het Securo-team</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Je account (%1$s) en alle bijbehorende gegevens in Securo worden verwijderd. We openen een e-mail met het verzoek al ingevuld: verstuur die, en we bevestigen de verwijdering per e-mail. Financiële gegevens worden binnen 90 dagen gewist.\n\nHeb je een abonnement via Google Play, zeg het daar dan ook op: het account verwijderen stopt de facturering van Google Play niet.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Verwijdering aanvragen</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Mijn Securo-account verwijderen</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Verwijder alstublieft mijn Securo-account en de bijbehorende gegevens.\n\nAccount: %1$s</string>
     <string name="feature_settings_ui_workspaces">Werkruimten</string>
     <string name="feature_settings_ui_workspace_subtitle">Werkruimte</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Werkruimte · %1$s</string>

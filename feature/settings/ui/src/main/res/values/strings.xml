@@ -114,6 +114,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">its address</string>
     <string name="feature_settings_ui_delete_account_confirm">Sign out and remove from this device</string>
     <string name="feature_settings_ui_delete_account_close">Close</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Sends a request to the Securo team</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Your account (%1$s) and all its data on Securo will be deleted. We\'ll open an email with the request already written: send it, and we\'ll confirm the deletion by email. Financial data is erased within 90 days.\n\nIf you subscribe through Google Play, cancel the subscription there too: deleting the account doesn\'t stop Google Play\'s billing.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Request deletion</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Delete my Securo account</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Please delete my Securo account and its data.\n\nAccount: %1$s</string>
     <string name="feature_settings_ui_workspaces">Workspaces</string>
     <string name="feature_settings_ui_workspace_subtitle">Workspace</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Workspace · %1$s</string>

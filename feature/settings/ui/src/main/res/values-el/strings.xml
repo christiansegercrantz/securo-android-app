@@ -98,6 +98,11 @@
     <string name="feature_settings_ui_delete_account_unknown_server">τη διεύθυνσή του</string>
     <string name="feature_settings_ui_delete_account_confirm">Αποσύνδεση και αφαίρεση από αυτήν τη συσκευή</string>
     <string name="feature_settings_ui_delete_account_close">Κλείσιμο</string>
+    <string name="feature_settings_ui_delete_account_hosted_subtitle">Στέλνει αίτημα στην ομάδα του Securo</string>
+    <string name="feature_settings_ui_delete_account_hosted_body">Ο λογαριασμός σας (%1$s) και όλα τα δεδομένα του στο Securo θα διαγραφούν. Θα ανοίξουμε ένα email με το αίτημα ήδη γραμμένο: στείλτε το και θα επιβεβαιώσουμε τη διαγραφή με email. Τα οικονομικά δεδομένα διαγράφονται μέσα σε 90 ημέρες.\n\nΑν είστε συνδρομητής μέσω Google Play, ακυρώστε και εκεί τη συνδρομή: η διαγραφή του λογαριασμού δεν σταματά τις χρεώσεις του Google Play.</string>
+    <string name="feature_settings_ui_delete_account_hosted_confirm">Αίτημα διαγραφής</string>
+    <string name="feature_settings_ui_delete_account_mail_subject">Διαγραφή του λογαριασμού μου στο Securo</string>
+    <string name="feature_settings_ui_delete_account_mail_body">Παρακαλώ διαγράψτε τον λογαριασμό μου στο Securo και τα δεδομένα του.\n\nΛογαριασμός: %1$s</string>
     <string name="feature_settings_ui_workspaces">Χώροι εργασίας</string>
     <string name="feature_settings_ui_workspace_subtitle">Χώρος εργασίας</string>
     <string name="feature_settings_ui_workspace_subtitle_role">Χώρος εργασίας · %1$s</string>

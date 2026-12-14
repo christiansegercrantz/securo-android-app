@@ -252,6 +252,30 @@ internal fun ConfirmDialog(
 }
 
 /**
+ * Deleting an account on the hosted Securo: the request goes by e-mail, already written, to the
+ * address in the privacy policy. A Google Play subscription is cancelled in Play, so it says that too.
+ */
+@Composable
+internal fun HostedDeleteAccountDialog(
+    email: String?,
+    onRequest: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    SecuroAlertDialog(
+        title = stringResource(R.string.feature_settings_ui_delete_account_title),
+        text = stringResource(
+            R.string.feature_settings_ui_delete_account_hosted_body,
+            email ?: stringResource(R.string.feature_settings_ui_delete_account_unknown_email),
+        ),
+        confirmText = stringResource(R.string.feature_settings_ui_delete_account_hosted_confirm),
+        onConfirm = onRequest,
+        onDismiss = onDismiss,
+        dismissText = stringResource(R.string.feature_settings_ui_delete_account_close),
+        destructive = true,
+    )
+}
+
+/**
  * How to delete the account. Securo has no self-service deletion (only its administrator deletes
  * accounts, under Admin › Settings › Users, and never their own), so the app explains that and
  * offers what it can do itself: sign out, which erases everything it keeps on the device.

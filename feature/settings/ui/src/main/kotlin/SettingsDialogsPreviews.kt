@@ -11,3 +11,11 @@ private fun DeleteAccountDialogPreview() {
         DeleteAccountDialog(email = "ana@example.com", serverHost = "securo.lan", onSignOut = {}, onDismiss = {})
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun HostedDeleteAccountDialogPreview() {
+    SecuroTheme {
+        HostedDeleteAccountDialog(email = "ana@example.com", onRequest = {}, onDismiss = {})
+    }
+}

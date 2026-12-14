@@ -37,4 +37,11 @@ internal interface PlayStore {
 
     /** Opens Play's payment sheet for [plan], tagging the purchase with [accountId]. */
     suspend fun buy(plan: PlayBasePlan, accountId: String): PlayPurchase
+
+    /**
+     * Tokens of subscriptions Play charged (or whose trial started) that nobody acknowledged yet: the
+     * site never confirmed them, so no account was opened. Play refunds them by itself after a few
+     * days. Empty when Play can't be reached.
+     */
+    suspend fun unconfirmed(): List<String>
 }

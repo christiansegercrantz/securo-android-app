@@ -7,6 +7,7 @@ import com.usesecuro.feature.onboarding.repositoryapi.OfferResult
 import com.usesecuro.feature.onboarding.repositoryapi.PlanPrice
 import com.usesecuro.feature.onboarding.repositoryapi.SubscribeResult
 import com.usesecuro.feature.onboarding.repositoryapi.SubscriptionStore
+import kotlinx.coroutines.delay
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
@@ -24,6 +25,7 @@ internal class PlaySubscriptionStore(
     private val play: PlayStore,
     private val accountId: () -> String,
     private val locale: () -> Locale = Locale::getDefault,
+    private val pause: suspend (Long) -> Unit = { delay(it) },
 ) : SubscriptionStore {
 
     /** Play's base plan behind each plan and cycle shown, from the last offer read. */
@@ -56,17 +58,31 @@ internal class PlaySubscriptionStore(
     }
 
     override suspend fun subscribe(plan: OfferPlan, cycle: BillingCycle, email: String): SubscribeResult {
+        // A purchase Play already took but the site never confirmed (it was down, the phone lost its
+        // signal) is sent again instead of opening the payment sheet: Play would refuse a second
+        // subscription to the same plan, and the person has already paid.
+        play.unconfirmed().firstOrNull()?.let { return confirm(it, email) }
         val basePlan = sold[plan.id to cycle] ?: return SubscribeResult.Failed
         return when (val purchase = play.buy(basePlan, accountId())) {
             PlayPurchase.Canceled -> SubscribeResult.Canceled
             PlayPurchase.Failed, PlayPurchase.Pending -> SubscribeResult.Failed
-            is PlayPurchase.Bought -> when (
-                val answer = seller.subscribe(SubscribeDto(purchase.purchaseToken, email, locale = locale().toLanguageTag()))
-            ) {
-                is SubscribeAnswer.Opened -> SubscribeResult.Subscribed(email, answer.firstAccessToken)
-                SubscribeAnswer.EmailTaken -> SubscribeResult.EmailTaken
-                SubscribeAnswer.Failed -> SubscribeResult.Failed
-            }
+            is PlayPurchase.Bought -> confirm(purchase.purchaseToken, email)
+        }
+    }
+
+    /** Asks the site to open the account, trying again a few times when it or the network fails. */
+    private suspend fun confirm(purchaseToken: String, email: String): SubscribeResult {
+        val body = SubscribeDto(purchaseToken, email, locale = locale().toLanguageTag())
+        var answer = seller.subscribe(body)
+        for (wait in RETRY_PAUSES_MS) {
+            if (answer != SubscribeAnswer.Unavailable) break
+            pause(wait)
+            answer = seller.subscribe(body)
+        }
+        return when (answer) {
+            is SubscribeAnswer.Opened -> SubscribeResult.Subscribed(email, answer.firstAccessToken)
+            SubscribeAnswer.EmailTaken -> SubscribeResult.EmailTaken
+            SubscribeAnswer.Unavailable, SubscribeAnswer.Failed -> SubscribeResult.Failed
         }
     }
 
@@ -92,5 +108,8 @@ internal class PlaySubscriptionStore(
         const val MONTHS_PER_YEAR = 12.0
         const val PERCENT = 100
         val MICROS_PER_YEAR_MONTH: BigDecimal = BigDecimal.valueOf(12_000_000L)
+
+        /** Waits before each new try of a confirmation the site or the network failed. */
+        val RETRY_PAUSES_MS = listOf(1_000L, 3_000L)
     }
 }

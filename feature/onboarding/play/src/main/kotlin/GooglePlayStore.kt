@@ -11,7 +11,9 @@ import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.ProductDetails.RecurrenceMode
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
+import com.android.billingclient.api.queryPurchasesAsync
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -97,6 +99,16 @@ internal class GooglePlayStore(context: Context) : PlayStore {
         } finally {
             pending = null
         }
+    }
+
+    override suspend fun unconfirmed(): List<String> {
+        if (!connect()) return emptyList()
+        val params = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+        val result = client.queryPurchasesAsync(params)
+        if (result.billingResult.responseCode != BillingResponseCode.OK) return emptyList()
+        return result.purchasesList
+            .filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
+            .map { it.purchaseToken }
     }
 
     private suspend fun connect(): Boolean {

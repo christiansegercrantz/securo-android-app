@@ -19,6 +19,7 @@ class PlaySubscriptionStoreTest {
     private val site = MockWebServer()
     private val play = FakePlayStore()
     private val brazil = Locale.forLanguageTag("pt-BR")
+    private val paused = mutableListOf<Long>()
 
     private val store by lazy {
         PlaySubscriptionStore(
@@ -26,6 +27,7 @@ class PlaySubscriptionStoreTest {
             play = play,
             accountId = { ACCOUNT_ID },
             locale = { brazil },
+            pause = { paused += it },
         )
     }
 
@@ -146,8 +148,51 @@ class PlaySubscriptionStoreTest {
         site.enqueue(MockResponse(code = 409, body = """{"error":"not_active"}"""))
         assertEquals(SubscribeResult.Failed, store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com"))
 
-        site.enqueue(MockResponse(code = 502, body = """{"error":"sync_failed"}"""))
+        repeat(3) { site.enqueue(MockResponse(code = 502, body = """{"error":"sync_failed"}""")) }
         assertEquals(SubscribeResult.Failed, store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com"))
+    }
+
+    @Test
+    fun `a site that fails for a moment is asked again with the same token`() = runTest {
+        val plan = readyPlan("essencial")
+        site.enqueue(MockResponse(code = 503, body = """{"error":"not_configured"}"""))
+        site.enqueue(MockResponse(code = 502, body = """{"error":"sync_failed"}"""))
+        site.enqueue(MockResponse(body = """{"active":true,"firstAccess":"email"}"""))
+
+        val result = store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com")
+
+        assertEquals(SubscribeResult.Subscribed("ana@example.com"), result)
+        assertEquals(listOf(1_000L, 3_000L), paused)
+        site.takeRequest()
+        repeat(3) { assertTrue(site.takeRequest().body!!.utf8().contains("token-essencial-monthly")) }
+        assertEquals(1, play.bought.size)
+    }
+
+    @Test
+    fun `a refusal from the site is not asked again`() = runTest {
+        val plan = readyPlan("essencial")
+        site.enqueue(MockResponse(code = 400, body = """{"error":"unknown_purchase"}"""))
+
+        assertEquals(SubscribeResult.Failed, store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com"))
+
+        assertEquals(2, site.requestCount)
+        assertTrue(paused.isEmpty())
+    }
+
+    @Test
+    fun `a purchase the site never confirmed is sent again instead of charging twice`() = runTest {
+        val plan = readyPlan("completo")
+        play.unconfirmed = listOf("token-left-behind")
+        site.enqueue(MockResponse(body = """{"active":true,"firstAccess":"email"}"""))
+
+        val result = store.subscribe(plan, BillingCycle.ANNUAL, "ana@example.com")
+
+        assertEquals(SubscribeResult.Subscribed("ana@example.com"), result)
+        assertTrue(play.bought.isEmpty())
+        site.takeRequest()
+        val body = site.takeRequest().body!!.utf8()
+        assertTrue(body, body.contains("\"purchaseToken\":\"token-left-behind\""))
+        assertTrue(body, body.contains("\"email\":\"ana@example.com\""))
     }
 
     @Test
@@ -174,6 +219,7 @@ class PlaySubscriptionStoreTest {
         var asked: List<String> = emptyList()
         var askedTrial: String? = null
         val bought = mutableListOf<Pair<String, String>>()
+        var unconfirmed: List<String> = emptyList()
 
         private val prices = mapOf(
             "essencial" to mapOf("monthly" to 35_000_000L, "annual" to 360_000_000L),
@@ -201,6 +247,8 @@ class PlaySubscriptionStoreTest {
             bought += "${plan.productId}/${plan.basePlanId}/${plan.trialOfferId}" to accountId
             return nextPurchase ?: PlayPurchase.Bought("token-${plan.productId}-${plan.basePlanId}")
         }
+
+        override suspend fun unconfirmed(): List<String> = unconfirmed
     }
 
     private companion object {

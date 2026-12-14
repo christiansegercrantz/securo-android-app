@@ -1,0 +1,100 @@
+package com.usesecuro.feature.onboarding.play
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.IOException
+
+/**
+ * The site that sells the hosted Securo. It decides what is on offer, and it opens the account once
+ * it has checked the purchase with Google itself: the app's word alone opens nothing.
+ */
+internal class SellerApi(
+    private val client: OkHttpClient,
+    private val baseUrl: HttpUrl,
+) {
+    suspend fun offer(): OfferDto? = withContext(Dispatchers.IO) {
+        val request = Request.Builder().url(baseUrl.resolve("api/offer")!!).get().build()
+        try {
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@withContext null
+                json.decodeFromString(OfferDto.serializer(), response.body.string())
+            }
+        } catch (_: IOException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+    }
+
+    suspend fun subscribe(body: SubscribeDto): SubscribeAnswer = withContext(Dispatchers.IO) {
+        val request = Request.Builder()
+            .url(baseUrl.resolve("api/play/subscribe")!!)
+            .post(json.encodeToString(SubscribeDto.serializer(), body).toRequestBody(JSON))
+            .build()
+        try {
+            client.newCall(request).execute().use { response ->
+                when {
+                    response.isSuccessful -> SubscribeAnswer.Opened
+                    response.code == HTTP_CONFLICT && errorOf(response.body.string()) == "email_taken" ->
+                        SubscribeAnswer.EmailTaken
+                    else -> SubscribeAnswer.Failed
+                }
+            }
+        } catch (_: IOException) {
+            SubscribeAnswer.Failed
+        }
+    }
+
+    private fun errorOf(body: String): String? =
+        runCatching { json.decodeFromString(ErrorDto.serializer(), body).error }.getOrNull()
+
+    private companion object {
+        val JSON = "application/json".toMediaType()
+        const val HTTP_CONFLICT = 409
+        val json = Json {
+            ignoreUnknownKeys = true
+            explicitNulls = false
+        }
+    }
+}
+
+internal enum class SubscribeAnswer { Opened, EmailTaken, Failed }
+
+@Serializable
+internal data class OfferDto(
+    val trialDays: Int = 0,
+    val plans: List<PlanDto> = emptyList(),
+) {
+    @Serializable
+    data class PlanDto(
+        val id: String,
+        val name: String,
+        val productId: String,
+        val basePlans: List<BasePlanDto> = emptyList(),
+    )
+
+    @Serializable
+    data class BasePlanDto(
+        val id: String,
+        val cycle: String,
+        val trialOfferId: String? = null,
+    )
+}
+
+@Serializable
+internal data class SubscribeDto(
+    val purchaseToken: String,
+    val email: String,
+    val name: String? = null,
+    val locale: String? = null,
+)
+
+@Serializable
+internal data class ErrorDto(val error: String? = null)

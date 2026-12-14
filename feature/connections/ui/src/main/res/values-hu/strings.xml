@@ -47,6 +47,8 @@
     <string name="feature_connections_ui_search_banks">Bankok keresése</string>
     <string name="feature_connections_ui_no_banks">Nincs egyező bank</string>
     <string name="feature_connections_ui_opening">A bankod megnyitása…</string>
+    <string name="feature_connections_ui_saving_bank">A bankod mentése…</string>
+    <string name="feature_connections_ui_error_widget">A bankkapcsolati ablak nem nyílt meg. Próbáld újra egy kicsit később.</string>
     <string name="feature_connections_ui_in_browser_title">Fejezd be a böngészőben</string>
     <string name="feature_connections_ui_in_browser_body">Engedélyezd a hozzáférést a böngészőben: %1$s. Ha a Securo weboldala szerint a bank csatlakozott, gyere vissza ide: a lista frissül, és az új számlák letöltődnek.</string>
     <string name="feature_connections_ui_done">Kész</string>

@@ -51,6 +51,8 @@
     <string name="feature_connections_ui_search_banks">Hľadať banky</string>
     <string name="feature_connections_ui_no_banks">Žiadna banka nezodpovedá</string>
     <string name="feature_connections_ui_opening">Otvára sa vaša banka…</string>
+    <string name="feature_connections_ui_saving_bank">Ukladá sa vaša banka…</string>
+    <string name="feature_connections_ui_error_widget">Okno na pripojenie banky sa nepodarilo otvoriť. Skúste to o chvíľu znova.</string>
     <string name="feature_connections_ui_in_browser_title">Dokončite v prehliadači</string>
     <string name="feature_connections_ui_in_browser_body">Schváľte prístup pre %1$s v prehliadači. Keď webová stránka Securo ukáže, že banka je prepojená, vráťte sa sem: zoznam sa aktualizuje a nové účty sa stiahnu.</string>
     <string name="feature_connections_ui_done">Hotovo</string>

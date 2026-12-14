@@ -35,9 +35,21 @@ data class BankConnection(
     val lastSyncAt: Long?,
 )
 
+/**
+ * What opens a provider's connect window: its short-lived [token], and the provider's item
+ * ([updateItemId]) when it renews an existing connection.
+ */
+data class WidgetSession(val token: String, val updateItemId: String? = null)
+
+/**
+ * Where the bank's own sign-in (its app or page, for banks that use Open Finance redirects) sends
+ * the user back: the app's own address, which Securo must also allow.
+ */
+const val APP_OAUTH_REDIRECT_URI = "com.usesecuro.securoapp://pluggy-oauth"
+
 /** How a provider connects a bank, as Securo's `flow_type` says. */
 enum class ConnectFlow {
-    /** The provider's own JavaScript window (Pluggy): it runs only inside Securo's web app. */
+    /** The provider's own connect window (Pluggy), opened from its page with a short-lived token. */
     WIDGET,
 
     /** The bank's consent page, which then returns to Securo's web app (Enable Banking). */

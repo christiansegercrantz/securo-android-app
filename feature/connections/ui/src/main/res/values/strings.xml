@@ -48,6 +48,8 @@
     <string name="feature_connections_ui_search_banks">Search banks</string>
     <string name="feature_connections_ui_no_banks">No bank matches</string>
     <string name="feature_connections_ui_opening">Opening your bank…</string>
+    <string name="feature_connections_ui_saving_bank">Saving your bank…</string>
+    <string name="feature_connections_ui_error_widget">The bank connection window couldn\'t open. Try again in a moment.</string>
     <string name="feature_connections_ui_in_browser_title">Finish in the browser</string>
     <string name="feature_connections_ui_in_browser_body">Approve access for %1$s in the browser. Once Securo\'s web page says the bank is connected, come back here: the list updates and the new accounts download.</string>
     <string name="feature_connections_ui_done">Done</string>

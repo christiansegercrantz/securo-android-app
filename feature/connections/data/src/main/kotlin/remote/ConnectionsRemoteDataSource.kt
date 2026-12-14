@@ -44,6 +44,11 @@ class ConnectionsRemoteDataSource @Inject constructor(
 
     suspend fun callback(body: CallbackRequestDto): ConnectionsResult<ConnectionDto> = call { it.callback(body) }
 
+    suspend fun connectToken(body: ConnectTokenRequestDto): ConnectionsResult<String> = call { it.connectToken(body).accessToken }
+
+    suspend fun reconnectToken(id: String, body: ReconnectTokenRequestDto): ConnectionsResult<String> =
+        call { it.reconnectToken(id, body).accessToken }
+
     suspend fun sync(id: String): ConnectionsResult<SyncResultDto> = call { it.sync(id) }
 
     suspend fun updateSettings(id: String, body: ConnectionSettingsUpdateDto): ConnectionsResult<ConnectionDto> = call { it.updateSettings(id, body) }

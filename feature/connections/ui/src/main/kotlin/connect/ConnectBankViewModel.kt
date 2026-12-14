@@ -10,6 +10,7 @@ import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.connections.repositoryapi.Institution
+import com.usesecuro.feature.connections.repositoryapi.WidgetSession
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -32,7 +33,13 @@ internal sealed interface ConnectStep {
 
     data class Bank(val provider: BankProvider, val country: String) : ConnectStep
 
-    /** The provider's window runs only inside Securo's web app. */
+    /**
+     * The provider's own connect window (Pluggy) inside the app; with [reconnectId], it renews that
+     * connection. [session] is `null` while its token loads.
+     */
+    data class Widget(val provider: BankProvider, val reconnectId: String? = null, val session: WidgetSession? = null) : ConnectStep
+
+    /** A provider this app doesn't know how to connect: Securo's web app does it. */
     data class WebOnly(val provider: BankProvider) : ConnectStep
 
     /** The bank's page was opened in the browser; Securo's web app finishes there. */
@@ -56,6 +63,11 @@ internal data class ConnectBankUiState(
     val isWorking: Boolean = false,
     val failure: ConnectionsError? = null,
     val failureDetail: String? = null,
+    /**
+     * The window connected an item that Securo hasn't stored yet (its answer failed): Retry sends
+     * it again instead of making the user connect the bank twice.
+     */
+    val pendingItemId: String? = null,
     /** The token connection is made: the Route goes back to the list. */
     val connected: Boolean = false,
     /** An `https` address for the Route to open in the browser, once. */
@@ -72,9 +84,10 @@ internal data class ConnectBankUiState(
 }
 
 /**
- * Connects a bank where a phone can do it safely: a setup token pasted in the app (SimpleFIN), or
- * the bank's own consent page in the browser (Enable Banking), which returns to Securo's web app.
- * Bank credentials never pass through the app.
+ * Connects a bank where a phone can do it safely: a setup token pasted in the app (SimpleFIN), the
+ * bank's own consent page in the browser (Enable Banking), which returns to Securo's web app, or
+ * the provider's own window (Pluggy), whose page takes the bank's sign-in. Bank credentials never
+ * pass through the app's code.
  */
 @HiltViewModel(assistedFactory = ConnectBankViewModel.Factory::class)
 internal class ConnectBankViewModel @AssistedInject constructor(
@@ -92,6 +105,9 @@ internal class ConnectBankViewModel @AssistedInject constructor(
     val uiState: StateFlow<ConnectBankUiState> = state.asStateFlow()
     private var banksJob: Job? = null
 
+    /** The server has one provider: the flow opens on it, and Back from it leaves. */
+    private var onlyProvider = false
+
     init {
         loadProviders()
         viewModelScope.launch {
@@ -108,7 +124,9 @@ internal class ConnectBankViewModel @AssistedInject constructor(
                 is ConnectionsResult.Success -> {
                     val configured = result.value.filter { it.configured }
                     state.update { it.copy(providers = configured) }
-                    configured.firstOrNull { it.name == presetProvider }?.let { choose(it) }
+                    val preset = configured.firstOrNull { it.name == presetProvider }
+                    onlyProvider = preset == null && configured.size == 1
+                    (preset ?: configured.singleOrNull())?.let { choose(it) }
                 }
             }
         }
@@ -118,10 +136,53 @@ internal class ConnectBankViewModel @AssistedInject constructor(
         val step = when (provider.flow) {
             ConnectFlow.TOKEN -> ConnectStep.Token(provider, reconnectId)
             ConnectFlow.OAUTH -> ConnectStep.Country(provider)
-            ConnectFlow.WIDGET, ConnectFlow.UNKNOWN -> ConnectStep.WebOnly(provider)
+            ConnectFlow.WIDGET -> ConnectStep.Widget(provider, reconnectId)
+            ConnectFlow.UNKNOWN -> ConnectStep.WebOnly(provider)
         }
-        state.update { it.copy(step = step, failure = null, failureDetail = null) }
+        state.update { it.copy(step = step, failure = null, failureDetail = null, pendingItemId = null) }
         if (step is ConnectStep.Country) loadCountries(provider)
+        if (step is ConnectStep.Widget) loadWidget()
+    }
+
+    /** Asks Securo for a fresh token for the provider's window (also Retry after a failure). */
+    fun loadWidget() {
+        val step = state.value.step as? ConnectStep.Widget ?: return
+        val fresh = step.copy(session = null)
+        state.update { it.copy(step = fresh, failure = null, failureDetail = null, pendingItemId = null) }
+        banksJob?.cancel()
+        banksJob = viewModelScope.launch {
+            when (val result = repository.widgetSession(step.provider.name, step.reconnectId)) {
+                is ConnectionsResult.Success -> state.update { it.copy(step = fresh.copy(session = result.value)) }
+                is ConnectionsResult.Failure -> state.update { it.copy(failure = result.error, failureDetail = result.message) }
+            }
+        }
+    }
+
+    /** What the provider's window said; `false` when it closed and the flow is already at its start. */
+    fun onWidgetEvent(event: PluggyEvent): Boolean {
+        when (event) {
+            is PluggyEvent.Success -> saveWidgetItem(event.itemId)
+            // The window shows its own messages; one it couldn't start with ends here, with Retry.
+            is PluggyEvent.Error -> if (event.code != null) state.update { it.copy(failure = ConnectionsError.WIDGET_UNAVAILABLE) }
+            PluggyEvent.Close -> return stepBack()
+            is PluggyEvent.OpenOutside -> state.update { it.copy(openUrl = event.url) }
+            PluggyEvent.Other -> Unit
+        }
+        return true
+    }
+
+    /** Stores the item the window connected; on a failure, Retry sends the same item again. */
+    fun saveWidgetItem(itemId: String? = state.value.pendingItemId) {
+        val step = state.value.step as? ConnectStep.Widget ?: return
+        if (itemId == null || state.value.isWorking) return
+        state.update { it.copy(isWorking = true, failure = null, failureDetail = null, pendingItemId = itemId) }
+        viewModelScope.launch {
+            val syncAssets = state.value.syncAssets.takeIf { step.provider.supportsAssetSync && step.reconnectId == null }
+            when (val result = repository.connectWidgetItem(step.provider.name, itemId, syncAssets, step.reconnectId)) {
+                is ConnectionsResult.Success -> state.update { it.copy(isWorking = false, pendingItemId = null, connected = true) }
+                is ConnectionsResult.Failure -> state.update { it.copy(isWorking = false, failure = result.error, failureDetail = result.message) }
+            }
+        }
     }
 
     private fun loadCountries(provider: BankProvider) {
@@ -212,12 +273,13 @@ internal class ConnectBankViewModel @AssistedInject constructor(
         val back = when (val step = state.value.step) {
             ConnectStep.ChooseProvider -> null
             is ConnectStep.Bank -> ConnectStep.Country(step.provider)
-            // Renewing a connection opens straight on its token: Back leaves.
+            // Renewing a connection opens straight on its token or window: Back leaves.
             is ConnectStep.Token -> if (step.reconnectId != null) null else ConnectStep.ChooseProvider
+            is ConnectStep.Widget -> if (step.reconnectId != null) null else ConnectStep.ChooseProvider
             is ConnectStep.Country, is ConnectStep.WebOnly, is ConnectStep.InBrowser -> ConnectStep.ChooseProvider
-        } ?: return false
+        }?.takeUnless { it == ConnectStep.ChooseProvider && onlyProvider } ?: return false
         banksJob?.cancel()
-        state.update { it.copy(step = back, failure = null, failureDetail = null, isLoadingBanks = false, isWorking = false) }
+        state.update { it.copy(step = back, failure = null, failureDetail = null, isLoadingBanks = false, isWorking = false, pendingItemId = null) }
         if (back is ConnectStep.Country && state.value.countries == null) loadCountries(back.provider)
         return true
     }

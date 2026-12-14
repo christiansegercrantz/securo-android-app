@@ -45,6 +45,8 @@
     <string name="feature_connections_ui_search_banks">搜索银行</string>
     <string name="feature_connections_ui_no_banks">没有匹配的银行</string>
     <string name="feature_connections_ui_opening">正在打开你的银行…</string>
+    <string name="feature_connections_ui_saving_bank">正在保存你的银行…</string>
+    <string name="feature_connections_ui_error_widget">无法打开银行连接窗口。请稍后再试。</string>
     <string name="feature_connections_ui_in_browser_title">在浏览器中完成</string>
     <string name="feature_connections_ui_in_browser_body">请在浏览器中为 %1$s 授权。Securo 网页显示银行已连接后，回到这里：列表会自动更新并下载新账户。</string>
     <string name="feature_connections_ui_done">完成</string>

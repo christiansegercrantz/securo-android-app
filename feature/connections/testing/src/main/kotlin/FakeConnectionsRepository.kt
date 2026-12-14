@@ -12,6 +12,7 @@ import com.usesecuro.feature.connections.repositoryapi.Institution
 import com.usesecuro.feature.connections.repositoryapi.InstitutionList
 import com.usesecuro.feature.connections.repositoryapi.PayeeSource
 import com.usesecuro.feature.connections.repositoryapi.SyncOutcome
+import com.usesecuro.feature.connections.repositoryapi.WidgetSession
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 /** Answers with the results set on it and records every change. */
@@ -28,6 +29,8 @@ class FakeConnectionsRepository : ConnectionsRepository {
     }
     var urlResult: ConnectionsResult<String> = ConnectionsResult.Success("https://bank.example/consent")
     var tokenResult: ConnectionsResult<BankConnection>? = null
+    var widgetResult: ConnectionsResult<WidgetSession> = ConnectionsResult.Success(WidgetSession("connect-token"))
+    var widgetItemResult: ConnectionsResult<BankConnection>? = null
     var syncResult: ConnectionsResult<SyncOutcome>? = null
     var disconnectResult: ConnectionsResult<Unit> = ConnectionsResult.Success(Unit)
     var webUrl: String? = "https://securo.example/accounts"
@@ -39,6 +42,8 @@ class FakeConnectionsRepository : ConnectionsRepository {
     val consents = mutableListOf<Pair<String, Institution>>()
     val renewals = mutableListOf<String>()
     val tokens = mutableListOf<Triple<String, String, String?>>()
+    val widgetSessions = mutableListOf<Pair<String, String?>>()
+    val widgetItems = mutableListOf<Triple<String, Boolean?, String?>>()
     val synced = mutableListOf<String>()
     val disconnected = mutableListOf<String>()
     val settingsChanges = mutableListOf<Pair<String, ConnectionSettingsChange>>()
@@ -65,6 +70,16 @@ class FakeConnectionsRepository : ConnectionsRepository {
     override suspend fun connectWithToken(provider: String, token: String, syncAssets: Boolean?, reconnectId: String?): ConnectionsResult<BankConnection> {
         tokens += Triple(provider, token, reconnectId)
         return tokenResult ?: ConnectionsResult.Success(connection(reconnectId ?: "new", provider = provider))
+    }
+
+    override suspend fun widgetSession(provider: String, reconnectId: String?): ConnectionsResult<WidgetSession> {
+        widgetSessions += provider to reconnectId
+        return widgetResult
+    }
+
+    override suspend fun connectWidgetItem(provider: String, itemId: String, syncAssets: Boolean?, reconnectId: String?): ConnectionsResult<BankConnection> {
+        widgetItems += Triple(itemId, syncAssets, reconnectId)
+        return widgetItemResult ?: ConnectionsResult.Success(connection(reconnectId ?: "new", provider = provider))
     }
 
     override suspend fun syncNow(connectionId: String): ConnectionsResult<SyncOutcome> {

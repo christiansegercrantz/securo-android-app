@@ -16,12 +16,14 @@ import com.usesecuro.core.network.auth.SessionTokenProvider
 import com.usesecuro.core.syncapi.SyncRequester
 import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
 import com.usesecuro.feature.connections.data.remote.ConnectionsRemoteDataSource
+import com.usesecuro.feature.connections.repositoryapi.APP_OAUTH_REDIRECT_URI
 import com.usesecuro.feature.connections.repositoryapi.ConnectFlow
 import com.usesecuro.feature.connections.repositoryapi.ConnectionSettingsChange
 import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.connections.repositoryapi.PayeeSource
+import com.usesecuro.feature.connections.repositoryapi.WidgetSession
 import com.usesecuro.feature.connections.testing.FakeConnectionsRepository.Companion.institution
 import okhttp3.OkHttpClient
 import okhttp3.tls.HandshakeCertificates
@@ -205,6 +207,78 @@ class ServerConnectionsRepositoryTest {
         assertEquals("simplefin", body["provider"]!!.jsonPrimitive.content)
         assertTrue(body["sync_assets"]!!.jsonPrimitive.boolean)
         assertFalse("reconnect_connection_id" in body)
+        assertEquals(1, syncRequests)
+    }
+
+    @Test
+    fun aWidgetTokenCarriesTheAppsReturnAddress() = runTest {
+        server.enqueue(MockResponse(body = """{"access_token":"connect-1"}"""))
+
+        val result = repository.widgetSession("pluggy", reconnectId = null)
+
+        assertEquals(ConnectionsResult.Success(WidgetSession("connect-1")), result)
+        val request = server.takeRequest()
+        assertEquals("/api/connections/connect-token", request.url.encodedPath)
+        val body = json.parseToJsonElement(request.body!!.utf8()).jsonObject
+        assertEquals("pluggy", body["provider"]!!.jsonPrimitive.content)
+        assertEquals(APP_OAUTH_REDIRECT_URI, body["oauth_redirect_uri"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun aServerThatRefusesTheReturnAddressIsAskedWithoutIt() = runTest {
+        server.enqueue(MockResponse(code = 400, body = """{"detail":"oauth_redirect_uri is not allowed"}"""))
+        server.enqueue(MockResponse(body = """{"access_token":"connect-2"}"""))
+
+        val result = repository.widgetSession("pluggy", reconnectId = null)
+
+        assertEquals(ConnectionsResult.Success(WidgetSession("connect-2")), result)
+        server.takeRequest()
+        val retry = json.parseToJsonElement(server.takeRequest().body!!.utf8()).jsonObject
+        assertFalse("oauth_redirect_uri" in retry)
+    }
+
+    @Test
+    fun renewingAWidgetConnectionOpensItsItem() = runTest {
+        server.enqueue(MockResponse(body = """[{"id":"c1","provider":"pluggy","institution_name":"Nubank","status":"error","external_id":"item-7"}]"""))
+        server.enqueue(MockResponse(body = """{"access_token":"connect-3"}"""))
+
+        val result = repository.widgetSession("pluggy", reconnectId = "c1")
+
+        assertEquals(ConnectionsResult.Success(WidgetSession("connect-3", updateItemId = "item-7")), result)
+        server.takeRequest()
+        assertEquals("/api/connections/c1/reconnect-token", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
+    fun aNewWidgetItemIsStoredWithoutABankSync() = runTest {
+        server.enqueue(MockResponse(body = """{"id":"c5","provider":"pluggy","institution_name":"Nubank","status":"active"}"""))
+
+        val result = repository.connectWidgetItem("pluggy", "item-9", syncAssets = true, reconnectId = null)
+
+        assertEquals("c5", (result as ConnectionsResult.Success).value.id)
+        val body = json.parseToJsonElement(server.takeRequest().body!!.utf8()).jsonObject
+        assertEquals("item-9", body["code"]!!.jsonPrimitive.content)
+        assertEquals("pluggy", body["provider"]!!.jsonPrimitive.content)
+        assertTrue(body["sync_assets"]!!.jsonPrimitive.boolean)
+        assertEquals(1, server.requestCount)
+        assertEquals(1, syncRequests)
+    }
+
+    @Test
+    fun aRenewedWidgetItemAsksTheBankToSync() = runTest {
+        server.enqueue(MockResponse(body = """{"id":"c1","provider":"pluggy","institution_name":"Nubank","status":"active"}"""))
+        server.enqueue(MockResponse(body = """{"id":"c1","provider":"pluggy","institution_name":"Nubank","status":"active","last_sync_at":"2026-12-14T10:00:00Z","merged_count":3}"""))
+
+        val result = repository.connectWidgetItem("pluggy", "item-7", syncAssets = true, reconnectId = "c1")
+
+        val renewed = (result as ConnectionsResult.Success).value
+        assertEquals("c1", renewed.id)
+        val callback = json.parseToJsonElement(server.takeRequest().body!!.utf8()).jsonObject
+        assertEquals("c1", callback["reconnect_connection_id"]!!.jsonPrimitive.content)
+        assertFalse("sync_assets" in callback)
+        assertEquals("/api/connections/c1/sync", server.takeRequest().url.encodedPath)
+        // The list shows the connection as the bank's sync left it.
+        assertTrue(renewed.lastSyncAt != null)
         assertEquals(1, syncRequests)
     }
 

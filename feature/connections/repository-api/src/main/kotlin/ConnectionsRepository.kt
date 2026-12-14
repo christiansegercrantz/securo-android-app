@@ -33,6 +33,9 @@ enum class ConnectionsError {
 
     /** The provider isn't set up on this server any more (503). */
     NOT_CONFIGURED,
+
+    /** The provider's connect window couldn't start (Pluggy's `CONNECT_...` codes). */
+    WIDGET_UNAVAILABLE,
 }
 
 sealed interface ConnectionsResult<out T> {
@@ -70,6 +73,19 @@ interface ConnectionsRepository {
      * The token is sent once and never kept. A sync follows.
      */
     suspend fun connectWithToken(provider: String, token: String, syncAssets: Boolean?, reconnectId: String?): ConnectionsResult<BankConnection>
+
+    /**
+     * A token for the provider's connect window (Pluggy), with the app's return address for banks
+     * that sign in on their own page; with [reconnectId], bound to that connection's item.
+     */
+    suspend fun widgetSession(provider: String, reconnectId: String?): ConnectionsResult<WidgetSession>
+
+    /**
+     * Stores the item the provider's window just connected ([itemId]), or renews [reconnectId]
+     * with it, then has the bank sync: a renewed or already known connection brings its accounts
+     * only on a sync. A device sync follows.
+     */
+    suspend fun connectWidgetItem(provider: String, itemId: String, syncAssets: Boolean?, reconnectId: String?): ConnectionsResult<BankConnection>
 
     /** Asks the bank for fresh data now, then requests a sync so new transactions download. */
     suspend fun syncNow(connectionId: String): ConnectionsResult<SyncOutcome>

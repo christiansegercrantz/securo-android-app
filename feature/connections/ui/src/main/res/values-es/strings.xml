@@ -49,6 +49,8 @@
     <string name="feature_connections_ui_search_banks">Buscar bancos</string>
     <string name="feature_connections_ui_no_banks">Ningún banco coincide</string>
     <string name="feature_connections_ui_opening">Abriendo tu banco…</string>
+    <string name="feature_connections_ui_saving_bank">Guardando tu banco…</string>
+    <string name="feature_connections_ui_error_widget">No se pudo abrir la ventana para conectar el banco. Inténtalo de nuevo en un momento.</string>
     <string name="feature_connections_ui_in_browser_title">Termina en el navegador</string>
     <string name="feature_connections_ui_in_browser_body">Aprueba el acceso para %1$s en el navegador. Cuando la página web de Securo diga que el banco está conectado, vuelve aquí: la lista se actualiza y se descargan las cuentas nuevas.</string>
     <string name="feature_connections_ui_done">Listo</string>

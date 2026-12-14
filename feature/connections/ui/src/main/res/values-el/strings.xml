@@ -47,6 +47,8 @@
     <string name="feature_connections_ui_search_banks">Αναζήτηση τραπεζών</string>
     <string name="feature_connections_ui_no_banks">Καμία τράπεζα δεν ταιριάζει</string>
     <string name="feature_connections_ui_opening">Άνοιγμα της τράπεζάς σας…</string>
+    <string name="feature_connections_ui_saving_bank">Αποθήκευση της τράπεζάς σας…</string>
+    <string name="feature_connections_ui_error_widget">Το παράθυρο σύνδεσης τράπεζας δεν άνοιξε. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="feature_connections_ui_in_browser_title">Ολοκληρώστε στο πρόγραμμα περιήγησης</string>
     <string name="feature_connections_ui_in_browser_body">Εγκρίνετε την πρόσβαση για %1$s στο πρόγραμμα περιήγησης. Μόλις η σελίδα του Securo πει ότι η τράπεζα συνδέθηκε, επιστρέψτε εδώ: η λίστα ενημερώνεται και οι νέοι λογαριασμοί λαμβάνονται.</string>
     <string name="feature_connections_ui_done">Τέλος</string>

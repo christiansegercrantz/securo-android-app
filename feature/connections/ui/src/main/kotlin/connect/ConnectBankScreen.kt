@@ -4,9 +4,11 @@ import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -74,6 +76,8 @@ internal fun ConnectBankRoute(
             onOpenWeb = viewModel::openWeb,
             onOpenProviderPage = viewModel::openProviderPage,
             onDismissNoBrowser = viewModel::dismissNoBrowser,
+            onWidgetEvent = { if (!viewModel.onWidgetEvent(it)) onBack() },
+            onRetryWidget = { if (viewModel.uiState.value.pendingItemId != null) viewModel.saveWidgetItem() else viewModel.loadWidget() },
         ),
         onStepBack = { if (!viewModel.stepBack()) onBack() },
         onDone = onBack,
@@ -95,6 +99,8 @@ internal data class ConnectBankActions(
     val onOpenWeb: () -> Unit = {},
     val onOpenProviderPage: (String) -> Unit = {},
     val onDismissNoBrowser: () -> Unit = {},
+    val onWidgetEvent: (PluggyEvent) -> Unit = {},
+    val onRetryWidget: () -> Unit = {},
 )
 
 @Composable
@@ -107,7 +113,9 @@ internal fun ConnectBankScreen(
 ) {
     val dims = MaterialTheme.dims
     val step = uiState.step
-    val renewing = step is ConnectStep.Token && step.reconnectId != null
+    val renewing = step is ConnectStep.Token && step.reconnectId != null || step is ConnectStep.Widget && step.reconnectId != null
+    // Connect has its own header (back, close): the app's bar would be a second one.
+    val window = (step as? ConnectStep.Widget)?.session?.takeIf { canShowWindow(uiState) }
     BackHandler(enabled = step != ConnectStep.ChooseProvider && !renewing, onBack = onStepBack)
     val snackbarHostState = remember { SnackbarHostState() }
     val noBrowser = stringResource(R.string.feature_connections_ui_no_browser)
@@ -124,13 +132,23 @@ internal fun ConnectBankScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            SecuroTopAppBar(
-                title = stringResource(if (renewing) R.string.feature_connections_ui_renew_title else R.string.feature_connections_ui_connect),
-                onBack = onStepBack,
-            )
+            if (window == null || !canWrite) {
+                SecuroTopAppBar(
+                    title = stringResource(if (renewing) R.string.feature_connections_ui_renew_title else R.string.feature_connections_ui_connect),
+                    onBack = onStepBack,
+                )
+            }
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
+        if (window != null && canWrite) {
+            PluggyConnectWindow(
+                session = window,
+                onEvent = actions.onWidgetEvent,
+                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
+            )
+            return@Scaffold
+        }
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val side = dims.spacing.l + dims.contentSidePadding(maxWidth)
             LazyColumn(
@@ -195,6 +213,8 @@ internal fun ConnectBankScreen(
                             }
                         }
 
+                        is ConnectStep.Widget -> widgetItems(uiState, onRetry = actions.onRetryWidget)
+
                         is ConnectStep.WebOnly -> item(key = ConnectBankScreenItem.WEB.key) {
                             WebOnlyStep(
                                 step.provider,
@@ -215,6 +235,26 @@ internal fun ConnectBankScreen(
         }
     }
     if (uiState.isWorking && step is ConnectStep.Bank) LoadingDialog(text = stringResource(R.string.feature_connections_ui_opening))
+    if (uiState.isWorking && step is ConnectStep.Widget) LoadingDialog(text = stringResource(R.string.feature_connections_ui_saving_bank))
+}
+
+/** The window shows while it has a token and nothing failed; it stays under the saving dialog. */
+private fun canShowWindow(uiState: ConnectBankUiState): Boolean = uiState.failure == null
+
+/** The window's token loading, or why it can't open (or its bank couldn't be saved), with Retry. */
+private fun LazyListScope.widgetItems(uiState: ConnectBankUiState, onRetry: () -> Unit) {
+    val failure = uiState.failure
+    if (failure == null) {
+        item(key = ConnectBankScreenItem.LOADING.key) { ShimmerList(rows = 3) }
+    } else {
+        emptyStateItem(key = ConnectBankScreenItem.ERROR.key) {
+            ErrorState(
+                message = connectionsErrorText(failure, uiState.failureDetail),
+                onRetry = onRetry,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
 }
 
 private fun LazyListScope.providerItems(uiState: ConnectBankUiState, actions: ConnectBankActions) {

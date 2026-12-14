@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Terminar sessão</string>
     <string name="feature_settings_ui_sign_out_title">Terminar sessão?</string>
     <string name="feature_settings_ui_sign_out_body">Os seus dados são removidos deste dispositivo. Continuam no seu servidor e pode voltar a iniciar sessão quando quiser. As alterações ainda não sincronizadas serão perdidas.</string>
-    <string name="feature_settings_ui_change_server">Usar outro servidor</string>
-    <string name="feature_settings_ui_change_server_title">Usar outro servidor?</string>
-    <string name="feature_settings_ui_change_server_body">A sessão será terminada e os seus dados removidos deste dispositivo. Depois pode ligar-se a outro servidor Securo.</string>
     <string name="feature_settings_ui_section_appearance">Aspeto</string>
     <string name="feature_settings_ui_theme">Tema</string>
     <string name="feature_settings_ui_theme_system">Igual ao dispositivo</string>

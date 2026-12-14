@@ -11,9 +11,6 @@
     <string name="feature_settings_ui_sign_out">יציאה</string>
     <string name="feature_settings_ui_sign_out_title">לצאת מהחשבון?</string>
     <string name="feature_settings_ui_sign_out_body">הנתונים יימחקו מהמכשיר הזה. הם נשארים בשרת, ואפשר להיכנס שוב בכל עת. שינויים שעדיין לא סונכרנו יאבדו.</string>
-    <string name="feature_settings_ui_change_server">מעבר לשרת אחר</string>
-    <string name="feature_settings_ui_change_server_title">לעבור לשרת אחר?</string>
-    <string name="feature_settings_ui_change_server_body">תתבצע יציאה מהחשבון והנתונים יימחקו מהמכשיר הזה. לאחר מכן אפשר להתחבר לשרת Securo אחר.</string>
 
     <string name="feature_settings_ui_section_appearance">מראה</string>
     <string name="feature_settings_ui_theme">ערכת נושא</string>

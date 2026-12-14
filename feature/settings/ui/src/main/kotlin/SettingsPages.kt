@@ -67,7 +67,6 @@ internal class SettingsRowActions(
     val onOpenWorkspaces: () -> Unit = {},
     val onOpenNotifications: () -> Unit = {},
     val onPickCurrency: () -> Unit = {},
-    val onChangeServer: () -> Unit = {},
     val onSignOut: () -> Unit = {},
     val onDeleteAccount: () -> Unit = {},
     /** Opens the store's own page for the subscription. */
@@ -80,7 +79,7 @@ internal class SettingsRowActions(
     val onKeepData: (Int) -> Unit = {},
 )
 
-/** Preferences › Account: the workspace, the primary currency, the server, signing out. */
+/** Preferences › Account: the workspace, the primary currency, the subscription, signing out. */
 internal fun LazyListScope.accountSection(uiState: SettingsUiState, workspace: Workspace?, actions: SettingsRowActions) {
     item { WorkspaceRow(workspace, onClick = actions.onOpenWorkspaces) }
     if (uiState.notificationsAvailable) item { NotificationsRow(onClick = actions.onOpenNotifications) }
@@ -101,7 +100,6 @@ internal fun LazyListScope.accountSection(uiState: SettingsUiState, workspace: W
     }
     // On the hosted Securo sold in a store: what the store charges and where to manage it.
     uiState.subscription?.let { subscription -> subscriptionRow(subscription, uiState.serverHost, actions.onManageSubscription) }
-    item { ActionRow(R.string.feature_settings_ui_change_server, onClick = actions.onChangeServer) }
     item { ActionRow(R.string.feature_settings_ui_sign_out, onClick = actions.onSignOut) }
     // Play's account deletion requirement. On the hosted Securo it is a request to the team; on a
     // server of one's own only its administrator deletes accounts.

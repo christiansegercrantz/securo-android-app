@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Kijelentkezés</string>
     <string name="feature_settings_ui_sign_out_title">Kijelentkezel?</string>
     <string name="feature_settings_ui_sign_out_body">Az adataid törlődnek erről az eszközről. A szervereden megmaradnak, és bármikor újra bejelentkezhetsz. A még nem szinkronizált módosítások elvesznek.</string>
-    <string name="feature_settings_ui_change_server">Másik szerver használata</string>
-    <string name="feature_settings_ui_change_server_title">Másik szervert használsz?</string>
-    <string name="feature_settings_ui_change_server_body">Kijelentkezel, és az adataid törlődnek erről az eszközről. Ezután csatlakozhatsz egy másik Securo-szerverhez.</string>
     <string name="feature_settings_ui_section_appearance">Megjelenés</string>
     <string name="feature_settings_ui_theme">Téma</string>
     <string name="feature_settings_ui_theme_system">Mint az eszközön</string>

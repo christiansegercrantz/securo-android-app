@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Выйти</string>
     <string name="feature_settings_ui_sign_out_title">Выйти?</string>
     <string name="feature_settings_ui_sign_out_body">Ваши данные будут удалены с этого устройства. Они останутся на вашем сервере, и вы сможете войти снова в любое время. Несинхронизированные изменения будут потеряны.</string>
-    <string name="feature_settings_ui_change_server">Использовать другой сервер</string>
-    <string name="feature_settings_ui_change_server_title">Использовать другой сервер?</string>
-    <string name="feature_settings_ui_change_server_body">Вы выйдете из системы, а ваши данные будут удалены с этого устройства. Затем можно подключиться к другому серверу Securo.</string>
     <string name="feature_settings_ui_section_appearance">Оформление</string>
     <string name="feature_settings_ui_theme">Тема</string>
     <string name="feature_settings_ui_theme_system">Как на устройстве</string>

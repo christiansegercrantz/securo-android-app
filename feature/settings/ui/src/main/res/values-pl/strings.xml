@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Wyloguj się</string>
     <string name="feature_settings_ui_sign_out_title">Wylogować się?</string>
     <string name="feature_settings_ui_sign_out_body">Twoje dane zostaną usunięte z tego urządzenia. Pozostaną na serwerze i możesz zalogować się ponownie w dowolnym momencie. Niezsynchronizowane zmiany zostaną utracone.</string>
-    <string name="feature_settings_ui_change_server">Użyj innego serwera</string>
-    <string name="feature_settings_ui_change_server_title">Użyć innego serwera?</string>
-    <string name="feature_settings_ui_change_server_body">Zostaniesz wylogowany, a Twoje dane usunięte z tego urządzenia. Potem możesz połączyć się z innym serwerem Securo.</string>
     <string name="feature_settings_ui_section_appearance">Wygląd</string>
     <string name="feature_settings_ui_theme">Motyw</string>
     <string name="feature_settings_ui_theme_system">Jak w urządzeniu</string>

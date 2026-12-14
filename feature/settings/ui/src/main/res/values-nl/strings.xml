@@ -10,9 +10,6 @@
     <string name="feature_settings_ui_sign_out">Uitloggen</string>
     <string name="feature_settings_ui_sign_out_title">Uitloggen?</string>
     <string name="feature_settings_ui_sign_out_body">Je gegevens worden van dit apparaat verwijderd. Ze blijven op je server en je kunt altijd opnieuw inloggen. Wijzigingen die nog niet zijn gesynchroniseerd, gaan verloren.</string>
-    <string name="feature_settings_ui_change_server">Een andere server gebruiken</string>
-    <string name="feature_settings_ui_change_server_title">Een andere server gebruiken?</string>
-    <string name="feature_settings_ui_change_server_body">Je wordt uitgelogd en je gegevens worden van dit apparaat verwijderd. Daarna kun je verbinding maken met een andere Securo-server.</string>
     <string name="feature_settings_ui_section_appearance">Weergave</string>
     <string name="feature_settings_ui_theme">Thema</string>
     <string name="feature_settings_ui_theme_system">Zoals het apparaat</string>

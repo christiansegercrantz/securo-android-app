@@ -406,20 +406,26 @@ private fun PlansUnavailable(onRetry: () -> Unit) {
  */
 @Composable
 private fun NotSoldHere(onAction: (OnboardingAction) -> Unit) {
-    // The globe on the same round tint as the app's empty states: a place, not an error.
-    EmptyStateIcon(rememberVectorPainter(Icons.Rounded.Public))
-    StepHeader(
-        title = stringResource(R.string.feature_onboarding_ui_plans_not_sold_title),
-        body = stringResource(R.string.feature_onboarding_ui_plans_not_sold_body),
-    )
-    Button(
-        onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+    Column(
         modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
-    }
-    TextButton(onClick = { onAction(OnboardingAction.UseOwnServer) }) {
-        Text(stringResource(R.string.feature_onboarding_ui_welcome_own_server))
+        // The globe on the same round tint as the app's empty states: a place, not an error.
+        EmptyStateIcon(rememberVectorPainter(Icons.Rounded.Public))
+        StepHeader(
+            title = stringResource(R.string.feature_onboarding_ui_plans_not_sold_title),
+            body = stringResource(R.string.feature_onboarding_ui_plans_not_sold_body),
+        )
+        Button(
+            onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
+        }
+        TextButton(onClick = { onAction(OnboardingAction.UseOwnServer) }) {
+            Text(stringResource(R.string.feature_onboarding_ui_welcome_own_server))
+        }
     }
 }
 

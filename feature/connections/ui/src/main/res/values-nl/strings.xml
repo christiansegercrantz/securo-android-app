@@ -47,6 +47,8 @@
     <string name="feature_connections_ui_search_banks">Banken zoeken</string>
     <string name="feature_connections_ui_no_banks">Geen bank gevonden</string>
     <string name="feature_connections_ui_opening">Je bank wordt geopend…</string>
+    <string name="feature_connections_ui_saving_bank">Je bank wordt opgeslagen…</string>
+    <string name="feature_connections_ui_error_widget">Het venster om je bank te koppelen kon niet openen. Probeer het zo opnieuw.</string>
     <string name="feature_connections_ui_in_browser_title">Rond af in de browser</string>
     <string name="feature_connections_ui_in_browser_body">Geef in de browser toegang voor %1$s. Zodra de webpagina van Securo zegt dat de bank gekoppeld is, kom je hier terug: de lijst wordt bijgewerkt en de nieuwe rekeningen worden gedownload.</string>
     <string name="feature_connections_ui_done">Klaar</string>

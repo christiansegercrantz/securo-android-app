@@ -34,7 +34,7 @@ internal data class ConnectionsUiState(
     val message: ConnectionsMessage? = null,
     /** An `https` address for the Route to open in the browser, once. */
     val openUrl: String? = null,
-    /** A token connection to renew: the Route opens the connect screen for it, once. */
+    /** A token or window connection to renew: the Route opens the connect screen for it, once. */
     val renewWithToken: BankConnection? = null,
     /** Securo's web app (its Accounts page), for what only the web can do. */
     val webUrl: String? = null,
@@ -174,11 +174,12 @@ internal class ConnectionsViewModel @Inject constructor(
 
     /**
      * Renews a connection the way its provider allows: the bank's page in the browser, a new setup
-     * token in the app, or (a provider window that runs only on the web) Securo's web app.
+     * token or the provider's window in the app, or (a provider the app doesn't know) Securo's web app.
      */
     fun reconnect(connection: BankConnection) {
         when (state.value.providers[connection.provider]?.flow) {
-            ConnectFlow.TOKEN -> state.update { it.copy(renewWithToken = connection) }
+            // A token is pasted again, or the provider's window opens on the connection's item.
+            ConnectFlow.TOKEN, ConnectFlow.WIDGET -> state.update { it.copy(renewWithToken = connection) }
             ConnectFlow.OAUTH -> busy(connection) {
                 when (val result = repository.renewalUrl(connection.id)) {
                     is ConnectionsResult.Success -> state.update { it.copy(openUrl = result.value) }

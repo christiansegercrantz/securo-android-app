@@ -1,6 +1,7 @@
 package com.usesecuro.feature.accounts.ui.list
 
 import com.usesecuro.core.designsystem.component.emptyStateItem
+import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.Icons
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -115,7 +116,7 @@ internal fun AccountsScreen(
     onOpenAccount: (String) -> Unit,
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Opens Securo's bank connection, offered while there are no accounts yet. */
+    /** Opens Securo's bank connection: in the empty state, and in Wealth's action menu after. */
     onConnectBank: (() -> Unit)? = null,
     /** Opens Bank connections, from a bank section whose connection needs reconnecting. */
     onOpenConnections: (() -> Unit)? = null,
@@ -159,8 +160,14 @@ internal fun AccountsScreen(
             if (!showTopBar) {
                 // Wealth's first screen: the section's menu, with the agent.
                 val add = stringResource(R.string.feature_accounts_ui_add)
+                val connect = stringResource(R.string.feature_accounts_ui_connect_bank)
+                // Once there are accounts, the empty state's "Connect a bank" lives on here.
+                val connectBank = onConnectBank?.takeIf { canAdd && uiState.canConnectBank }
                 SectionFabMenu(
-                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, add, onAddAccount).takeIf { canAdd }),
+                    actions = listOfNotNull(
+                        connectBank?.let { FabAction(Icons.Rounded.AccountBalance, connect, it) },
+                        FabAction(Icons.Rounded.Add, add, onAddAccount).takeIf { canAdd },
+                    ),
                     state = fabMenu,
                     visible = fab.visible,
                     modifier = Modifier.floatingNavBarPadding(),

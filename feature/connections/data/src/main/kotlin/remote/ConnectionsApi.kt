@@ -37,6 +37,17 @@ internal interface ConnectionsApi {
     @POST("api/connections/oauth/callback")
     suspend fun callback(@Body body: CallbackRequestDto): ConnectionDto
 
+    /** A token for the provider's own connect window (Pluggy), for a new connection. */
+    @POST("api/connections/connect-token")
+    suspend fun connectToken(@Body body: ConnectTokenRequestDto): AccessTokenDto
+
+    /** A token for the provider's window bound to [id]'s item, to renew its consent. */
+    @POST("api/connections/{id}/reconnect-token")
+    suspend fun reconnectToken(
+        @Path("id") id: String,
+        @Body body: ReconnectTokenRequestDto,
+    ): AccessTokenDto
+
     @POST("api/connections/{id}/sync")
     suspend fun sync(@Path("id") id: String): SyncResultDto
 
@@ -66,6 +77,8 @@ data class ConnectionDto(
     val institutions: List<ConnectionInstitutionDto> = emptyList(),
     /** Securo's free-form settings: `payee_source`, `import_pending`, `sync_assets` and the provider's own. */
     val settings: JsonObject? = null,
+    /** The provider's id for the connection (Pluggy's item), which its window renews. */
+    @SerialName("external_id") val externalId: String = "",
 )
 
 /** Securo's `ConnectionSettingsUpdate`; a setting left `null` isn't sent, so it stays as it is. */
@@ -148,6 +161,22 @@ data class CallbackRequestDto(
     @SerialName("sync_assets") val syncAssets: Boolean? = null,
     @SerialName("reconnect_connection_id") val reconnectConnectionId: String? = null,
 )
+
+/**
+ * [oauthRedirectUri] is where the bank's own page sends the user back after its sign-in; the
+ * server sends only an address it allows.
+ */
+@Serializable
+data class ConnectTokenRequestDto(
+    val provider: String,
+    @SerialName("oauth_redirect_uri") val oauthRedirectUri: String? = null,
+)
+
+@Serializable
+data class ReconnectTokenRequestDto(@SerialName("oauth_redirect_uri") val oauthRedirectUri: String? = null)
+
+@Serializable
+data class AccessTokenDto(@SerialName("access_token") val accessToken: String)
 
 @Serializable
 internal data class ErrorDto(val detail: JsonElement? = null)

@@ -2,11 +2,14 @@ package com.usesecuro.feature.connections.repository
 
 import com.usesecuro.core.syncapi.SyncRequester
 import com.usesecuro.feature.connections.data.remote.CallbackRequestDto
+import com.usesecuro.feature.connections.data.remote.ConnectTokenRequestDto
 import com.usesecuro.feature.connections.data.remote.ConnectionDto
 import com.usesecuro.feature.connections.data.remote.ConnectionSettingsUpdateDto
 import com.usesecuro.feature.connections.data.remote.ConnectionsRemoteDataSource
 import com.usesecuro.feature.connections.data.remote.ConsentUrlRequestDto
 import com.usesecuro.feature.connections.data.remote.FlowParamsDto
+import com.usesecuro.feature.connections.data.remote.ReconnectTokenRequestDto
+import com.usesecuro.feature.connections.repositoryapi.APP_OAUTH_REDIRECT_URI
 import com.usesecuro.feature.connections.repositoryapi.BankConnection
 import com.usesecuro.feature.connections.repositoryapi.BankProvider
 import com.usesecuro.feature.connections.repositoryapi.ConnectFlow
@@ -20,6 +23,7 @@ import com.usesecuro.feature.connections.repositoryapi.Institution
 import com.usesecuro.feature.connections.repositoryapi.InstitutionList
 import com.usesecuro.feature.connections.repositoryapi.PayeeSource
 import com.usesecuro.feature.connections.repositoryapi.SyncOutcome
+import com.usesecuro.feature.connections.repositoryapi.WidgetSession
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -117,6 +121,51 @@ internal class ServerConnectionsRepository @Inject constructor(
                 ConnectionsResult.Success(connection)
             }
         }
+    }
+
+    override suspend fun widgetSession(provider: String, reconnectId: String?): ConnectionsResult<WidgetSession> {
+        if (reconnectId == null) {
+            val token = withReturnAddress { remote.connectToken(ConnectTokenRequestDto(provider, it)) }
+            return (token as? ConnectionsResult.Success)?.let { ConnectionsResult.Success(WidgetSession(it.value)) }
+                ?: token as ConnectionsResult.Failure
+        }
+        val item = when (val list = remote.connections()) {
+            is ConnectionsResult.Failure -> return list
+            is ConnectionsResult.Success -> list.value.firstOrNull { it.id == reconnectId }
+                ?: return ConnectionsResult.Failure(ConnectionsError.NOT_FOUND)
+        }
+        return when (val token = withReturnAddress { remote.reconnectToken(reconnectId, ReconnectTokenRequestDto(it)) }) {
+            is ConnectionsResult.Failure -> token
+            is ConnectionsResult.Success -> ConnectionsResult.Success(WidgetSession(token.value, item.externalId.takeIf(String::isNotBlank)))
+        }
+    }
+
+    /**
+     * Asks with the app's return address; a server that refuses it (its admin listed other
+     * addresses) still gets asked without one, so banks that sign in inside the window still work.
+     */
+    private suspend fun withReturnAddress(request: suspend (String?) -> ConnectionsResult<String>): ConnectionsResult<String> {
+        val result = request(APP_OAUTH_REDIRECT_URI)
+        return if ((result as? ConnectionsResult.Failure)?.error == ConnectionsError.REJECTED) request(null) else result
+    }
+
+    override suspend fun connectWidgetItem(provider: String, itemId: String, syncAssets: Boolean?, reconnectId: String?): ConnectionsResult<BankConnection> {
+        val before = knownIds
+        val body = CallbackRequestDto(code = itemId, provider = provider, syncAssets = syncAssets.takeIf { reconnectId == null }, reconnectConnectionId = reconnectId)
+        val connection = when (val result = remote.callback(body)) {
+            is ConnectionsResult.Failure -> return result
+            is ConnectionsResult.Success -> result.value.toModel()
+        }
+        knownIds = knownIds?.plus(connection.id)
+        // A renewal, or the same bank connected again (Securo re-authors the connection it had):
+        // the callback only replaced the credentials, so the accounts come on a sync.
+        val synced = if (reconnectId != null || before?.contains(connection.id) == true) {
+            (remote.sync(connection.id) as? ConnectionsResult.Success)?.value?.connection()?.toModel()
+        } else {
+            null
+        }
+        syncRequester.requestSync()
+        return ConnectionsResult.Success(synced ?: connection)
     }
 
     override suspend fun syncNow(connectionId: String): ConnectionsResult<SyncOutcome> = when (val result = remote.sync(connectionId)) {

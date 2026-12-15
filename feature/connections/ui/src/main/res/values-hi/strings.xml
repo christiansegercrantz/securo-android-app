@@ -47,6 +47,8 @@
     <string name="feature_connections_ui_search_banks">बैंक खोजें</string>
     <string name="feature_connections_ui_no_banks">कोई बैंक मेल नहीं खाता</string>
     <string name="feature_connections_ui_opening">आपका बैंक खुल रहा है…</string>
+    <string name="feature_connections_ui_saving_bank">आपका बैंक सहेजा जा रहा है…</string>
+    <string name="feature_connections_ui_error_widget">बैंक जोड़ने वाली विंडो नहीं खुल सकी। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="feature_connections_ui_in_browser_title">ब्राउज़र में पूरा करें</string>
     <string name="feature_connections_ui_in_browser_body">ब्राउज़र में %1$s के लिए एक्सेस की मंज़ूरी दें। जब Securo का वेब पेज बताए कि बैंक कनेक्ट हो गया है, तो यहाँ लौटें: सूची अपडेट होगी और नए खाते डाउनलोड होंगे।</string>
     <string name="feature_connections_ui_done">हो गया</string>

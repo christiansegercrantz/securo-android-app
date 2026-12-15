@@ -51,6 +51,8 @@
     <string name="feature_connections_ui_search_banks">Szukaj banków</string>
     <string name="feature_connections_ui_no_banks">Brak pasujących banków</string>
     <string name="feature_connections_ui_opening">Otwieranie banku…</string>
+    <string name="feature_connections_ui_saving_bank">Zapisywanie banku…</string>
+    <string name="feature_connections_ui_error_widget">Nie udało się otworzyć okna łączenia z bankiem. Spróbuj ponownie za chwilę.</string>
     <string name="feature_connections_ui_in_browser_title">Dokończ w przeglądarce</string>
     <string name="feature_connections_ui_in_browser_body">Zatwierdź dostęp dla %1$s w przeglądarce. Gdy strona Securo pokaże, że bank jest połączony, wróć tutaj: lista się odświeży, a nowe konta zostaną pobrane.</string>
     <string name="feature_connections_ui_done">Gotowe</string>

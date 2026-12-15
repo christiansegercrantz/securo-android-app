@@ -51,6 +51,8 @@
     <string name="feature_connections_ui_search_banks">Пошук банків</string>
     <string name="feature_connections_ui_no_banks">Банків не знайдено</string>
     <string name="feature_connections_ui_opening">Відкриваємо ваш банк…</string>
+    <string name="feature_connections_ui_saving_bank">Зберігаємо ваш банк…</string>
+    <string name="feature_connections_ui_error_widget">Не вдалося відкрити вікно підключення банку. Спробуйте ще раз трохи згодом.</string>
     <string name="feature_connections_ui_in_browser_title">Завершіть у браузері</string>
     <string name="feature_connections_ui_in_browser_body">Підтвердьте доступ для %1$s у браузері. Коли вебсторінка Securo повідомить, що банк підключено, поверніться сюди: список оновиться, а нові рахунки завантажаться.</string>
     <string name="feature_connections_ui_done">Готово</string>

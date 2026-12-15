@@ -45,6 +45,8 @@
     <string name="feature_connections_ui_search_banks">銀行を検索</string>
     <string name="feature_connections_ui_no_banks">一致する銀行はありません</string>
     <string name="feature_connections_ui_opening">銀行を開いています…</string>
+    <string name="feature_connections_ui_saving_bank">銀行を保存しています…</string>
+    <string name="feature_connections_ui_error_widget">銀行接続の画面を開けませんでした。少し待ってからもう一度お試しください。</string>
     <string name="feature_connections_ui_in_browser_title">ブラウザで完了してください</string>
     <string name="feature_connections_ui_in_browser_body">ブラウザで %1$s へのアクセスを承認してください。Securo の Web ページに銀行が連携されたと表示されたら、ここに戻ってください。リストが更新され、新しい口座がダウンロードされます。</string>
     <string name="feature_connections_ui_done">完了</string>

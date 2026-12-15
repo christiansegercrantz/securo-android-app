@@ -82,10 +82,17 @@ private fun ConnectBankBanksPreview() {
 private fun ConnectBankWebOnlyPreview() {
     Preview(
         ConnectBankUiState(
-            step = ConnectStep.WebOnly(pluggy),
+            step = ConnectStep.WebOnly(pluggy.copy(flow = ConnectFlow.UNKNOWN)),
             webUrl = "https://securo.example/accounts"
         )
     )
+}
+
+/** Pluggy's window couldn't start: Retry asks for a fresh token. */
+@PreviewLightDark
+@Composable
+private fun ConnectBankWidgetFailedPreview() {
+    Preview(ConnectBankUiState(step = ConnectStep.Widget(pluggy), failure = ConnectionsError.WIDGET_UNAVAILABLE))
 }
 
 @PreviewLightDark

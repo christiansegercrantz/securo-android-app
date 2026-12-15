@@ -104,7 +104,20 @@ class ConnectionsViewModelTest {
         assertEquals(token, viewModel.uiState.value.renewWithToken)
         viewModel.renewalShown()
 
+        // Pluggy's window renews it inside the app, on the connect screen.
         viewModel.reconnect(widget)
+        assertEquals(widget, viewModel.uiState.value.renewWithToken)
+        viewModel.renewalShown()
+    }
+
+    @Test
+    fun aProviderTheAppDoesntKnowRenewsOnTheWeb() = runTest {
+        val other = connection("c4", provider = "plaid", status = ConnectionStatus.ERROR)
+        repository.connectionsResult = ConnectionsResult.Success(listOf(other))
+        val viewModel = ConnectionsViewModel(repository)
+        advanceUntilIdle()
+
+        viewModel.reconnect(other)
         assertEquals("https://securo.example/accounts", viewModel.uiState.value.openUrl)
         viewModel.urlOpened(opened = false)
         assertEquals(ConnectionsMessage.NoBrowser, viewModel.uiState.value.message)

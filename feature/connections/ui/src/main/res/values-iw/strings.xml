@@ -50,6 +50,8 @@
     <string name="feature_connections_ui_search_banks">חיפוש בנקים</string>
     <string name="feature_connections_ui_no_banks">לא נמצא בנק מתאים</string>
     <string name="feature_connections_ui_opening">פותחים את הבנק…</string>
+    <string name="feature_connections_ui_saving_bank">שומרים את הבנק…</string>
+    <string name="feature_connections_ui_error_widget">לא ניתן היה לפתוח את חלון חיבור הבנק. נסו שוב בעוד רגע.</string>
     <string name="feature_connections_ui_in_browser_title">סיום בדפדפן</string>
     <string name="feature_connections_ui_in_browser_body">אשרו את הגישה ל-%1$s בדפדפן. כשדף האינטרנט של Securo יציין שהבנק מחובר, חזרו לכאן: הרשימה תתעדכן והחשבונות החדשים יורדו.</string>
     <string name="feature_connections_ui_done">סיום</string>

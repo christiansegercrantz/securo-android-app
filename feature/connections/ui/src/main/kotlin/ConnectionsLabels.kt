@@ -32,6 +32,7 @@ internal val ConnectionsError.messageRes: Int
         ConnectionsError.TOKEN_USED -> R.string.feature_connections_ui_error_token_used
         ConnectionsError.SESSION_EXPIRED -> R.string.feature_connections_ui_error_session_expired
         ConnectionsError.NOT_CONFIGURED -> R.string.feature_connections_ui_error_server
+        ConnectionsError.WIDGET_UNAVAILABLE -> R.string.feature_connections_ui_error_widget
     }
 
 /** Securo's text when it gave one (already made safe), else the error's own words. */

@@ -303,8 +303,7 @@
     <string name="feature_transactions_ui_bulk_rule">创建规则</string>
     <string name="feature_transactions_ui_error_too_large">服务器发送的文件超出了应用允许的大小。</string>
     <string name="feature_transactions_ui_fx_estimate">估算值：没有可用的汇率</string>
-    <string name="feature_transactions_ui_search_server">同时搜索 Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">搜索服务器上的所有月份，而不仅是此设备上保存的月份。</string>
+    <string name="feature_transactions_ui_search_server">搜索全部历史记录</string>
     <string name="feature_transactions_ui_search_server_running">正在搜索 Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Securo 上也没有与“%1$s”匹配的内容。</string>
     <plurals name="feature_transactions_ui_search_server_found">

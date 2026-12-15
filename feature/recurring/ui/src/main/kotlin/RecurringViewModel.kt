@@ -117,8 +117,6 @@ internal class RecurringViewModel @Inject constructor(
 
     fun dismissMessage() = status.update { it.copy(error = null, generated = null) }
 
-    fun selectView(view: RecurringView) = status.update { it.copy(view = view) }
-
     /** One of Income / Expenses at a time; picking the chosen one again shows both. */
     fun selectTypeFilter(type: RecurringType) =
         status.update { it.copy(typeFilter = type.takeUnless { t -> t == it.typeFilter }) }

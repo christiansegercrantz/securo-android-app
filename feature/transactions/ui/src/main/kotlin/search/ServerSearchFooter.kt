@@ -45,10 +45,8 @@ internal fun ServerSearchFooter(
         verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
         when (server) {
-            ServerSearch.Idle -> {
-                Note(stringResource(R.string.feature_transactions_ui_search_server_hint))
+            ServerSearch.Idle ->
                 SearchButton(R.string.feature_transactions_ui_search_server, onSearch, Modifier.align(Alignment.CenterHorizontally))
-            }
 
             is ServerSearch.Searching -> Row(
                 verticalAlignment = Alignment.CenterVertically,

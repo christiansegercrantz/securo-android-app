@@ -5,6 +5,11 @@ import com.usesecuro.core.designsystem.R
 
 /** Material Symbols Rounded used across the app, as vector drawables. */
 object SecuroIcons {
+    /**
+     * Home's tab: the Securo mark, selected or not (the shell has no outline; the bar's color and
+     * pill say which section is picked). Home is where the app opens, so it carries the brand.
+     */
+    @DrawableRes val Home = R.drawable.core_designsystem_securo_logo
     @DrawableRes val Dashboard = R.drawable.core_designsystem_ic_dashboard
     @DrawableRes val Transactions = R.drawable.core_designsystem_ic_transactions
     @DrawableRes val Accounts = R.drawable.core_designsystem_ic_accounts

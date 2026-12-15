@@ -23,6 +23,7 @@
     <string name="core_ui_clear">ניקוי</string>
     <string name="core_ui_back">חזרה</string>
     <string name="core_ui_search">חיפוש</string>
+    <string name="core_ui_search_field">חיפוש</string>
     <string name="core_ui_selected">נבחר</string>
     <string name="core_ui_currency_title">מטבעות</string>
     <string name="core_ui_password_show">הצגת הסיסמה</string>

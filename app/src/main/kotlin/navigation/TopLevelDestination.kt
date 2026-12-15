@@ -52,7 +52,7 @@ enum class TopLevelDestination(
     /** Securo's module ids behind the section: it shows while the workspace has any of them (none: always). */
     val modules: Set<String> = emptySet(),
 ) {
-    HOME(DashboardKey, SecuroIcons.DashboardOutlined, SecuroIcons.Dashboard, R.string.app_nav_home),
+    HOME(DashboardKey, SecuroIcons.Home, SecuroIcons.Home, R.string.app_nav_home),
     TRANSACTIONS(
         TransactionsSectionKey,
         SecuroIcons.Transactions,

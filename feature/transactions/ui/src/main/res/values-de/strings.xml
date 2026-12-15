@@ -316,8 +316,7 @@
     <string name="feature_transactions_ui_bulk_rule">Regel erstellen</string>
     <string name="feature_transactions_ui_error_too_large">Der Server hat eine Datei gesendet, die größer ist, als die App akzeptiert.</string>
     <string name="feature_transactions_ui_fx_estimate">Geschätzt: Es war kein Wechselkurs verfügbar</string>
-    <string name="feature_transactions_ui_search_server">Auch in Securo suchen</string>
-    <string name="feature_transactions_ui_search_server_hint">Durchsucht jeden Monat auf deinem Server, nicht nur die auf diesem Gerät gespeicherten.</string>
+    <string name="feature_transactions_ui_search_server">Im gesamten Verlauf suchen</string>
     <string name="feature_transactions_ui_search_server_running">Securo wird durchsucht…</string>
     <string name="feature_transactions_ui_search_server_none">Auch in Securo passt nichts zu „%1$s“.</string>
     <plurals name="feature_transactions_ui_search_server_found">

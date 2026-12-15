@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Effacer</string>
     <string name="core_ui_back">Retour</string>
     <string name="core_ui_search">Rechercher</string>
+    <string name="core_ui_search_field">Rechercher</string>
     <string name="core_ui_selected">Sélectionné</string>
     <string name="core_ui_currency_title">Devises</string>
     <string name="core_ui_password_show">Afficher le mot de passe</string>

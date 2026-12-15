@@ -342,8 +342,7 @@
     <string name="feature_transactions_ui_bulk_rule">Vytvoriť pravidlo</string>
     <string name="feature_transactions_ui_error_too_large">Server poslal súbor väčší, než aplikácia prijíma.</string>
     <string name="feature_transactions_ui_fx_estimate">Odhad: výmenný kurz nebol k dispozícii</string>
-    <string name="feature_transactions_ui_search_server">Hľadať aj v Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Prehľadá všetky mesiace na vašom serveri, nielen tie uložené v tomto zariadení.</string>
+    <string name="feature_transactions_ui_search_server">Hľadať v celej histórii</string>
     <string name="feature_transactions_ui_search_server_running">Hľadá sa v Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Ani v Securo nič nezodpovedá výrazu „%1$s“.</string>
     <plurals name="feature_transactions_ui_search_server_found">

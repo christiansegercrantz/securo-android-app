@@ -91,7 +91,6 @@
     <string name="feature_recurring_ui_delete">Verwijderen</string>
     <string name="feature_recurring_ui_delete_title">Terugkerende transactie verwijderen?</string>
     <string name="feature_recurring_ui_delete_body">De terugkerende definitie \"%1$s\" wordt verwijderd. Bestaande transacties blijven, maar verliezen hun koppeling.</string>
-    <string name="feature_recurring_ui_view_list">Transacties</string>
     <string name="feature_recurring_ui_view_calendar">Kalender</string>
     <string name="feature_recurring_ui_filter_income">Inkomsten</string>
     <string name="feature_recurring_ui_filter_expenses">Uitgaven</string>

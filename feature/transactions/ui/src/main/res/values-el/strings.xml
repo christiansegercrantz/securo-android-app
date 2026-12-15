@@ -316,8 +316,7 @@
     <string name="feature_transactions_ui_bulk_rule">Δημιουργία κανόνα</string>
     <string name="feature_transactions_ui_error_too_large">Ο διακομιστής έστειλε αρχείο μεγαλύτερο από όσο δέχεται η εφαρμογή.</string>
     <string name="feature_transactions_ui_fx_estimate">Εκτίμηση: δεν υπήρχε διαθέσιμη ισοτιμία</string>
-    <string name="feature_transactions_ui_search_server">Αναζήτηση και στο Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Ψάχνει σε κάθε μήνα στον διακομιστή σας, όχι μόνο σε όσους είναι αποθηκευμένοι σε αυτή τη συσκευή.</string>
+    <string name="feature_transactions_ui_search_server">Αναζήτηση σε όλο το ιστορικό</string>
     <string name="feature_transactions_ui_search_server_running">Αναζήτηση στο Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Ούτε στο Securo δεν ταιριάζει τίποτα με «%1$s».</string>
     <plurals name="feature_transactions_ui_search_server_found">

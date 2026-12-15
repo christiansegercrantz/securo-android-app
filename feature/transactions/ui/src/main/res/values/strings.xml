@@ -326,8 +326,7 @@
     <string name="feature_transactions_ui_bulk_rule">Create rule</string>
     <string name="feature_transactions_ui_error_too_large">The server sent a file larger than the app accepts.</string>
     <string name="feature_transactions_ui_fx_estimate">Estimated: no exchange rate was available</string>
-    <string name="feature_transactions_ui_search_server">Search Securo too</string>
-    <string name="feature_transactions_ui_search_server_hint">Looks through every month on your server, not just the ones saved on this device.</string>
+    <string name="feature_transactions_ui_search_server">Search your whole history</string>
     <string name="feature_transactions_ui_search_server_running">Searching Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Nothing on Securo matches “%1$s” either.</string>
     <plurals name="feature_transactions_ui_search_server_found">

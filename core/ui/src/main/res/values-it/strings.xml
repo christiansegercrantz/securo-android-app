@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Cancella</string>
     <string name="core_ui_back">Indietro</string>
     <string name="core_ui_search">Cerca</string>
+    <string name="core_ui_search_field">Cerca</string>
     <string name="core_ui_selected">Selezionato</string>
     <string name="core_ui_currency_title">Valute</string>
     <string name="core_ui_password_show">Mostra password</string>

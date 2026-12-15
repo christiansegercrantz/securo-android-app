@@ -23,6 +23,7 @@
     <string name="core_ui_clear">クリア</string>
     <string name="core_ui_back">戻る</string>
     <string name="core_ui_search">検索</string>
+    <string name="core_ui_search_field">検索</string>
     <string name="core_ui_selected">選択済み</string>
     <string name="core_ui_currency_title">通貨</string>
     <string name="core_ui_password_show">パスワードを表示</string>

@@ -17,6 +17,7 @@ import com.usesecuro.core.ui.sheet.SecuroBottomSheet
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.CalendarMonth
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -359,11 +360,14 @@ internal val RecurringError.messageRes: Int
 internal fun TypeFilterChips(
     selected: RecurringType?,
     onSelect: (RecurringType) -> Unit,
+    /** Opens the month calendar from a button beside the filter; `null` hides it. */
+    onOpenCalendar: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     val dims = MaterialTheme.dims
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(R.string.feature_recurring_ui_filters)
+    val calendarLabel = stringResource(R.string.feature_recurring_ui_view_calendar)
     Row(
         modifier = modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xs),
@@ -381,6 +385,22 @@ internal fun TypeFilterChips(
             },
             modifier = Modifier.semantics { contentDescription = label },
         )
+        // The calendar is another way to read the same rules, so it sits with the list's own
+        // controls instead of a second row of tabs under Plan's.
+        if (onOpenCalendar != null) {
+            FilterChip(
+                selected = false,
+                onClick = onOpenCalendar,
+                label = {
+                    Icon(
+                        Icons.Rounded.CalendarMonth,
+                        contentDescription = null,
+                        modifier = Modifier.size(dims.icon.medium)
+                    )
+                },
+                modifier = Modifier.semantics { contentDescription = calendarLabel },
+            )
+        }
     }
     if (open) {
         SecuroBottomSheet(onDismiss = { open = false }) {

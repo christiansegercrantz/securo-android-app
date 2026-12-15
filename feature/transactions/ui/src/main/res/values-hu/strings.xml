@@ -316,8 +316,7 @@
     <string name="feature_transactions_ui_bulk_rule">Szabály létrehozása</string>
     <string name="feature_transactions_ui_error_too_large">A szerver nagyobb fájlt küldött, mint amit az alkalmazás elfogad.</string>
     <string name="feature_transactions_ui_fx_estimate">Becsült: nem volt elérhető árfolyam</string>
-    <string name="feature_transactions_ui_search_server">Keresés a Securóban is</string>
-    <string name="feature_transactions_ui_search_server_hint">A szerver minden hónapjában keres, nem csak az eszközön mentettekben.</string>
+    <string name="feature_transactions_ui_search_server">Keresés a teljes előzményekben</string>
     <string name="feature_transactions_ui_search_server_running">Keresés a Securóban…</string>
     <string name="feature_transactions_ui_search_server_none">A Securóban sincs találat erre: „%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

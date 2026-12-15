@@ -97,7 +97,6 @@
     <string name="feature_recurring_ui_delete">Видалити</string>
     <string name="feature_recurring_ui_delete_title">Видалити регулярну операцію?</string>
     <string name="feature_recurring_ui_delete_body">Регулярне визначення «%1$s» буде видалено. Наявні операції залишаться, але втратять зв’язок із ним.</string>
-    <string name="feature_recurring_ui_view_list">Операції</string>
     <string name="feature_recurring_ui_view_calendar">Календар</string>
     <string name="feature_recurring_ui_filter_income">Доходи</string>
     <string name="feature_recurring_ui_filter_expenses">Витрати</string>

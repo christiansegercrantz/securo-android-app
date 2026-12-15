@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Wissen</string>
     <string name="core_ui_back">Terug</string>
     <string name="core_ui_search">Zoeken</string>
+    <string name="core_ui_search_field">Zoeken</string>
     <string name="core_ui_selected">Geselecteerd</string>
     <string name="core_ui_currency_title">Valuta</string>
     <string name="core_ui_password_show">Wachtwoord tonen</string>

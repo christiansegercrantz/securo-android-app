@@ -264,8 +264,6 @@ class RecurringUiTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
 
-        viewModel.selectView(RecurringView.CALENDAR)
-        assertEquals(RecurringView.CALENDAR, viewModel.uiState.value.view)
         assertEquals(LocalDate(2026, 10, 1), viewModel.uiState.value.month)
         assertEquals(
             listOf("rent", "gym"),

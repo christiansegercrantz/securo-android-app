@@ -342,8 +342,7 @@
     <string name="feature_transactions_ui_bulk_rule">Создать правило</string>
     <string name="feature_transactions_ui_error_too_large">Сервер прислал файл больше, чем принимает приложение.</string>
     <string name="feature_transactions_ui_fx_estimate">Приблизительно: курс обмена был недоступен</string>
-    <string name="feature_transactions_ui_search_server">Искать и в Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Поиск по всем месяцам на сервере, а не только по сохранённым на устройстве.</string>
+    <string name="feature_transactions_ui_search_server">Искать по всей истории</string>
     <string name="feature_transactions_ui_search_server_running">Поиск в Securo…</string>
     <string name="feature_transactions_ui_search_server_none">В Securo тоже ничего не найдено по запросу «%1$s».</string>
     <plurals name="feature_transactions_ui_search_server_found">

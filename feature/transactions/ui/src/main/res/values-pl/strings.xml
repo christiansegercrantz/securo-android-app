@@ -342,8 +342,7 @@
     <string name="feature_transactions_ui_bulk_rule">Utwórz regułę</string>
     <string name="feature_transactions_ui_error_too_large">Serwer przesłał plik większy, niż akceptuje aplikacja.</string>
     <string name="feature_transactions_ui_fx_estimate">Szacunek: kurs wymiany był niedostępny</string>
-    <string name="feature_transactions_ui_search_server">Szukaj też w Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Przeszukuje wszystkie miesiące na serwerze, nie tylko te zapisane na tym urządzeniu.</string>
+    <string name="feature_transactions_ui_search_server">Szukaj w całej historii</string>
     <string name="feature_transactions_ui_search_server_running">Szukanie w Securo…</string>
     <string name="feature_transactions_ui_search_server_none">W Securo też nic nie pasuje do „%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

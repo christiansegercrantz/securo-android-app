@@ -316,8 +316,7 @@
     <string name="feature_transactions_ui_bulk_rule">Regel maken</string>
     <string name="feature_transactions_ui_error_too_large">De server stuurde een bestand dat groter is dan de app accepteert.</string>
     <string name="feature_transactions_ui_fx_estimate">Geschat: er was geen wisselkoers beschikbaar</string>
-    <string name="feature_transactions_ui_search_server">Ook in Securo zoeken</string>
-    <string name="feature_transactions_ui_search_server_hint">Doorzoekt elke maand op je server, niet alleen de maanden die op dit apparaat staan.</string>
+    <string name="feature_transactions_ui_search_server">In je hele geschiedenis zoeken</string>
     <string name="feature_transactions_ui_search_server_running">Zoeken in Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Ook in Securo komt niets overeen met “%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

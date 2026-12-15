@@ -88,7 +88,6 @@
     <string name="feature_recurring_ui_delete">削除</string>
     <string name="feature_recurring_ui_delete_title">定期取引を削除しますか？</string>
     <string name="feature_recurring_ui_delete_body">定期取引「%1$s」を削除します。既存の取引は残りますが、定期取引とのリンクは外れます。</string>
-    <string name="feature_recurring_ui_view_list">取引</string>
     <string name="feature_recurring_ui_view_calendar">カレンダー</string>
     <string name="feature_recurring_ui_filter_income">収入</string>
     <string name="feature_recurring_ui_filter_expenses">支出</string>

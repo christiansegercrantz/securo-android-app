@@ -342,8 +342,7 @@
     <string name="feature_transactions_ui_bulk_rule">Vytvořit pravidlo</string>
     <string name="feature_transactions_ui_error_too_large">Server poslal soubor větší, než aplikace přijímá.</string>
     <string name="feature_transactions_ui_fx_estimate">Odhad: směnný kurz nebyl k dispozici</string>
-    <string name="feature_transactions_ui_search_server">Hledat i v Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Prohledá všechny měsíce na serveru, nejen ty uložené v tomto zařízení.</string>
+    <string name="feature_transactions_ui_search_server">Hledat v celé historii</string>
     <string name="feature_transactions_ui_search_server_running">Hledání v Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Ani v Securo nic neodpovídá „%1$s“.</string>
     <plurals name="feature_transactions_ui_search_server_found">

@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Vymazať</string>
     <string name="core_ui_back">Späť</string>
     <string name="core_ui_search">Hľadať</string>
+    <string name="core_ui_search_field">Hľadať</string>
     <string name="core_ui_selected">Vybrané</string>
     <string name="core_ui_currency_title">Meny</string>
     <string name="core_ui_password_show">Zobraziť heslo</string>

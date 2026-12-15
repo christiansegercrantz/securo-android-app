@@ -6,6 +6,8 @@ import com.usesecuro.core.ui.profile.LocalProfileAvatar
 import com.usesecuro.core.ui.money.HideAmountsButton
 import com.usesecuro.core.ui.profile.NotificationBellButton
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
@@ -15,6 +17,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -24,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
 
@@ -32,7 +36,8 @@ import com.usesecuro.core.ui.profile.ProfileAvatarButton
  * - a section root ([showProfile]): the profile avatar, [title], [actions], then the eye that hides
  *   amounts, Search ([showSearch]: transaction search, where it applies) and the bell. The agent is
  *   in each section's FAB menu ([com.usesecuro.core.ui.fab.SectionFabMenu]);
- * - Home ([brandLogo]): the Securo mark in place of the avatar, opening the profile the same way;
+ * - Home: the avatar, then the search already open as a field ([HomeSearchField]) instead of the
+ *   title, workspace name ([showWorkspace]) and Search button;
  * - a pushed screen: the back arrow ([onBack]), [title] and [actions].
  *
  * The title is one line, cut with an ellipsis.
@@ -65,7 +70,7 @@ fun SecuroTopAppBar(
     onBack: (() -> Unit)? = null,
     showProfile: Boolean = false,
     showSearch: Boolean = false,
-    brandLogo: Boolean = false,
+    showWorkspace: Boolean = true,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     // Beside a list (an expanded window's side panel) there's no back arrow: see [LocalSidePane].
@@ -78,9 +83,6 @@ fun SecuroTopAppBar(
                     contentDescription = stringResource(R.string.core_ui_back)
                 )
             }
-        } else if (showProfile && brandLogo) {
-            // Home starts with the Securo mark, which opens the profile like the avatar does.
-            SecuroLogoButton()
         } else if (showProfile) {
             // A section's bar starts with the avatar (on wide windows it's in the rail instead).
             ProfileAvatarButton()
@@ -88,15 +90,21 @@ fun SecuroTopAppBar(
     }
     val allActions: @Composable RowScope.() -> Unit = {
         actions()
-        if (showProfile) HideAmountsButton()
-        if (showProfile && showSearch) TransactionSearchButton()
-        if (showProfile) NotificationBellButton()
+        if (showProfile) {
+            // The eye, Search and the bell read as one group: their 48 dp tap areas overlap a
+            // little, so the icons sit 16 dp apart instead of 24 dp and the title gets the room.
+            Row(horizontalArrangement = Arrangement.spacedBy(-MaterialTheme.dims.component.barActionOverlap)) {
+                HideAmountsButton()
+                if (showSearch) TransactionSearchButton()
+                NotificationBellButton()
+            }
+        }
     }
     // A section's bar says which workspace it shows, under the title (Dashboard / Personal). Only
     // then the subtitle variant: an empty subtitle still takes its line and pushes the title above
-    // the back arrow and actions.
+    // the back arrow and actions. Home's search field has no room for it ([showWorkspace]).
     val workspaceName =
-        LocalProfileAvatar.current?.workspaceName?.takeIf { showProfile && it.isNotBlank() }
+        LocalProfileAvatar.current?.workspaceName?.takeIf { showProfile && showWorkspace && it.isNotBlank() }
     if (workspaceName != null) {
         TopAppBar(
             title = title,

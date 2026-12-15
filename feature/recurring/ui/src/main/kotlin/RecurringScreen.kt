@@ -11,23 +11,12 @@ import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.lazy.LazyListScope
 import com.usesecuro.core.designsystem.theme.contentWidth
-import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.pager.HorizontalPager
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -68,6 +57,7 @@ import com.usesecuro.feature.recurring.navigation.RecurringEditorKey
 @Composable
 internal fun RecurringRoute(
     onOpenEditor: (RecurringEditorKey) -> Unit,
+    onOpenCalendar: () -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     embedded: Boolean = false,
@@ -83,16 +73,52 @@ internal fun RecurringRoute(
         onDismissMessage = viewModel::dismissMessage,
         onOpenEditor = onOpenEditor,
         onBack = onBack,
-        onSelectView = viewModel::selectView,
         onSelectTypeFilter = viewModel::selectTypeFilter,
-        upcomingActions = UpcomingActions(
+        onOpenCalendar = onOpenCalendar,
+        modifier = modifier,
+    )
+}
+
+/** The month calendar of what the rules will create, as its own screen over the list. */
+@Composable
+internal fun RecurringCalendarRoute(
+    onOpenEditor: (RecurringEditorKey) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: RecurringViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    RecurringCalendarScreen(
+        uiState = uiState,
+        actions = UpcomingActions(
             onSelectMonth = viewModel::selectMonth,
             onSelectDay = viewModel::selectDay,
             onRefresh = { viewModel.refresh(showProgress = true) },
             onOpenRule = { onOpenEditor(RecurringEditorKey(it)) },
         ),
+        onBack = onBack,
         modifier = modifier,
     )
+}
+
+@Composable
+internal fun RecurringCalendarScreen(
+    uiState: RecurringUiState,
+    actions: UpcomingActions,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            SecuroTopAppBar(
+                title = stringResource(R.string.feature_recurring_ui_view_calendar),
+                onBack = onBack,
+            )
+        },
+    ) { padding ->
+        UpcomingPane(uiState, actions, Modifier.padding(padding))
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -106,9 +132,8 @@ internal fun RecurringScreen(
     onOpenEditor: (RecurringEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
-    onSelectView: (RecurringView) -> Unit = {},
     onSelectTypeFilter: (RecurringType) -> Unit = {},
-    upcomingActions: UpcomingActions = UpcomingActions(),
+    onOpenCalendar: () -> Unit = {},
     /** Shown as a pane under a section's own bar (Plan), over the floating section bar. */
     embedded: Boolean = false,
 ) {
@@ -186,39 +211,23 @@ internal fun RecurringScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-                // [List | Calendar] tabs over pages, like the Dashboard's, once there is something to show in either.
-                if (hasRules) {
-                    ViewPager(uiState.view, onSelectView, Modifier.weight(1f)) { view ->
-                        when (view) {
-                            RecurringView.LIST -> RulesList(
-                                uiState,
-                                onRefresh,
-                                onDiscard,
-                                onOpenEditor,
-                                onSelectTypeFilter
-                            )
-
-                            RecurringView.CALENDAR -> UpcomingPane(uiState, upcomingActions)
-                        }
-                    }
-                } else {
-                    RulesList(
-                        uiState,
-                        onRefresh,
-                        onDiscard,
-                        onOpenEditor,
-                        onSelectTypeFilter,
-                        Modifier.weight(1f)
-                    )
-                }
-            }
+            // One list, no second row of tabs: under Plan's Budgets · Recurring · Goals a [List |
+            // Calendar] row read as another level of navigation and nested a swipe inside Plan's.
+            // The calendar opens as its own screen from the button beside the filter.
+            RulesList(
+                uiState,
+                onRefresh,
+                onDiscard,
+                onOpenEditor,
+                onSelectTypeFilter,
+                onOpenCalendar.takeIf { hasRules },
+            )
             WorkingBar(uiState.isGenerating, Modifier.align(Alignment.TopCenter))
         }
     }
 }
 
-/** The List view: the monthly totals, the Income / Expenses chips, then active and inactive rules. */
+/** The rules: the monthly totals, the Income / Expenses chips, then active and inactive rules. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RulesList(
@@ -227,6 +236,8 @@ private fun RulesList(
     onDiscard: (String) -> Unit,
     onOpenEditor: (RecurringEditorKey) -> Unit,
     onSelectTypeFilter: (RecurringType) -> Unit,
+    /** Opens the month calendar; `null` while there are no rules to show in it. */
+    onOpenCalendar: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
@@ -259,7 +270,7 @@ private fun RulesList(
                         }
                     }
                     item(key = RulesListItem.TYPE_FILTER.key) {
-                        TypeFilterChips(uiState.typeFilter, onSelectTypeFilter)
+                        TypeFilterChips(uiState.typeFilter, onSelectTypeFilter, onOpenCalendar)
                     }
                     val active =
                         presentation.active.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
@@ -318,7 +329,7 @@ private fun RulesList(
             if (!noRules && maxWidth >= dims.layout.twoColumnMinWidth) {
                 // Wide windows (a tablet in landscape): the expected amounts, the filter, then the rules
                 // as square-like cards; also while they load, so the page doesn't switch layouts.
-                RecurringGrid(uiState, onOpenEditor, onDiscard, onSelectTypeFilter)
+                RecurringGrid(uiState, onOpenEditor, onDiscard, onSelectTypeFilter, onOpenCalendar)
             } else {
                 val listState = rememberLazyListState()
                 ScrollToTopOnReselect(listState)
@@ -330,45 +341,6 @@ private fun RulesList(
                 ) { listContent() }
             }
         }
-    }
-}
-
-/** The views as tabs over pages: tapping a tab slides there, swiping changes the tab. */
-@Composable
-private fun ViewPager(
-    view: RecurringView,
-    onSelectView: (RecurringView) -> Unit,
-    modifier: Modifier = Modifier,
-    page: @Composable (RecurringView) -> Unit,
-) {
-    val pagerState = rememberPagerState(initialPage = view.ordinal) { RecurringView.entries.size }
-    val scope = rememberCoroutineScope()
-    val latestOnSelectView by rememberUpdatedState(onSelectView)
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.settledPage }.collect { latestOnSelectView(RecurringView.entries[it]) }
-    }
-    LaunchedEffect(view) {
-        if (pagerState.settledPage != view.ordinal) pagerState.animateScrollToPage(view.ordinal)
-    }
-    Column(modifier.fillMaxSize()) {
-        PrimaryTabRow(selectedTabIndex = pagerState.currentPage) {
-            RecurringView.entries.forEach { option ->
-                Tab(
-                    selected = pagerState.currentPage == option.ordinal,
-                    // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
-                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    onClick = { scope.launch { pagerState.animateScrollToPage(option.ordinal) } },
-                    text = { Text(stringResource(option.label)) },
-                )
-            }
-        }
-        // The other view is built ahead, so a swipe doesn't build it mid-slide.
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier.weight(1f).fillMaxWidth().settleOnWholePage(pagerState),
-            beyondViewportPageCount = 1,
-            key = { it },
-        ) { index -> page(RecurringView.entries[index]) }
     }
 }
 

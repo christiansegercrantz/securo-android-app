@@ -21,7 +21,6 @@ internal data class RecurringUiState(
     val error: RecurringError? = null,
     /** How many transactions the last "Generate now" created, to show once. */
     val generated: Int? = null,
-    val view: RecurringView = RecurringView.LIST,
     /** The List view's Income / Expenses chip; `null` shows both. */
     val typeFilter: RecurringType? = null,
     /** The calendar's month (its first day), the first and last it can show, and the tapped day. */
@@ -36,12 +35,6 @@ internal data class RecurringUiState(
     /** Securo's latest price change of each charge in the last 30 days, as last downloaded. */
     val recentPriceChanges: List<RecentPriceChange> = emptyList(),
 )
-
-/** The Recurring screen's two views: the rules, and a month calendar of what they will create. */
-internal enum class RecurringView(val label: Int) {
-    LIST(R.string.feature_recurring_ui_view_list),
-    CALENDAR(R.string.feature_recurring_ui_view_calendar),
-}
 
 @Immutable
 internal data class RecurringPresentation(

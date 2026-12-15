@@ -13,6 +13,7 @@ import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
 import com.usesecuro.feature.recurring.repositoryapi.WeekendAdjustment
 import java.math.BigDecimal
+import com.usesecuro.feature.recurring.ui.calendar.UpcomingActions
 import com.usesecuro.feature.recurring.ui.calendar.buildUpcoming
 import kotlinx.datetime.LocalDate
 
@@ -194,7 +195,6 @@ private val PreviewCalendarState =
                 monthlyExpenses = Money(BigDecimal("1465.99"), PreviewUsd),
                 monthlyIncome = Money(BigDecimal("9100.00"), PreviewUsd),
             ),
-            view = RecurringView.CALENDAR,
             month = PreviewMonth,
             firstMonth = LocalDate(2025, 10, 1),
             lastMonth = LocalDate(2027, 10, 1),
@@ -206,13 +206,9 @@ private val PreviewCalendarState =
 @Composable
 private fun RecurringScreenCalendarPreview() {
     SecuroTheme {
-        RecurringScreen(
+        RecurringCalendarScreen(
             uiState = PreviewCalendarState,
-            onRefresh = {},
-            onGenerate = {},
-            onDiscard = {},
-            onDismissMessage = {},
-            onOpenEditor = {},
+            actions = UpcomingActions(),
             onBack = {},
         )
     }
@@ -223,7 +219,7 @@ private fun RecurringScreenCalendarPreview() {
 private fun RecurringScreenCalendarDayPreview() {
     val day = LocalDate(2026, 10, 10)
     SecuroTheme {
-        RecurringScreen(
+        RecurringCalendarScreen(
             uiState = PreviewCalendarState.copy(
                 selectedDay = day,
                 upcoming = buildUpcoming(
@@ -234,11 +230,7 @@ private fun RecurringScreenCalendarDayPreview() {
                     day
                 ),
             ),
-            onRefresh = {},
-            onGenerate = {},
-            onDiscard = {},
-            onDismissMessage = {},
-            onOpenEditor = {},
+            actions = UpcomingActions(),
             onBack = {},
         )
     }

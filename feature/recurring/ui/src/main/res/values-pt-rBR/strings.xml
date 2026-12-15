@@ -94,7 +94,6 @@
     <string name="feature_recurring_ui_delete">Excluir</string>
     <string name="feature_recurring_ui_delete_title">Excluir transação recorrente?</string>
     <string name="feature_recurring_ui_delete_body">A definição recorrente \"%1$s\" será excluída. As transações existentes continuam, mas perdem o vínculo com ela.</string>
-    <string name="feature_recurring_ui_view_list">Transações</string>
     <string name="feature_recurring_ui_view_calendar">Calendário</string>
     <string name="feature_recurring_ui_filter_income">Receitas</string>
     <string name="feature_recurring_ui_filter_expenses">Despesas</string>

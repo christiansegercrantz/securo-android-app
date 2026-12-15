@@ -45,6 +45,7 @@ internal fun RecurringGrid(
     onOpenEditor: (RecurringEditorKey) -> Unit,
     onDiscard: (String) -> Unit,
     onSelectTypeFilter: (RecurringType) -> Unit,
+    onOpenCalendar: (() -> Unit)?,
 ) {
     val dims = MaterialTheme.dims
     val side = dims.spacing.l
@@ -76,7 +77,7 @@ internal fun RecurringGrid(
                 )
             }
         }
-        edgeToEdgeItem("filter", side, moving = true) { TypeFilterChips(uiState.typeFilter, onSelectTypeFilter) }
+        edgeToEdgeItem("filter", side, moving = true) { TypeFilterChips(uiState.typeFilter, onSelectTypeFilter, onOpenCalendar) }
         val active = presentation.active.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
         val inactive = presentation.inactive.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
         if (active.isEmpty() && inactive.isEmpty()) {

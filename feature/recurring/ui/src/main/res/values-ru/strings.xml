@@ -97,7 +97,6 @@
     <string name="feature_recurring_ui_delete">Удалить</string>
     <string name="feature_recurring_ui_delete_title">Удалить регулярную операцию?</string>
     <string name="feature_recurring_ui_delete_body">Регулярная операция «%1$s» будет удалена. Созданные операции останутся, но потеряют связь с ней.</string>
-    <string name="feature_recurring_ui_view_list">Операции</string>
     <string name="feature_recurring_ui_view_calendar">Календарь</string>
     <string name="feature_recurring_ui_filter_income">Доходы</string>
     <string name="feature_recurring_ui_filter_expenses">Расходы</string>

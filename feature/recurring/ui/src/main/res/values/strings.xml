@@ -97,7 +97,6 @@
     <string name="feature_recurring_ui_delete">Delete</string>
     <string name="feature_recurring_ui_delete_title">Delete recurring transaction?</string>
     <string name="feature_recurring_ui_delete_body">The recurring definition \"%1$s\" will be deleted. Existing transactions will remain but lose their recurring link.</string>
-    <string name="feature_recurring_ui_view_list">Transactions</string>
     <string name="feature_recurring_ui_view_calendar">Calendar</string>
     <string name="feature_recurring_ui_filter_income">Income</string>
     <string name="feature_recurring_ui_filter_expenses">Expenses</string>

@@ -5,15 +5,22 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.feature.recurring.navigation.RecurringCalendarKey
 import com.usesecuro.feature.recurring.navigation.RecurringEditorKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
+import com.usesecuro.feature.recurring.ui.RecurringCalendarRoute
 import com.usesecuro.feature.recurring.ui.RecurringRoute
 import com.usesecuro.feature.recurring.ui.editor.RecurringEditorRoute
 
 /** Recurring bills and income (list and calendar) as a pane of the Plan section. */
 @Composable
 fun RecurringPane(navigate: (NavKey) -> Unit, modifier: Modifier = Modifier) {
-    RecurringRoute(onOpenEditor = navigate, embedded = true, modifier = modifier)
+    RecurringRoute(
+        onOpenEditor = navigate,
+        onOpenCalendar = { navigate(RecurringCalendarKey) },
+        embedded = true,
+        modifier = modifier,
+    )
 }
 
 /**
@@ -25,7 +32,14 @@ internal fun EntryProviderScope<NavKey>.recurringEntry(
     back: () -> Unit,
 ) {
     entry<RecurringKey> {
-        RecurringRoute(onOpenEditor = navigate, onBack = back)
+        RecurringRoute(
+            onOpenEditor = navigate,
+            onOpenCalendar = { navigate(RecurringCalendarKey) },
+            onBack = back,
+        )
+    }
+    entry<RecurringCalendarKey> {
+        RecurringCalendarRoute(onOpenEditor = navigate, onBack = back)
     }
     // A saved rule's editor grows out of its row in Plan; a new rule (or one opened from the
     // calendar or price changes) slides in as usual.

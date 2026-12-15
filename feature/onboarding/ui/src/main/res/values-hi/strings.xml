@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">सदस्यता लें</string>
     <string name="feature_onboarding_ui_plans_fine_print">अपने आप नवीनीकृत होता है। Google Play में सदस्यताएँ में जाकर कभी भी रद्द करें।</string>
     <string name="feature_onboarding_ui_plans_unavailable">प्लान लोड नहीं हो सके। अपना कनेक्शन जाँचें।</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">आपके देश में अभी उपलब्ध नहीं</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Securo की सदस्यता अभी आपके Google Play खाते के देश में नहीं बिकती। अगर आपके पास पहले से Securo खाता है, तो बस साइन इन करें।</string>
     <string name="feature_onboarding_ui_email_title">आपका ईमेल क्या है?</string>
     <string name="feature_onboarding_ui_email_body">इसी से आप Securo में साइन इन करेंगे।</string>
     <string name="feature_onboarding_ui_email_label">ईमेल</string>

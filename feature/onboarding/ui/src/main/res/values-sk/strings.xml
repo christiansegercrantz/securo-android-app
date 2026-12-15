@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Predplatiť</string>
     <string name="feature_onboarding_ui_plans_fine_print">Obnovuje sa automaticky. Zrušiť môžete kedykoľvek v Google Play v časti Odbery.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Plány sa nepodarilo načítať. Skontrolujte pripojenie.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Vo vašej krajine sa zatiaľ nepredáva</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Predplatné Securo sa v krajine vášho účtu Google Play zatiaľ nepredáva. Ak už účet Securo máte, stačí sa prihlásiť.</string>
     <string name="feature_onboarding_ui_email_title">Aký je váš e-mail?</string>
     <string name="feature_onboarding_ui_email_body">Budete sa ním prihlasovať do Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>

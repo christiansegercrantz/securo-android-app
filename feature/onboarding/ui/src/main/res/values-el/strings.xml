@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Εγγραφή</string>
     <string name="feature_onboarding_ui_plans_fine_print">Ανανεώνεται αυτόματα. Ακυρώστε όποτε θέλετε στο Google Play, στις Συνδρομές.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Δεν ήταν δυνατή η φόρτωση των προγραμμάτων. Ελέγξτε τη σύνδεσή σας.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Δεν διατίθεται ακόμη στη χώρα σας</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Η συνδρομή Securo δεν διατίθεται ακόμη στη χώρα του λογαριασμού σας Google Play. Αν έχετε ήδη λογαριασμό Securo, απλώς συνδεθείτε.</string>
     <string name="feature_onboarding_ui_email_title">Ποιο είναι το email σας;</string>
     <string name="feature_onboarding_ui_email_body">Με αυτό θα συνδέεστε στο Securo.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>

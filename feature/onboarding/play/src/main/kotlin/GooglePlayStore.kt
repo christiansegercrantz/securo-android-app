@@ -34,8 +34,9 @@ internal class GooglePlayStore(context: Context) : PlayStore {
         .enableAutoServiceReconnection()
         .build()
 
-    override suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan> {
-        if (productIds.isEmpty() || !connect()) return emptyList()
+    override suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan>? {
+        if (productIds.isEmpty()) return emptyList()
+        if (!connect()) return null
         val params = QueryProductDetailsParams.newBuilder()
             .setProductList(
                 productIds.map {
@@ -47,7 +48,9 @@ internal class GooglePlayStore(context: Context) : PlayStore {
             )
             .build()
         val result = client.queryProductDetails(params)
-        if (result.billingResult.responseCode != BillingResponseCode.OK) return emptyList()
+        // An OK answer with no products is Play saying it sells none here, not a failure: products
+        // outside the person's Play country come back unfetched.
+        if (result.billingResult.responseCode != BillingResponseCode.OK) return null
         return result.productDetailsList.orEmpty().flatMap { product ->
             details[product.productId] = product
             product.subscriptionOfferDetails.orEmpty()

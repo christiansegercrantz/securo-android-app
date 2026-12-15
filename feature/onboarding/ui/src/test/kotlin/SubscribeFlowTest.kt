@@ -199,6 +199,56 @@ class SubscribeFlowTest {
     }
 
     @Test
+    fun welcomeLeadsWithSignInWhenTheStoreSellsNothingHere() {
+        store.nextOffer = OfferResult.NotSoldHere
+
+        assertEquals(Welcome(canSubscribe = false), viewModel().uiState.value)
+    }
+
+    @Test
+    fun plansSayTheyAreNotSoldHereAndOfferTheWaysIn() {
+        // Offline as the welcome screen opened, so the free trial button stayed.
+        store.nextOffer = OfferResult.Unavailable
+        val vm = viewModel()
+        store.nextOffer = OfferResult.NotSoldHere
+
+        vm.onAction(OnboardingAction.StartSubscription)
+        assertEquals(Plans(notSoldHere = true), vm.uiState.value)
+
+        vm.onAction(OnboardingAction.Back)
+        assertEquals(Welcome(canSubscribe = false), vm.uiState.value)
+
+        vm.onAction(OnboardingAction.UseOwnServer)
+        assertTrue(vm.uiState.value is OnboardingUiState.EnterServer)
+        vm.onAction(OnboardingAction.BackToWelcome)
+        assertEquals(Welcome(canSubscribe = false), vm.uiState.value)
+    }
+
+    @Test
+    fun signInFromNotSoldHereOpensTheAccount() {
+        store.nextOffer = OfferResult.Unavailable
+        val vm = viewModel()
+        store.nextOffer = OfferResult.NotSoldHere
+        vm.onAction(OnboardingAction.StartSubscription)
+
+        vm.onAction(OnboardingAction.SignInToDefaultServer)
+
+        assertEquals(OnboardingUiState.Completed, vm.uiState.value)
+    }
+
+    @Test
+    fun ownServerFromNotSoldHere() {
+        store.nextOffer = OfferResult.Unavailable
+        val vm = viewModel()
+        store.nextOffer = OfferResult.NotSoldHere
+        vm.onAction(OnboardingAction.StartSubscription)
+
+        vm.onAction(OnboardingAction.UseOwnServer)
+
+        assertTrue(vm.uiState.value is OnboardingUiState.EnterServer)
+    }
+
+    @Test
     fun signInFromReadyScreenOpensTheAccount() {
         val vm = viewModel().toEmail()
         vm.onAction(OnboardingAction.Pay)

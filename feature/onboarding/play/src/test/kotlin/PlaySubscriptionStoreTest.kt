@@ -121,9 +121,16 @@ class PlaySubscriptionStoreTest {
     }
 
     @Test
-    fun `the offer is unavailable when Play sells nothing or the site doesn't answer`() = runTest {
+    fun `Play selling none of the plans to this person is not a connection problem`() = runTest {
         site.enqueue(MockResponse(body = OFFER))
         play.products = emptySet()
+        assertEquals(OfferResult.NotSoldHere, store.offer())
+    }
+
+    @Test
+    fun `the offer is unavailable when Play or the site can't be reached`() = runTest {
+        site.enqueue(MockResponse(body = OFFER))
+        play.reachable = false
         assertEquals(OfferResult.Unavailable, store.offer())
 
         site.enqueue(MockResponse(code = 500))
@@ -274,15 +281,17 @@ class PlaySubscriptionStoreTest {
         var askedTrial: String? = null
         val bought = mutableListOf<Pair<String, String>>()
         var unconfirmed: List<String> = emptyList()
+        var reachable = true
 
         private val prices = mapOf(
             "essencial" to mapOf("monthly" to 35_000_000L, "annual" to 360_000_000L),
             "completo" to mapOf("monthly" to 75_000_000L, "annual" to 780_000_000L),
         )
 
-        override suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan> {
+        override suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan>? {
             asked = productIds
             askedTrial = trialOfferId
+            if (!reachable) return null
             return productIds.filter { it in products }.flatMap { product ->
                 prices.getValue(product).map { (basePlan, micros) ->
                     PlayBasePlan(

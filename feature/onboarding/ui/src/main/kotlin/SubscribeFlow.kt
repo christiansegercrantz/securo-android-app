@@ -33,12 +33,29 @@ internal class SubscribeFlow(
     /** The free days of the offer, or 0 until it is read. */
     val trialDays: Int get() = offer?.trialDays ?: 0
 
+    /**
+     * False once the store said it sells no plan to this person. Unknown (offline, still loading)
+     * counts as sold: the button stays, and the plans step explains if it comes to that.
+     */
+    var sellsHere: Boolean = true
+        private set
+
     /** Reads the offer as the welcome screen opens, so the plans are there by the time they're tapped. */
     fun preload() {
         scope.launch {
-            val loaded = (store.offer() as? OfferResult.Ready)?.offer ?: return@launch
-            offer = loaded
-            state.update { if (it is Welcome) it.copy(trialDays = loaded.trialDays) else it }
+            when (val result = store.offer()) {
+                is OfferResult.Ready -> {
+                    offer = result.offer
+                    state.update { if (it is Welcome) it.copy(trialDays = result.offer.trialDays) else it }
+                }
+                // Nothing to buy here: the welcome screen leads with signing in, instead of a free
+                // trial that would end on "not sold in your country" one tap later.
+                OfferResult.NotSoldHere -> {
+                    sellsHere = false
+                    state.update { if (it is Welcome && !it.isConnecting) it.copy(canSubscribe = false) else it }
+                }
+                OfferResult.Unavailable -> Unit
+            }
         }
     }
 
@@ -55,7 +72,7 @@ internal class SubscribeFlow(
             OnboardingAction.DismissPaymentProblem -> update<Email> { it.copy(emailTaken = false, paymentFailed = false) }
             OnboardingAction.Back -> state.update {
                 when (it) {
-                    is Plans -> Welcome(canSubscribe = true, trialDays = trialDays)
+                    is Plans -> Welcome(canSubscribe = sellsHere, trialDays = trialDays)
                     is Email -> if (it.isPaying) it else it.plans
                     else -> it
                 }
@@ -70,14 +87,20 @@ internal class SubscribeFlow(
             state.value = plansFor(known)
             return
         }
+        if (!sellsHere) {
+            state.value = Plans(notSoldHere = true)
+            return
+        }
         state.value = Plans()
         scope.launch {
             val result = store.offer()
+            if (result == OfferResult.NotSoldHere) sellsHere = false
             state.update { current ->
                 if (current !is Plans) return@update current
                 when (result) {
                     is OfferResult.Ready -> plansFor(result.offer).also { offer = result.offer }
                     OfferResult.Unavailable -> current.copy(unavailable = true)
+                    OfferResult.NotSoldHere -> current.copy(notSoldHere = true)
                 }
             }
         }

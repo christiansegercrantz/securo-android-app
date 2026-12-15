@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">S’abonner</string>
     <string name="feature_onboarding_ui_plans_fine_print">Renouvellement automatique. Résiliez quand vous voulez dans Google Play, sous Abonnements.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Impossible de charger les formules. Vérifiez votre connexion.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Pas encore vendu dans votre pays</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">L\'abonnement Securo n\'est pas encore en vente dans le pays de votre compte Google Play. Si vous avez déjà un compte Securo, connectez-vous.</string>
     <string name="feature_onboarding_ui_email_title">Quelle est votre adresse e-mail ?</string>
     <string name="feature_onboarding_ui_email_body">Elle vous servira à vous connecter à Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>

@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Abbonati</string>
     <string name="feature_onboarding_ui_plans_fine_print">Si rinnova automaticamente. Disdici quando vuoi in Google Play, in Abbonamenti.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Impossibile caricare i piani. Controlla la connessione.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Non ancora in vendita nel tuo paese</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">L\'abbonamento Securo non è ancora in vendita nel paese del tuo account Google Play. Se hai già un account Securo, accedi.</string>
     <string name="feature_onboarding_ui_email_title">Qual è la tua email?</string>
     <string name="feature_onboarding_ui_email_body">La userai per accedere a Securo.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>

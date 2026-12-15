@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Оформити підписку</string>
     <string name="feature_onboarding_ui_plans_fine_print">Поновлюється автоматично. Скасувати можна будь-коли в Google Play, у розділі «Підписки».</string>
     <string name="feature_onboarding_ui_plans_unavailable">Не вдалося завантажити тарифи. Перевірте з’єднання.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Поки не продається у вашій країні</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Підписка Securo поки не продається в країні вашого облікового запису Google Play. Якщо у вас уже є обліковий запис Securo, просто увійдіть.</string>
     <string name="feature_onboarding_ui_email_title">Яка ваша електронна пошта?</string>
     <string name="feature_onboarding_ui_email_body">Нею ви входитимете в Securo.</string>
     <string name="feature_onboarding_ui_email_label">Ел. пошта</string>

@@ -42,9 +42,10 @@ internal data class PlayOwned(
 internal interface PlayStore {
     /**
      * The base plans of [productIds] this person can buy, each with [trialOfferId] when Play offers
-     * it to them. Empty when Play can't be reached.
+     * it to them. Empty when Play answered but sells none of them to this person (their Play
+     * country isn't one they are sold in); `null` when Play can't be reached.
      */
-    suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan>
+    suspend fun basePlans(productIds: List<String>, trialOfferId: String?): List<PlayBasePlan>?
 
     /** Opens Play's payment sheet for [plan], tagging the purchase with [accountId]. */
     suspend fun buy(plan: PlayBasePlan, accountId: String): PlayPurchase

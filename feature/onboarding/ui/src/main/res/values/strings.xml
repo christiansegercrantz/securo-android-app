@@ -103,6 +103,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Subscribe</string>
     <string name="feature_onboarding_ui_plans_fine_print">Renews automatically. Cancel anytime in Google Play, under Subscriptions.</string>
     <string name="feature_onboarding_ui_plans_unavailable">The plans couldn\'t be loaded. Check your connection.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Not sold in your country yet</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">The Securo subscription isn\'t on sale yet in the country of your Google Play account. If you already have a Securo account, just sign in.</string>
     <string name="feature_onboarding_ui_email_title">What\'s your email?</string>
     <string name="feature_onboarding_ui_email_body">You\'ll sign in to Securo with it.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>

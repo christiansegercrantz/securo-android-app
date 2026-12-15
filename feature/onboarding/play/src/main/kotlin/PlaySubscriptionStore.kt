@@ -40,7 +40,7 @@ internal class PlaySubscriptionStore(
     override suspend fun offer(): OfferResult {
         val offer = seller.offer() ?: return OfferResult.Unavailable
         val trialOfferId = offer.plans.flatMap { it.basePlans }.firstNotNullOfOrNull { it.trialOfferId }
-        val basePlans = play.basePlans(offer.plans.map { it.productId }, trialOfferId)
+        val basePlans = play.basePlans(offer.plans.map { it.productId }, trialOfferId) ?: return OfferResult.Unavailable
         val found = mutableMapOf<Pair<String, BillingCycle>, PlayBasePlan>()
         val plans = offer.plans.mapNotNull { plan ->
             val monthly = plan.basePlanFor("monthly", basePlans) ?: return@mapNotNull null
@@ -55,7 +55,10 @@ internal class PlaySubscriptionStore(
                 annualSavingsPercent = savingsPercent(monthly, annual),
             )
         }
-        if (plans.isEmpty()) return OfferResult.Unavailable
+        // Play answered and sells none of the site's plans to this person: their Play country is
+        // outside the ones Securo is sold in. Saying "check your connection" would send them
+        // looking for a problem they don't have.
+        if (plans.isEmpty()) return if (offer.plans.isEmpty()) OfferResult.Unavailable else OfferResult.NotSoldHere
         sold = found
         // The free days are promised only when Play will honour them on every plan shown: someone
         // who already had a trial is charged at once, and the screen must not say otherwise.

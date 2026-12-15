@@ -44,7 +44,14 @@ data class Offer(
 
 sealed interface OfferResult {
     data class Ready(val offer: Offer) : OfferResult
+    /** The site or the store couldn't be asked (offline, store app missing): trying again may work. */
     data object Unavailable : OfferResult
+
+    /**
+     * The store answered and sells none of the plans to this person: the country of their store
+     * account isn't one the hosted Securo is sold in. Trying again won't change it.
+     */
+    data object NotSoldHere : OfferResult
 }
 
 sealed interface SubscribeResult {

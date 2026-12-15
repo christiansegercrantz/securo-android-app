@@ -17,7 +17,7 @@ import com.usesecuro.core.designsystem.theme.dims
  * come from its strings (`TopLevelDestination`).
  */
 enum class ScreenshotSection(@DrawableRes val icon: Int, @DrawableRes val selectedIcon: Int, val label: String) {
-    HOME(SecuroIcons.DashboardOutlined, SecuroIcons.Dashboard, "Home"),
+    HOME(SecuroIcons.Home, SecuroIcons.Home, "Home"),
     TRANSACTIONS(SecuroIcons.Transactions, SecuroIcons.Transactions, "Transactions"),
     PLAN(SecuroIcons.BudgetsOutlined, SecuroIcons.Budgets, "Plan"),
     WEALTH(SecuroIcons.AccountsOutlined, SecuroIcons.Accounts, "Wealth"),

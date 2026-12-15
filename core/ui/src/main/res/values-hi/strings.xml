@@ -23,6 +23,7 @@
     <string name="core_ui_clear">साफ़ करें</string>
     <string name="core_ui_back">वापस</string>
     <string name="core_ui_search">खोजें</string>
+    <string name="core_ui_search_field">खोजें</string>
     <string name="core_ui_selected">चुना गया</string>
     <string name="core_ui_currency_title">मुद्राएँ</string>
     <string name="core_ui_password_show">पासवर्ड दिखाएँ</string>

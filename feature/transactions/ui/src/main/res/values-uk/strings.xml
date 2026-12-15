@@ -342,8 +342,7 @@
     <string name="feature_transactions_ui_bulk_rule">Створити правило</string>
     <string name="feature_transactions_ui_error_too_large">Сервер надіслав файл, більший, ніж приймає застосунок.</string>
     <string name="feature_transactions_ui_fx_estimate">Приблизно: обмінного курсу не було</string>
-    <string name="feature_transactions_ui_search_server">Шукати також у Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Шукає в усіх місяцях на вашому сервері, а не лише в збережених на цьому пристрої.</string>
+    <string name="feature_transactions_ui_search_server">Шукати в усій історії</string>
     <string name="feature_transactions_ui_search_server_running">Пошук у Securo…</string>
     <string name="feature_transactions_ui_search_server_none">У Securo теж нічого не відповідає «%1$s».</string>
     <plurals name="feature_transactions_ui_search_server_found">

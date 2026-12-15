@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Εκκαθάριση</string>
     <string name="core_ui_back">Πίσω</string>
     <string name="core_ui_search">Αναζήτηση</string>
+    <string name="core_ui_search_field">Αναζήτηση</string>
     <string name="core_ui_selected">Επιλεγμένο</string>
     <string name="core_ui_currency_title">Νομίσματα</string>
     <string name="core_ui_password_show">Εμφάνιση κωδικού</string>

@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Очистити</string>
     <string name="core_ui_back">Назад</string>
     <string name="core_ui_search">Пошук</string>
+    <string name="core_ui_search_field">Пошук</string>
     <string name="core_ui_selected">Вибрано</string>
     <string name="core_ui_currency_title">Валюти</string>
     <string name="core_ui_password_show">Показати пароль</string>

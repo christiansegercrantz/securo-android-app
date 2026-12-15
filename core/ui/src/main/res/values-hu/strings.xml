@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Törlés</string>
     <string name="core_ui_back">Vissza</string>
     <string name="core_ui_search">Keresés</string>
+    <string name="core_ui_search_field">Keresés</string>
     <string name="core_ui_selected">Kiválasztva</string>
     <string name="core_ui_currency_title">Pénznemek</string>
     <string name="core_ui_password_show">Jelszó megjelenítése</string>

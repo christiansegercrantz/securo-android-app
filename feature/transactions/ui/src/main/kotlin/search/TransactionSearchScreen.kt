@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -198,7 +199,14 @@ internal fun TransactionSearchScreen(
                         SecuroFilledTextField(
                             value = query,
                             onValueChange = onQueryChange,
-                            placeholder = { Text(stringResource(R.string.feature_transactions_ui_search)) },
+                            // One line, cut with an ellipsis: a hint that wraps pushed the field over two lines.
+                            placeholder = {
+                                Text(
+                                    stringResource(R.string.feature_transactions_ui_search),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             // The keyboard's search key also asks Securo, beyond the device.

@@ -329,8 +329,7 @@
     <string name="feature_transactions_ui_bulk_rule">Crea regola</string>
     <string name="feature_transactions_ui_error_too_large">Il server ha inviato un file più grande di quanto l\'app accetti.</string>
     <string name="feature_transactions_ui_fx_estimate">Stimato: non c\'era un tasso di cambio disponibile</string>
-    <string name="feature_transactions_ui_search_server">Cerca anche su Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Cerca in tutti i mesi sul tuo server, non solo in quelli salvati su questo dispositivo.</string>
+    <string name="feature_transactions_ui_search_server">Cerca in tutto lo storico</string>
     <string name="feature_transactions_ui_search_server_running">Ricerca su Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Nemmeno su Securo c\'è qualcosa che corrisponde a “%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

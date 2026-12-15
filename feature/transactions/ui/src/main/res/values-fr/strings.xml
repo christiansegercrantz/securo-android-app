@@ -329,8 +329,7 @@
     <string name="feature_transactions_ui_bulk_rule">Créer une règle</string>
     <string name="feature_transactions_ui_error_too_large">Le serveur a envoyé un fichier plus volumineux que ce que l\'application accepte.</string>
     <string name="feature_transactions_ui_fx_estimate">Estimation : aucun taux de change n\'était disponible</string>
-    <string name="feature_transactions_ui_search_server">Rechercher aussi dans Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Parcourt tous les mois sur votre serveur, pas seulement ceux enregistrés sur cet appareil.</string>
+    <string name="feature_transactions_ui_search_server">Rechercher dans tout l\'historique</string>
     <string name="feature_transactions_ui_search_server_running">Recherche dans Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Rien ne correspond à « %1$s » dans Securo non plus.</string>
     <plurals name="feature_transactions_ui_search_server_found">

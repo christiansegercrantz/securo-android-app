@@ -329,8 +329,7 @@
     <string name="feature_transactions_ui_bulk_rule">Criar regra</string>
     <string name="feature_transactions_ui_error_too_large">O servidor enviou um ficheiro maior do que a app aceita.</string>
     <string name="feature_transactions_ui_fx_estimate">Estimado: não havia taxa de câmbio disponível</string>
-    <string name="feature_transactions_ui_search_server">Pesquisar também no Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Procura em todos os meses do seu servidor, não só nos guardados neste dispositivo.</string>
+    <string name="feature_transactions_ui_search_server">Pesquisar em todo o histórico</string>
     <string name="feature_transactions_ui_search_server_running">A pesquisar no Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Também nada no Securo corresponde a “%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

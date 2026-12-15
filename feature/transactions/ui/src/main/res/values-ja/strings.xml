@@ -303,8 +303,7 @@
     <string name="feature_transactions_ui_bulk_rule">ルールを作成</string>
     <string name="feature_transactions_ui_error_too_large">サーバーから、アプリが受け付けるサイズを超えるファイルが送られました。</string>
     <string name="feature_transactions_ui_fx_estimate">推定値: 為替レートが取得できませんでした</string>
-    <string name="feature_transactions_ui_search_server">Securo も検索</string>
-    <string name="feature_transactions_ui_search_server_hint">このデバイスに保存された月だけでなく、サーバー上のすべての月を検索します。</string>
+    <string name="feature_transactions_ui_search_server">すべての履歴を検索</string>
     <string name="feature_transactions_ui_search_server_running">Securo を検索中…</string>
     <string name="feature_transactions_ui_search_server_none">Securo にも「%1$s」に一致するものはありません。</string>
     <plurals name="feature_transactions_ui_search_server_found">

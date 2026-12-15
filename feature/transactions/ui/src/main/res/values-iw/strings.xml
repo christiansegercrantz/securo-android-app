@@ -335,8 +335,7 @@
     <string name="feature_transactions_ui_bulk_rule">יצירת כלל</string>
     <string name="feature_transactions_ui_error_too_large">השרת שלח קובץ גדול יותר ממה שהאפליקציה מקבלת.</string>
     <string name="feature_transactions_ui_fx_estimate">הערכה: לא היה שער חליפין זמין</string>
-    <string name="feature_transactions_ui_search_server">חיפוש גם ב-Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">מחפש בכל החודשים בשרת, לא רק באלה שנשמרו במכשיר.</string>
+    <string name="feature_transactions_ui_search_server">חיפוש בכל ההיסטוריה</string>
     <string name="feature_transactions_ui_search_server_running">מחפש ב-Securo…</string>
     <string name="feature_transactions_ui_search_server_none">גם ב-Securo אין שום דבר שתואם ל-“%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

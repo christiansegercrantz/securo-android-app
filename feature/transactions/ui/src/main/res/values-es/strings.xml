@@ -329,8 +329,7 @@
     <string name="feature_transactions_ui_bulk_rule">Crear regla</string>
     <string name="feature_transactions_ui_error_too_large">El servidor envió un archivo más grande de lo que acepta la app.</string>
     <string name="feature_transactions_ui_fx_estimate">Estimado: no había tipo de cambio disponible</string>
-    <string name="feature_transactions_ui_search_server">Buscar también en Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Busca en todos los meses de tu servidor, no solo en los guardados en este dispositivo.</string>
+    <string name="feature_transactions_ui_search_server">Buscar en todo el historial</string>
     <string name="feature_transactions_ui_search_server_running">Buscando en Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Tampoco hay nada en Securo que coincida con “%1$s”.</string>
     <plurals name="feature_transactions_ui_search_server_found">

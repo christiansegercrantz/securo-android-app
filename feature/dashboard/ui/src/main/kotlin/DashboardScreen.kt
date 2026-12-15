@@ -15,7 +15,7 @@ import com.usesecuro.core.ui.pager.isBetweenPages
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.ui.topbar.SecuroBrandTitle
+import com.usesecuro.core.ui.topbar.HomeSearchField
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -178,13 +178,12 @@ internal fun DashboardScreen(
                     shown = calendar.presentation?.items.orEmpty(),
                 )
             } else {
-                // Home carries the brand, like the web's sidebar above its dashboard link.
+                // Home carries the brand inside the search, already open as a field.
                 val title = stringResource(R.string.feature_dashboard_ui_title)
                 SecuroTopAppBar(
-                    title = { SecuroBrandTitle(screenTitle = title) },
+                    title = { HomeSearchField(screenTitle = title) },
                     showProfile = true,
-                    showSearch = true,
-                    brandLogo = true,
+                    showWorkspace = false,
                 )
             }
         },

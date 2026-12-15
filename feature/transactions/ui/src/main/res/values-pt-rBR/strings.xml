@@ -3,7 +3,7 @@
     <string name="feature_transactions_ui_title">Transações</string>
     <string name="feature_transactions_ui_add">Adicionar transação</string>
     <string name="feature_transactions_ui_this_month">Ir para este mês</string>
-    <string name="feature_transactions_ui_search">Buscar descrição, observações, favorecido…</string>
+    <string name="feature_transactions_ui_search">Pesquisar descrição, favorecido…</string>
     <string name="feature_transactions_ui_filter_account">Todas as contas</string>
     <string name="feature_transactions_ui_filter_category">Todas as categorias</string>
     <string name="feature_transactions_ui_uncategorized">Sem categoria</string>
@@ -329,8 +329,7 @@
     <string name="feature_transactions_ui_bulk_rule">Criar regra</string>
     <string name="feature_transactions_ui_error_too_large">O servidor enviou um arquivo maior do que o app aceita.</string>
     <string name="feature_transactions_ui_fx_estimate">Estimado: não havia taxa de câmbio disponível</string>
-    <string name="feature_transactions_ui_search_server">Buscar também no Securo</string>
-    <string name="feature_transactions_ui_search_server_hint">Procura em todos os meses do seu servidor, não só nos salvos neste dispositivo.</string>
+    <string name="feature_transactions_ui_search_server">Pesquisar em todo o histórico</string>
     <string name="feature_transactions_ui_search_server_running">Buscando no Securo…</string>
     <string name="feature_transactions_ui_search_server_none">Nada no Securo corresponde a “%1$s” também.</string>
     <plurals name="feature_transactions_ui_search_server_found">

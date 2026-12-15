@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Borrar</string>
     <string name="core_ui_back">Atrás</string>
     <string name="core_ui_search">Buscar</string>
+    <string name="core_ui_search_field">Buscar</string>
     <string name="core_ui_selected">Seleccionado</string>
     <string name="core_ui_currency_title">Monedas</string>
     <string name="core_ui_password_show">Mostrar contraseña</string>

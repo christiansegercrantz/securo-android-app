@@ -23,6 +23,7 @@
     <string name="core_ui_clear">Wyczyść</string>
     <string name="core_ui_back">Wstecz</string>
     <string name="core_ui_search">Szukaj</string>
+    <string name="core_ui_search_field">Szukaj</string>
     <string name="core_ui_selected">Wybrano</string>
     <string name="core_ui_currency_title">Waluty</string>
     <string name="core_ui_password_show">Pokaż hasło</string>

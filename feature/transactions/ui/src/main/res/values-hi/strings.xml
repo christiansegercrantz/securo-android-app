@@ -316,8 +316,7 @@
     <string name="feature_transactions_ui_bulk_rule">नियम बनाएँ</string>
     <string name="feature_transactions_ui_error_too_large">सर्वर ने ऐसी फ़ाइल भेजी जो ऐप की सीमा से बड़ी है।</string>
     <string name="feature_transactions_ui_fx_estimate">अनुमानित: कोई विनिमय दर उपलब्ध नहीं थी</string>
-    <string name="feature_transactions_ui_search_server">Securo में भी खोजें</string>
-    <string name="feature_transactions_ui_search_server_hint">आपके सर्वर के हर महीने में खोजता है, सिर्फ़ इस डिवाइस पर सहेजे गए महीनों में नहीं।</string>
+    <string name="feature_transactions_ui_search_server">पूरे इतिहास में खोजें</string>
     <string name="feature_transactions_ui_search_server_running">Securo में खोज रहे हैं…</string>
     <string name="feature_transactions_ui_search_server_none">Securo में भी “%1$s” से कुछ मेल नहीं खाता।</string>
     <plurals name="feature_transactions_ui_search_server_found">

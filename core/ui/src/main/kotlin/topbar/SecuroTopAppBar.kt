@@ -9,7 +9,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -18,6 +17,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
 
@@ -92,7 +93,7 @@ fun SecuroTopAppBar(
         if (showProfile) {
             // The eye, Search and the bell read as one group: their 48 dp tap areas overlap a
             // little, so the icons sit 16 dp apart instead of 24 dp and the title gets the room.
-            Row(horizontalArrangement = Arrangement.spacedBy(-SectionActionOverlap)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(-MaterialTheme.dims.component.barActionOverlap)) {
                 HideAmountsButton()
                 if (showSearch) TransactionSearchButton()
                 NotificationBellButton()
@@ -132,9 +133,6 @@ fun SecuroTopAppBar(
         )
     }
 }
-
-/** How much the tap areas of a section bar's eye, Search and bell overlap. */
-private val SectionActionOverlap = 8.dp
 
 /** Search in a section's bar: transaction search, from the app shell ([ProfileAvatarState.onSearch]). */
 @Composable

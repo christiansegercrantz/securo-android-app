@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import com.usesecuro.core.designsystem.R as DesignR
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
@@ -66,7 +65,7 @@ fun HomeSearchField(screenTitle: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .padding(end = MaterialTheme.dims.spacing.xs)
-            .height(SearchFieldHeight)
+            .height(MaterialTheme.dims.component.searchFieldHeight)
             .semantics {
                 contentDescription = label
                 role = Role.Button
@@ -108,9 +107,6 @@ private fun SecuroMark(modifier: Modifier = Modifier) {
             .aspectRatio(SECURO_MARK_ASPECT),
     )
 }
-
-/** The field's height: a comfortable tap target that still fits the bar beside the avatar. */
-private val SearchFieldHeight = 44.dp
 
 /** The Securo mark's width ÷ height (the logo drawable's viewport, 58 × 44). */
 internal const val SECURO_MARK_ASPECT = 58f / 44f

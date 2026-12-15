@@ -300,6 +300,10 @@ data class ComponentSizes(
     val snackbarEnterOffset: Dp = 24.dp,
     /** The dialog's lift off the dimmed screen. */
     val dialogShadowElevation: Dp = 8.dp,
+    /** Home's open search field: a comfortable tap target that still fits the bar beside the avatar. */
+    val searchFieldHeight: Dp = 44.dp,
+    /** How much the tap areas of a section bar's eye, Search and bell overlap (icons 16 dp apart). */
+    val barActionOverlap: Dp = 8.dp,
 )
 
 /** The app's sizes; [SecuroTheme] provides them. */

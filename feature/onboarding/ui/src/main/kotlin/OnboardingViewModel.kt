@@ -107,7 +107,14 @@ internal class OnboardingViewModel @Inject constructor(
                 if (it.isConnecting) it else it.copy(password = action.password, passwordTooShort = false)
             }
             OnboardingAction.SetFirstPassword -> setFirstPassword()
-            OnboardingAction.UseOwnServer -> updateStep<Welcome> { if (it.isConnecting) it else ownServer() }
+            OnboardingAction.UseOwnServer -> _uiState.update {
+                when {
+                    it is Welcome && !it.isConnecting -> ownServer()
+                    // Not sold in this person's country: their own server is the other way in.
+                    it is OnboardingUiState.Plans && it.notSoldHere -> ownServer()
+                    else -> it
+                }
+            }
             OnboardingAction.BackToWelcome -> updateStep<EnterServer> {
                 if (it.canGoBack && !it.isConnecting) welcome() else it
             }
@@ -159,8 +166,8 @@ internal class OnboardingViewModel @Inject constructor(
                 _uiState.value = step.copy(isConnecting = true)
                 check(url) { step.copy(failure = OnboardingFailure.HostedUnavailable) }
             }
-            // The e-mail already has an account: sign in to it instead.
-            is OnboardingUiState.Email -> if (!step.isPaying) {
+            // The e-mail already has an account, or no plan is sold here: sign in instead.
+            is OnboardingUiState.Email, is OnboardingUiState.Plans -> if (step !is OnboardingUiState.Email || !step.isPaying) {
                 val signingIn = welcome().copy(isConnecting = true)
                 _uiState.value = signingIn
                 check(url) { signingIn.copy(isConnecting = false, failure = OnboardingFailure.HostedUnavailable) }
@@ -211,7 +218,10 @@ internal class OnboardingViewModel @Inject constructor(
         }
 
     // Also builds the first state, before the subscribe flow exists: 0 free days until the offer is read.
-    private fun welcome() = Welcome(canSubscribe = canSubscribe, trialDays = subscribe?.trialDays ?: 0)
+    private fun welcome() = Welcome(
+        canSubscribe = canSubscribe && subscribe?.sellsHere != false,
+        trialDays = subscribe?.trialDays ?: 0,
+    )
 
     /** Checks [url] and moves on to sign-in or first-run setup, or back to [failed] with why not. */
     private fun check(url: ServerUrl, failed: (OnboardingFailure) -> OnboardingUiState) {

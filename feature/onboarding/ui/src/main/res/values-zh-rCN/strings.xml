@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">订阅</string>
     <string name="feature_onboarding_ui_plans_fine_print">自动续订。可随时在 Google Play 的“订阅”中取消。</string>
     <string name="feature_onboarding_ui_plans_unavailable">无法加载方案，请检查网络连接。</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">你所在的国家/地区暂未发售</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Securo 订阅暂未在你的 Google Play 账号所在国家/地区发售。如果你已有 Securo 账号，直接登录即可。</string>
     <string name="feature_onboarding_ui_email_title">你的邮箱是？</string>
     <string name="feature_onboarding_ui_email_body">你将用它登录 Securo。</string>
     <string name="feature_onboarding_ui_email_label">邮箱</string>

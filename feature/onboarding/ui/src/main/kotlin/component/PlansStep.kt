@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Event
 import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -37,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
@@ -51,6 +53,7 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.form.SegmentedLabel
+import com.usesecuro.core.ui.state.EmptyStateIcon
 import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
 import com.usesecuro.feature.onboarding.repositoryapi.OfferPlan
 import com.usesecuro.feature.onboarding.ui.OnboardingAction
@@ -78,6 +81,10 @@ internal fun PlansStep(
         verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        if (state.notSoldHere) {
+            NotSoldHere(onAction)
+            return@Column
+        }
         StepHeader(
             title = stringResource(R.string.feature_onboarding_ui_plans_title),
             body = when {
@@ -389,6 +396,36 @@ private fun PlansUnavailable(onRetry: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         TextButton(onClick = onRetry) { Text(stringResource(R.string.feature_onboarding_ui_try_again)) }
+    }
+}
+
+/**
+ * The store sells no plan in the country of this person's store account. Saying so plainly, with
+ * the ways in that still work, beats an error that sends them checking a connection that is fine.
+ * No link to buy elsewhere: in a store build, paying happens in the store.
+ */
+@Composable
+private fun NotSoldHere(onAction: (OnboardingAction) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // The globe on the same round tint as the app's empty states: a place, not an error.
+        EmptyStateIcon(rememberVectorPainter(Icons.Rounded.Public))
+        StepHeader(
+            title = stringResource(R.string.feature_onboarding_ui_plans_not_sold_title),
+            body = stringResource(R.string.feature_onboarding_ui_plans_not_sold_body),
+        )
+        Button(
+            onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.feature_onboarding_ui_welcome_have_account))
+        }
+        TextButton(onClick = { onAction(OnboardingAction.UseOwnServer) }) {
+            Text(stringResource(R.string.feature_onboarding_ui_welcome_own_server))
+        }
     }
 }
 

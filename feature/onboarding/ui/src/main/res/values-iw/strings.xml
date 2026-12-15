@@ -97,6 +97,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">הרשמה למינוי</string>
     <string name="feature_onboarding_ui_plans_fine_print">מתחדש אוטומטית. אפשר לבטל בכל עת ב־Google Play, תחת מינויים.</string>
     <string name="feature_onboarding_ui_plans_unavailable">לא ניתן לטעון את התוכניות. בדקו את החיבור.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">עדיין לא נמכר במדינה שלך</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">המינוי ל-Securo עדיין לא נמכר במדינה של חשבון Google Play שלך. אם כבר יש לך חשבון Securo, פשוט נכנסים.</string>
     <string name="feature_onboarding_ui_email_title">מה כתובת האימייל שלך?</string>
     <string name="feature_onboarding_ui_email_body">בה תתחברו ל-Securo.</string>
     <string name="feature_onboarding_ui_email_label">אימייל</string>

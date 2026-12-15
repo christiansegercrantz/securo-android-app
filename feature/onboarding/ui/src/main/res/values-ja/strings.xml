@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">登録する</string>
     <string name="feature_onboarding_ui_plans_fine_print">自動更新されます。Google Play の「定期購入」からいつでも解約できます。</string>
     <string name="feature_onboarding_ui_plans_unavailable">プランを読み込めませんでした。接続を確認してください。</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">お住まいの国ではまだ販売していません</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Securo のサブスクリプションは、お使いの Google Play アカウントの国ではまだ販売されていません。Securo のアカウントをお持ちの場合は、ログインしてください。</string>
     <string name="feature_onboarding_ui_email_title">メールアドレスを入力</string>
     <string name="feature_onboarding_ui_email_body">Securo へのログインに使います。</string>
     <string name="feature_onboarding_ui_email_label">メールアドレス</string>

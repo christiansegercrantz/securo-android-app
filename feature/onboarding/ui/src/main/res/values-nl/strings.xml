@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Abonneren</string>
     <string name="feature_onboarding_ui_plans_fine_print">Wordt automatisch verlengd. Zeg op wanneer je wilt in Google Play, onder Abonnementen.</string>
     <string name="feature_onboarding_ui_plans_unavailable">De abonnementen konden niet worden geladen. Controleer je verbinding.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Nog niet te koop in jouw land</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Het Securo-abonnement is nog niet te koop in het land van je Google Play-account. Heb je al een Securo-account? Log dan gewoon in.</string>
     <string name="feature_onboarding_ui_email_title">Wat is je e-mailadres?</string>
     <string name="feature_onboarding_ui_email_body">Hiermee log je in bij Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>

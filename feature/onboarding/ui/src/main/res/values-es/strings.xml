@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Suscribirme</string>
     <string name="feature_onboarding_ui_plans_fine_print">Se renueva automáticamente. Cancela cuando quieras en Google Play, en Suscripciones.</string>
     <string name="feature_onboarding_ui_plans_unavailable">No se pudieron cargar los planes. Revisa tu conexión.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Aún no lo vendemos en tu país</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">La suscripción de Securo aún no está a la venta en el país de tu cuenta de Google Play. Si ya tienes una cuenta de Securo, solo inicia sesión.</string>
     <string name="feature_onboarding_ui_email_title">¿Cuál es tu correo?</string>
     <string name="feature_onboarding_ui_email_body">Es con el que entrarás en Securo.</string>
     <string name="feature_onboarding_ui_email_label">Correo electrónico</string>

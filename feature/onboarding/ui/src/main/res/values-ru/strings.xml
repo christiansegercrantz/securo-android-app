@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Оформить подписку</string>
     <string name="feature_onboarding_ui_plans_fine_print">Продлевается автоматически. Отменить можно в любой момент в Google Play, в разделе «Подписки».</string>
     <string name="feature_onboarding_ui_plans_unavailable">Не удалось загрузить тарифы. Проверьте подключение.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Пока не продаётся в вашей стране</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">Подписка Securo пока не продаётся в стране вашего аккаунта Google Play. Если у вас уже есть аккаунт Securo, просто войдите.</string>
     <string name="feature_onboarding_ui_email_title">Ваш адрес электронной почты?</string>
     <string name="feature_onboarding_ui_email_body">С ним вы будете входить в Securo.</string>
     <string name="feature_onboarding_ui_email_label">Эл. почта</string>

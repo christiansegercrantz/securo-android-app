@@ -94,6 +94,8 @@
     <string name="feature_onboarding_ui_plans_subscribe">Assinar</string>
     <string name="feature_onboarding_ui_plans_fine_print">Renova automaticamente. Cancele quando quiser no Google Play, em Assinaturas.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Não deu para carregar os planos. Confira sua conexão.</string>
+    <string name="feature_onboarding_ui_plans_not_sold_title">Ainda não vendemos no seu país</string>
+    <string name="feature_onboarding_ui_plans_not_sold_body">A assinatura do Securo ainda não está à venda no país da sua conta do Google Play. Se você já tem uma conta no Securo, é só entrar.</string>
     <string name="feature_onboarding_ui_email_title">Qual é o seu e-mail?</string>
     <string name="feature_onboarding_ui_email_body">É com ele que você vai entrar no Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>

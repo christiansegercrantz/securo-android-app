@@ -33,11 +33,14 @@ internal sealed interface OnboardingUiState {
      * opens: the price, how often, when the free days end and that cancelling is in the store.
      *
      * @property offer null while it loads.
+     * @property notSoldHere the store sells no plan to this person (their store account's country):
+     * the step says so and offers signing in instead of a retry that can't work.
      * @property firstCharge the day the first charge happens (today when there are no free days).
      */
     data class Plans(
         val offer: Offer? = null,
         val unavailable: Boolean = false,
+        val notSoldHere: Boolean = false,
         val selectedPlanId: String? = null,
         val cycle: BillingCycle = BillingCycle.ANNUAL,
         val firstCharge: LocalDate? = null,

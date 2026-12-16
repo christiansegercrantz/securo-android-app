@@ -92,6 +92,7 @@
     <string name="feature_recurring_ui_delete_title">Törlöd az ismétlődő tranzakciót?</string>
     <string name="feature_recurring_ui_delete_body">A(z) „%1$s” ismétlődő tétel törlődik. A meglévő tranzakciók megmaradnak, de elvesztik az ismétlődő kapcsolatukat.</string>
     <string name="feature_recurring_ui_view_calendar">Naptár</string>
+    <string name="feature_recurring_ui_calendar_title">Ismétlődő tételek naptára</string>
     <string name="feature_recurring_ui_filter_income">Bevételek</string>
     <string name="feature_recurring_ui_filter_expenses">Kiadások</string>
     <string name="feature_recurring_ui_filters">Szűrők</string>

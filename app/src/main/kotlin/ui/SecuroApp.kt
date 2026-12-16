@@ -26,6 +26,8 @@ import com.usesecuro.core.designsystem.theme.ScreenMotion
 import com.usesecuro.core.designsystem.theme.SectionMotion
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
@@ -71,6 +73,9 @@ import com.usesecuro.core.connectivity.NetworkMonitor
 import com.usesecuro.core.network.ServerReachability
 import com.usesecuro.core.designsystem.component.FloatingNavItem
 import com.usesecuro.core.designsystem.component.FloatingNavBarHost
+import com.usesecuro.core.ui.fab.LocalOpenFabMenu
+import com.usesecuro.core.ui.fab.OpenFabMenu
+import com.usesecuro.core.ui.fab.closesOpenFabMenuOnOutsideTap
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
 import com.usesecuro.core.ui.profile.AgentButton
 import com.usesecuro.core.ui.profile.AgentButtonState
@@ -352,7 +357,10 @@ private fun MainSections(
     }
 
     val appMessages = rememberAppMessages()
+    // An open FAB menu closes on a tap anywhere in the window, the floating bar included.
+    val openFabMenu = remember { OpenFabMenu() }
     CompositionLocalProvider(
+        LocalOpenFabMenu provides openFabMenu,
         LocalProfileAvatar provides avatar,
         LocalWorkspaceAccess provides access,
         LocalAppMessages provides appMessages,
@@ -361,6 +369,7 @@ private fun MainSections(
             modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
+                .closesOpenFabMenuOnOutsideTap(openFabMenu)
         ) {
             if (maxWidth >= dims.layout.navigationRailMinWindowWidth) {
                 // Tablets, unfolded foldables and desktop windows: a rail on the start side, shown on
@@ -487,7 +496,7 @@ private fun AppNavDisplay(
     }
     val entries = remember(entryInstallers, navigator) {
         val provide = entryProvider { entryInstallers.forEach { install -> install(navigator) } }
-        val withPanes: (NavKey) -> NavEntry<NavKey> = { key -> provide(key).withPane(key).withGrowth(key) }
+        val withPanes: (NavKey) -> NavEntry<NavKey> = { key -> provide(key).withPane(key).withGrowth(key).withDirection(key) }
         withPanes
     }
     // A list and the item opened from it side by side on expanded windows (AdaptivePanes.kt).
@@ -523,6 +532,70 @@ private fun NavEntry<NavKey>.withGrowth(key: NavKey): NavEntry<NavKey> {
         NavDisplay.popTransitionSpec { shrinkTransition() }
     return NavEntry(key, contentKey, metadata + growth) { Content() }
 }
+
+/**
+ * Screens that come from somewhere else than the end edge enter and leave by where they came from,
+ * so the motion points back at what opened them:
+ * - Preferences, opened by the avatar at the start of the top bar, slides in from the start and
+ *   goes back to it (on Back and on the back gesture), instead of crossing the screen from the
+ *   side opposite the avatar;
+ * - search, opened by the search bar at the top of Home and Transactions, rises from below like a
+ *   sheet over the section and drops back down, the way a field expands into its results.
+ */
+private fun NavEntry<NavKey>.withDirection(key: NavKey): NavEntry<NavKey> {
+    val motion = when (key) {
+        SettingsKey -> NavDisplay.transitionSpec { fromStartTransition() } +
+            NavDisplay.popTransitionSpec { toStartTransition() } +
+            NavDisplay.predictivePopTransitionSpec { _ -> predictivePopToStart() }
+        TransactionSearchKey -> NavDisplay.transitionSpec { riseTransition() } +
+            NavDisplay.popTransitionSpec { dropTransition() } +
+            NavDisplay.predictivePopTransitionSpec { _ -> predictiveDrop() }
+        else -> return this
+    }
+    return NavEntry(key, contentKey, metadata + motion) { Content() }
+}
+
+/** In from the start edge (the avatar's side); the screen underneath fades out quicker. */
+private fun fromStartTransition(): ContentTransform =
+    (slideInHorizontally(ScreenMotion.slide) { -it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+        fadeIn(ScreenMotion.fadeIn)) togetherWith fadeOut(ScreenMotion.fadeOut)
+
+/** Back to the start edge, the screen underneath fading in. */
+private fun toStartTransition(): ContentTransform =
+    fadeIn(ScreenMotion.fadeIn) togetherWith
+        (slideOutHorizontally(ScreenMotion.slide) { -it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+            fadeOut(ScreenMotion.fadeOut))
+
+/** The back gesture's card, pulled toward the start edge it came from. */
+private fun predictivePopToStart(): ContentTransform =
+    ContentTransform(
+        targetContentEnter = EnterTransition.None,
+        initialContentExit =
+            scaleOut(ScreenMotion.gestureScale, targetScale = ScreenMotion.PREDICTIVE_BACK_SCALE) +
+                slideOutHorizontally(ScreenMotion.gestureSlide) { -it },
+        targetContentZIndex = BELOW_LEAVING_SCREEN,
+    )
+
+/** Up from below, like a sheet; the section underneath fades out quicker. */
+private fun riseTransition(): ContentTransform =
+    (slideInVertically(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+        fadeIn(ScreenMotion.fadeIn)) togetherWith fadeOut(ScreenMotion.fadeOut)
+
+/** Back down, the section underneath fading in. */
+private fun dropTransition(): ContentTransform =
+    fadeIn(ScreenMotion.fadeIn) togetherWith
+        (slideOutVertically(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+            fadeOut(ScreenMotion.fadeOut))
+
+/** The back gesture's card, shrinking and going down the way it came. */
+private fun predictiveDrop(): ContentTransform =
+    ContentTransform(
+        targetContentEnter = EnterTransition.None,
+        initialContentExit =
+            scaleOut(ScreenMotion.gestureScale, targetScale = ScreenMotion.PREDICTIVE_BACK_SCALE) +
+                slideOutVertically(ScreenMotion.gestureSlide) { it },
+        targetContentZIndex = BELOW_LEAVING_SCREEN,
+    )
 
 /** Into a screen that grows from a button: the screen underneath stays until it has grown. */
 private fun growTransition(): ContentTransform =

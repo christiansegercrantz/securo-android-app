@@ -98,6 +98,7 @@
     <string name="feature_recurring_ui_delete_title">Smazat opakovanou transakci?</string>
     <string name="feature_recurring_ui_delete_body">Opakovaná transakce „%1$s“ bude smazána. Existující transakce zůstanou, ale ztratí vazbu na ni.</string>
     <string name="feature_recurring_ui_view_calendar">Kalendář</string>
+    <string name="feature_recurring_ui_calendar_title">Kalendář opakovaných plateb</string>
     <string name="feature_recurring_ui_filter_income">Příjmy</string>
     <string name="feature_recurring_ui_filter_expenses">Výdaje</string>
     <string name="feature_recurring_ui_filters">Filtry</string>

@@ -271,7 +271,7 @@ internal fun SettingsScreen(
                                 onAction(SettingsAction.SetBudgetNotifications(it))
                             }
                         }
-                        aboutSection(onOpenLicenses = onOpenLicenses)
+                        aboutSection(serverHost = uiState.serverHost, onOpenLicenses = onOpenLicenses)
                     }
 
                     SettingsPage.ACCOUNT -> accountSection(uiState, workspace, rowActions)

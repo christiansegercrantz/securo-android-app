@@ -1,5 +1,6 @@
 package com.usesecuro.feature.goals.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.Icons
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -233,7 +234,7 @@ internal fun GoalsScreen(
                                     end = side,
                                     // The last goal scrolls clear of the button (and the section bar).
                                     bottom = dims.layout.fabClearance +
-                                        if (embedded) dims.layout.floatingNavBarClearance else 0.dp,
+                                        if (embedded) floatingNavBarClearance() else 0.dp,
                                 ),
                                 horizontalArrangement = Arrangement.spacedBy(
                                     dims.listColumnGap(

@@ -92,6 +92,7 @@
     <string name="feature_recurring_ui_delete_title">Wiederkehrende Buchung löschen?</string>
     <string name="feature_recurring_ui_delete_body">Die wiederkehrende Definition „%1$s“ wird gelöscht. Bestehende Buchungen bleiben erhalten, verlieren aber ihre Verknüpfung.</string>
     <string name="feature_recurring_ui_view_calendar">Kalender</string>
+    <string name="feature_recurring_ui_calendar_title">Kalender wiederkehrender Zahlungen</string>
     <string name="feature_recurring_ui_filter_income">Einnahmen</string>
     <string name="feature_recurring_ui_filter_expenses">Ausgaben</string>
     <string name="feature_recurring_ui_filters">Filter</string>

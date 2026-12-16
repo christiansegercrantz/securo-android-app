@@ -95,6 +95,7 @@
     <string name="feature_recurring_ui_delete_title">¿Eliminar la transacción recurrente?</string>
     <string name="feature_recurring_ui_delete_body">Se eliminará la definición recurrente \"%1$s\". Las transacciones existentes se mantendrán, pero perderán su vínculo recurrente.</string>
     <string name="feature_recurring_ui_view_calendar">Calendario</string>
+    <string name="feature_recurring_ui_calendar_title">Calendario de recurrentes</string>
     <string name="feature_recurring_ui_filter_income">Ingresos</string>
     <string name="feature_recurring_ui_filter_expenses">Gastos</string>
     <string name="feature_recurring_ui_filters">Filtros</string>

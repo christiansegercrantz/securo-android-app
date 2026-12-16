@@ -12,7 +12,11 @@ import com.usesecuro.feature.notifications.repositoryapi.AppNotification
 import com.usesecuro.feature.notifications.repositoryapi.NotificationDetails
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.testing.FakeNotificationsRepository
+import com.usesecuro.feature.recurring.navigation.RecurringKey
+import com.usesecuro.feature.rules.navigation.RulesQueueKey
+import com.usesecuro.feature.settings.navigation.BackupsKey
 import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
+import com.usesecuro.feature.transactions.navigation.UncategorizedTransactionsKey
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
@@ -48,6 +52,22 @@ class NotificationsViewModelTest {
             assertEquals(listOf(budget), state.notifications)
             assertTrue(state.hasUnread)
             assertEquals(1, repository.refreshes)
+            // Opening refreshes quietly: no spinner over the cached list.
+            assertFalse(state.isRefreshing)
+        }
+    }
+
+    @Test
+    fun onlyAPullShowsTheSpinner() = runTest {
+        repository.notifications.value = listOf(budget)
+        viewModel.uiState.test {
+            assertFalse(expectMostRecentItem().isRefreshing)
+            repository.holdRefresh = true
+            viewModel.onAction(NotificationsAction.Refresh)
+            assertTrue(expectMostRecentItem().isRefreshing)
+            repository.releaseRefresh()
+            assertFalse(expectMostRecentItem().isRefreshing)
+            assertEquals(2, repository.refreshes)
         }
     }
 
@@ -111,11 +131,42 @@ class NotificationsViewModelTest {
     }
 
     @Test
+    fun pendingMatchesOpenTheQueueAndAFailedBackupOpensBackups() = runTest {
+        viewModel.uiState.test {
+            assertEquals(RulesQueueKey, viewModel.open(notification("x", NotificationDetails.ReconciliationPending(2))))
+            assertEquals(BackupsKey, viewModel.open(notification("k", NotificationDetails.BackupFailed(0))))
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun theAgentAndManagedAccountKindsLeadWhereTheyAreFixedOnThePhone() = runTest {
+        viewModel.uiState.test {
+            // The agent's suggestions are decided with the transactions that have no category.
+            assertEquals(UncategorizedTransactionsKey, viewModel.open(notification("s", NotificationDetails.CategorySuggestions(4))))
+            assertEquals(RecurringKey, viewModel.open(notification("d", NotificationDetails.RecurringDetected(2, byAssistant = false))))
+            assertEquals(BackupsKey, viewModel.open(notification("a", NotificationDetails.AccountClosing(LocalDate(2027, 1, 15)))))
+            // Too many bank connections: removed from the connections screen.
+            assertEquals(ConnectionsKey, viewModel.open(notification("q", quota("max_bank_connections" to 1, "max_personal_workspaces" to 0))))
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    private fun quota(vararg counters: Pair<String, Int>) = NotificationDetails.QuotaExcess(
+        effectiveOn = LocalDate(2026, 12, 20),
+        inEffect = true,
+        syncPaused = true,
+        counters = counters.map { (counter, excess) -> NotificationDetails.QuotaCounter(counter, current = 3, maximum = 2, excess = excess) },
+    )
+
+    @Test
     fun kindsWithoutAScreenOnlyMarkRead() = runTest {
         viewModel.uiState.test {
-            assertNull(viewModel.open(notification("k", NotificationDetails.BackupFailed(0))))
             assertNull(viewModel.open(notification("u", NotificationDetails.Unknown)))
-            assertEquals(listOf("k", "u"), repository.markedRead)
+            assertEquals(listOf("u"), repository.markedRead)
+            // Routines live with the agents, set up on the web; workspaces and members too.
+            assertNull(viewModel.open(notification("r", NotificationDetails.AgentRoutine("Weekly review", "Spending is up"))))
+            assertNull(viewModel.open(notification("w", quota("max_bank_connections" to 0, "max_personal_workspaces" to 1))))
             cancelAndIgnoreRemainingEvents()
         }
     }

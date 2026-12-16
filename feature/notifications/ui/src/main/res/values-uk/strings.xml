@@ -45,4 +45,34 @@
     <string name="feature_notifications_ui_kind_group_expense">Витрати, якими з вами поділилися</string>
     <string name="feature_notifications_ui_kind_group_payment">Платежі у ваших групах</string>
     <string name="feature_notifications_ui_kind_backup">Невдалі заплановані резервні копії</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Категорій на перевірку: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">Агент запропонував категорії для транзакцій, які не підійшли під жодне правило.</string>
+    <string name="feature_notifications_ui_quota_title">Ваш обліковий запис перевищує ліміти</string>
+    <string name="feature_notifications_ui_quota_title_from">Ваш обліковий запис перевищує ліміти. Це набуде чинності з %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">Синхронізацію з банком призупинено, доки ви не вкладетеся в ліміт.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Особисті простори: %1$d з %2$d, видаліть %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Бізнес-простори: %1$d з %2$d, видаліть %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Банківські підключення: %1$d з %2$d, видаліть %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Учасники в просторі: %1$d з %2$d, видаліть %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Ваш обліковий запис буде закрито %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">До того ви можете переглядати й експортувати все, але нічого не можна змінити.</string>
+    <string name="feature_notifications_ui_routine_detail">Рутина: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Якщо якийсь із них насправді не регулярний, його можна видалити.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Категорії, запропоновані агентом</string>
+    <string name="feature_notifications_ui_kind_quota">Ліміти облікового запису</string>
+    <string name="feature_notifications_ui_kind_account_closing">Закриття облікового запису</string>
+    <string name="feature_notifications_ui_kind_routine">Рутини</string>
+    <string name="feature_notifications_ui_kind_detected">Виявлені регулярні платежі</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Ваш асистент знайшов закономірності у ваших транзакціях і створив %1$d регулярний платіж.</item>
+        <item quantity="few">Ваш асистент знайшов закономірності у ваших транзакціях і створив %1$d регулярні платежі.</item>
+        <item quantity="many">Ваш асистент знайшов закономірності у ваших транзакціях і створив %1$d регулярних платежів.</item>
+        <item quantity="other">Ваш асистент знайшов закономірності у ваших транзакціях і створив %1$d регулярного платежу.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">Ми знайшли закономірності у ваших транзакціях і створили %1$d регулярний платіж.</item>
+        <item quantity="few">Ми знайшли закономірності у ваших транзакціях і створили %1$d регулярні платежі.</item>
+        <item quantity="many">Ми знайшли закономірності у ваших транзакціях і створили %1$d регулярних платежів.</item>
+        <item quantity="other">Ми знайшли закономірності у ваших транзакціях і створили %1$d регулярного платежу.</item>
+    </plurals>
 </resources>

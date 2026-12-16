@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">आपके साथ शेयर किए गए खर्च</string>
     <string name="feature_notifications_ui_kind_group_payment">आपके समूहों में भुगतान</string>
     <string name="feature_notifications_ui_kind_backup">विफल शेड्यूल किए गए बैकअप</string>
+    <string name="feature_notifications_ui_category_suggestions_title">समीक्षा के लिए श्रेणियाँ: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">एजेंट ने उन लेनदेन के लिए श्रेणियाँ सुझाईं जिन पर कोई नियम लागू नहीं हुआ।</string>
+    <string name="feature_notifications_ui_quota_title">आपका खाता अपनी सीमाओं से ऊपर है</string>
+    <string name="feature_notifications_ui_quota_title_from">आपका खाता अपनी सीमाओं से ऊपर है। यह %1$s से लागू होगा</string>
+    <string name="feature_notifications_ui_quota_sync_paused">जब तक आप सीमा के भीतर नहीं आते, बैंक सिंक रुका हुआ है।</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">निजी वर्कस्पेस: %2$d में से %1$d, %3$d हटाएँ</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">व्यावसायिक वर्कस्पेस: %2$d में से %1$d, %3$d हटाएँ</string>
+    <string name="feature_notifications_ui_quota_bank_connections">बैंक कनेक्शन: %2$d में से %1$d, %3$d हटाएँ</string>
+    <string name="feature_notifications_ui_quota_members">एक वर्कस्पेस में सदस्य: %2$d में से %1$d, %3$d हटाएँ</string>
+    <string name="feature_notifications_ui_account_closing_title">आपका खाता %1$s को बंद हो जाएगा</string>
+    <string name="feature_notifications_ui_account_closing_detail">तब तक आप सब कुछ पढ़ और निर्यात कर सकते हैं, लेकिन कुछ भी बदला नहीं जा सकता।</string>
+    <string name="feature_notifications_ui_routine_detail">रूटीन: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">अगर इनमें से कोई वास्तव में आवर्ती नहीं है, तो आप उसे हटा सकते हैं।</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">एजेंट द्वारा सुझाई गई श्रेणियाँ</string>
+    <string name="feature_notifications_ui_kind_quota">खाते की सीमाएँ</string>
+    <string name="feature_notifications_ui_kind_account_closing">खाता बंद होना</string>
+    <string name="feature_notifications_ui_kind_routine">रूटीन</string>
+    <string name="feature_notifications_ui_kind_detected">पहचाने गए आवर्ती</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">आपके सहायक ने आपके लेन-देन में पैटर्न पाए और %1$d आवर्ती आइटम बनाया।</item>
+        <item quantity="other">आपके सहायक ने आपके लेन-देन में पैटर्न पाए और %1$d आवर्ती आइटम बनाए।</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">हमने आपके लेन-देन में पैटर्न पाए और %1$d आवर्ती आइटम बनाया।</item>
+        <item quantity="other">हमने आपके लेन-देन में पैटर्न पाए और %1$d आवर्ती आइटम बनाए।</item>
+    </plurals>
 </resources>

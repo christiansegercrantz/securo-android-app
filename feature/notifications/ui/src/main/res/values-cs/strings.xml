@@ -45,4 +45,34 @@
     <string name="feature_notifications_ui_kind_group_expense">Výdaje sdílené s vámi</string>
     <string name="feature_notifications_ui_kind_group_payment">Platby ve vašich skupinách</string>
     <string name="feature_notifications_ui_kind_backup">Neúspěšné plánované zálohy</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Kategorie ke kontrole: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">Agent navrhl kategorie pro transakce, které nezachytilo žádné pravidlo.</string>
+    <string name="feature_notifications_ui_quota_title">Váš účet překračuje své limity</string>
+    <string name="feature_notifications_ui_quota_title_from">Váš účet překračuje své limity. Platí to od %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">Synchronizace s bankou je pozastavena, dokud se nevejdete do limitu.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Osobní prostory: %1$d z %2$d, odeberte %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Firemní prostory: %1$d z %2$d, odeberte %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Bankovní připojení: %1$d z %2$d, odeberte %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Členové v prostoru: %1$d z %2$d, odeberte %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Váš účet bude uzavřen %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">Do té doby můžete vše číst a exportovat, ale nic nelze měnit.</string>
+    <string name="feature_notifications_ui_routine_detail">Rutina: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Pokud některá z nich ve skutečnosti opakovaná není, můžete ji smazat.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Kategorie navržené agentem</string>
+    <string name="feature_notifications_ui_kind_quota">Limity účtu</string>
+    <string name="feature_notifications_ui_kind_account_closing">Uzavření účtu</string>
+    <string name="feature_notifications_ui_kind_routine">Rutiny</string>
+    <string name="feature_notifications_ui_kind_detected">Rozpoznané opakované položky</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Váš asistent našel ve vašich transakcích vzory a vytvořil %1$d opakovanou položku.</item>
+        <item quantity="few">Váš asistent našel ve vašich transakcích vzory a vytvořil %1$d opakované položky.</item>
+        <item quantity="many">Váš asistent našel ve vašich transakcích vzory a vytvořil %1$d opakované položky.</item>
+        <item quantity="other">Váš asistent našel ve vašich transakcích vzory a vytvořil %1$d opakovaných položek.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">Našli jsme ve vašich transakcích vzory a vytvořili %1$d opakovanou položku.</item>
+        <item quantity="few">Našli jsme ve vašich transakcích vzory a vytvořili %1$d opakované položky.</item>
+        <item quantity="many">Našli jsme ve vašich transakcích vzory a vytvořili %1$d opakované položky.</item>
+        <item quantity="other">Našli jsme ve vašich transakcích vzory a vytvořili %1$d opakovaných položek.</item>
+    </plurals>
 </resources>

@@ -6,6 +6,7 @@ import com.usesecuro.feature.notifications.repositoryapi.NotificationPreference
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.notifications.repositoryapi.PreferencesResult
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -36,8 +37,17 @@ class FakeNotificationsRepository : NotificationsRepository {
 
     override fun observeAvailable(): Flow<Boolean> = available
 
+    /** While true, [refresh] waits for [releaseRefresh], so a test can see the refresh in flight. */
+    var holdRefresh = false
+    private val gate = CompletableDeferred<Unit>()
+
+    fun releaseRefresh() {
+        gate.complete(Unit)
+    }
+
     override suspend fun refresh(): NotificationsError? {
         refreshes++
+        if (holdRefresh) gate.await()
         return nextRefreshError
     }
 

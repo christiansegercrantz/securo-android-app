@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">Met je gedeelde uitgaven</string>
     <string name="feature_notifications_ui_kind_group_payment">Betalingen in je groepen</string>
     <string name="feature_notifications_ui_kind_backup">Mislukte geplande back-ups</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Categorieën te bekijken: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">De agent stelde categorieën voor bij transacties die geen regel ving.</string>
+    <string name="feature_notifications_ui_quota_title">Je account zit boven zijn limieten</string>
+    <string name="feature_notifications_ui_quota_title_from">Je account zit boven zijn limieten. Dit gaat in op %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">Banksynchronisatie is gepauzeerd tot je binnen de limiet zit.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Persoonlijke werkruimtes: %1$d van %2$d, verwijder er %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Zakelijke werkruimtes: %1$d van %2$d, verwijder er %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Bankkoppelingen: %1$d van %2$d, verwijder er %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Leden in een werkruimte: %1$d van %2$d, verwijder er %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Je account wordt gesloten op %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">Tot dan kun je alles bekijken en exporteren, maar niets wijzigen.</string>
+    <string name="feature_notifications_ui_routine_detail">Routine: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Is er een niet echt terugkerend, dan kun je die verwijderen.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Categorieën voorgesteld door de agent</string>
+    <string name="feature_notifications_ui_kind_quota">Accountlimieten</string>
+    <string name="feature_notifications_ui_kind_account_closing">Account sluiten</string>
+    <string name="feature_notifications_ui_kind_routine">Routines</string>
+    <string name="feature_notifications_ui_kind_detected">Gedetecteerde terugkerende posten</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Je assistent vond patronen in je transacties en maakte %1$d terugkerende post aan.</item>
+        <item quantity="other">Je assistent vond patronen in je transacties en maakte %1$d terugkerende posten aan.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">We vonden patronen in je transacties en maakten %1$d terugkerende post aan.</item>
+        <item quantity="other">We vonden patronen in je transacties en maakten %1$d terugkerende posten aan.</item>
+    </plurals>
 </resources>

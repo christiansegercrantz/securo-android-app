@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">与你分摊的支出</string>
     <string name="feature_notifications_ui_kind_group_payment">群组中的付款</string>
     <string name="feature_notifications_ui_kind_backup">定时备份失败</string>
+    <string name="feature_notifications_ui_category_suggestions_title">待审核的分类:%1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">智能体为没有规则匹配的交易建议了分类。</string>
+    <string name="feature_notifications_ui_quota_title">你的账号已超出限额</string>
+    <string name="feature_notifications_ui_quota_title_from">你的账号已超出限额。自 %1$s 起生效</string>
+    <string name="feature_notifications_ui_quota_sync_paused">银行同步已暂停，直到你回到限额以内。</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">个人工作区：%1$d / %2$d，需移除 %3$d 个</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">企业工作区：%1$d / %2$d，需移除 %3$d 个</string>
+    <string name="feature_notifications_ui_quota_bank_connections">银行连接：%1$d / %2$d，需移除 %3$d 个</string>
+    <string name="feature_notifications_ui_quota_members">单个工作区成员：%1$d / %2$d，需移除 %3$d 位</string>
+    <string name="feature_notifications_ui_account_closing_title">您的账户将于 %1$s 关闭</string>
+    <string name="feature_notifications_ui_account_closing_detail">在此之前，您可以查看和导出所有内容，但无法进行任何更改。</string>
+    <string name="feature_notifications_ui_routine_detail">例行任务：%1$s</string>
+    <string name="feature_notifications_ui_detected_detail">如果其中有不是真正周期性的项目，您可以将其删除。</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">智能体建议的分类</string>
+    <string name="feature_notifications_ui_kind_quota">账号限额</string>
+    <string name="feature_notifications_ui_kind_account_closing">账户关闭</string>
+    <string name="feature_notifications_ui_kind_routine">例行任务</string>
+    <string name="feature_notifications_ui_kind_detected">已识别的周期项目</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">您的助手在交易中发现了规律，并创建了 %1$d 个周期项目。</item>
+        <item quantity="other">您的助手在交易中发现了规律，并创建了 %1$d 个周期项目。</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">我们在您的交易中发现了规律，并创建了 %1$d 个周期项目。</item>
+        <item quantity="other">我们在您的交易中发现了规律，并创建了 %1$d 个周期项目。</item>
+    </plurals>
 </resources>

@@ -8,6 +8,7 @@ import com.usesecuro.feature.rules.navigation.RuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
 import com.usesecuro.feature.rules.navigation.RuleSearchKey
 import com.usesecuro.feature.rules.navigation.RulesKey
+import com.usesecuro.feature.rules.navigation.RulesQueueKey
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 
@@ -19,6 +20,7 @@ class RulesNavigationModuleTest {
         val provider = entryProvider<NavKey> { install(NoNavigation) }
         listOf<NavKey>(
             RulesKey,
+            RulesQueueKey,
             RuleSearchKey,
             RuleEditorKey(),
             RuleEditorKey(ruleId = "rule", fromTransaction = RuleFromTransaction(description = "UBER")),

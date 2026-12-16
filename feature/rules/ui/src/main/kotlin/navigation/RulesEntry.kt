@@ -7,7 +7,9 @@ import com.usesecuro.feature.rules.navigation.MatchRuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleSearchKey
 import com.usesecuro.feature.rules.navigation.RulesKey
+import com.usesecuro.feature.rules.navigation.RulesQueueKey
 import com.usesecuro.feature.rules.ui.RulesRoute
+import com.usesecuro.feature.rules.ui.RulesTab
 import com.usesecuro.feature.rules.ui.editor.RuleEditorRoute
 import com.usesecuro.feature.rules.ui.matching.editor.MatchRuleEditorRoute
 import com.usesecuro.feature.rules.ui.search.RuleSearchRoute
@@ -22,6 +24,9 @@ internal fun EntryProviderScope<NavKey>.rulesEntry(
 ) {
     entry<RulesKey> {
         RulesRoute(onNavigate = navigate, onBack = back)
+    }
+    entry<RulesQueueKey> {
+        RulesRoute(onNavigate = navigate, onBack = back, initialTab = RulesTab.QUEUE)
     }
     entry<RuleSearchKey> {
         RuleSearchRoute(onOpenRule = { id -> navigate(RuleEditorKey(id)) }, onBack = back)

@@ -66,6 +66,47 @@ class NotificationMappersTest {
     }
 
     @Test
+    fun theAgentAndManagedAccountKinds() {
+        assertEquals(NotificationDetails.CategorySuggestions(5), details("category_suggestions", """{"count":5}"""))
+        assertEquals(
+            NotificationDetails.RecurringDetected(count = 2, byAssistant = true),
+            details("recurring_detected", """{"count":2,"recurring_ids":["r1","r2"],"trigger":"sync","assistant":true}"""),
+        )
+        assertEquals(
+            NotificationDetails.AccountClosing(LocalDate(2027, 1, 15)),
+            details("account_closing", """{"closing_on":"2027-01-15"}"""),
+        )
+        assertEquals(
+            NotificationDetails.AgentRoutine(routine = "Weekly review", title = "Spending is up 12% this week"),
+            details(
+                "agent_routine",
+                """{"routine_id":"rt1","run_id":"run1","agent_id":"a1","routine":"Weekly review","title":"Spending is up 12% this week"}""",
+            ),
+        )
+        // The limits' date is a moment (noon UTC is the same day on any phone); an unbounded limit has no maximum.
+        assertEquals(
+            NotificationDetails.QuotaExcess(
+                effectiveOn = LocalDate(2026, 12, 20),
+                inEffect = false,
+                syncPaused = false,
+                counters = listOf(
+                    NotificationDetails.QuotaCounter("max_bank_connections", current = 4, maximum = 2, excess = 2),
+                    NotificationDetails.QuotaCounter("max_members_per_workspace", current = 3, maximum = null, excess = 0),
+                ),
+            ),
+            details(
+                "quota_excess",
+                """{"effective_at":"2026-12-20T12:00:00+00:00","in_effect":false,"sync_paused":false,"counters":[""" +
+                    """{"counter":"max_bank_connections","current":4,"maximum":2,"excess":2},""" +
+                    """{"counter":"max_members_per_workspace","current":3,"maximum":null,"excess":0}]}""",
+            ),
+        )
+        // A routine without its title can't be said: shown without its words.
+        assertEquals(NotificationDetails.Unknown, details("agent_routine", """{"routine":"Weekly review"}"""))
+        assertEquals(NotificationDetails.Unknown, details("quota_excess", """{"effective_at":"soon","counters":[]}"""))
+    }
+
+    @Test
     fun oneSharedExpenseOrSeveralAtOnce() {
         assertEquals(
             NotificationDetails.GroupExpense(
@@ -127,6 +168,7 @@ class NotificationMappersTest {
         val dtos = listOf(
             NotificationPreferenceDto("budget_threshold", mapOf("in_app" to true)),
             NotificationPreferenceDto("backup_failed", mapOf("in_app" to false)),
+            NotificationPreferenceDto("recurring_detected", mapOf("in_app" to true)),
             // A kind newer than the app isn't offered.
             NotificationPreferenceDto("subscription_renewal", mapOf("in_app" to true)),
             // No in_app entry: on, Securo's default inside the app.
@@ -137,6 +179,7 @@ class NotificationMappersTest {
             listOf(
                 NotificationPreference(NotificationKind.BUDGET_THRESHOLD, enabled = true),
                 NotificationPreference(NotificationKind.BACKUP_FAILED, enabled = false),
+                NotificationPreference(NotificationKind.RECURRING_DETECTED, enabled = true),
                 NotificationPreference(NotificationKind.FLAG_OVERDUE, enabled = true),
             ),
             dtos.toPreferences(),

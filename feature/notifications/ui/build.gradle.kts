@@ -13,5 +13,6 @@ dependencies {
     implementation(projects.feature.invoices.navigation)
     implementation(projects.feature.recurring.navigation)
     implementation(projects.feature.rules.navigation)
+    implementation(projects.feature.settings.navigation)
     implementation(projects.feature.transactions.navigation)
 }

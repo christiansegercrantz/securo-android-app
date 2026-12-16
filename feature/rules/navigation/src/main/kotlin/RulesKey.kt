@@ -8,6 +8,13 @@ import kotlinx.serialization.Serializable
 data object RulesKey : NavKey
 
 /**
+ * Opens the rules on their Queue tab: the transfers and duplicates waiting for a decision. A
+ * notification about pending matches lands here, where they are decided (the web's /rules?tab=queue).
+ */
+@Serializable
+data object RulesQueueKey : NavKey
+
+/**
  * Opens the rule form: a new rule when [ruleId] is `null`. With [fromTransaction], a new rule starts
  * from that transaction (Securo's "Create rule"), and an existing one gets a condition matching its
  * description (Securo's "Add to existing rule").

@@ -135,4 +135,9 @@ private val NotificationKind.labelRes: Int
         NotificationKind.GROUP_EXPENSE -> R.string.feature_notifications_ui_kind_group_expense
         NotificationKind.GROUP_SETTLEMENT -> R.string.feature_notifications_ui_kind_group_payment
         NotificationKind.BACKUP_FAILED -> R.string.feature_notifications_ui_kind_backup
+        NotificationKind.CATEGORY_SUGGESTIONS -> R.string.feature_notifications_ui_kind_category_suggestions
+        NotificationKind.QUOTA_EXCESS -> R.string.feature_notifications_ui_kind_quota
+        NotificationKind.ACCOUNT_CLOSING -> R.string.feature_notifications_ui_kind_account_closing
+        NotificationKind.AGENT_ROUTINE -> R.string.feature_notifications_ui_kind_routine
+        NotificationKind.RECURRING_DETECTED -> R.string.feature_notifications_ui_kind_detected
     }

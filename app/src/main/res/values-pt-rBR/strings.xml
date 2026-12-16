@@ -37,6 +37,6 @@
     <string name="app_shortcut_income_long">Nova receita</string>
     <string name="app_shortcut_transfer">Transferir</string>
     <string name="app_shortcut_transfer_long">Nova transferência</string>
-    <string name="app_shortcut_search">Buscar</string>
-    <string name="app_shortcut_search_long">Buscar transações</string>
+    <string name="app_shortcut_search">Pesquisar</string>
+    <string name="app_shortcut_search_long">Pesquisar transações</string>
 </resources>

@@ -22,7 +22,7 @@
     <string name="core_ui_saved">Salvo</string>
     <string name="core_ui_clear">Limpar</string>
     <string name="core_ui_back">Voltar</string>
-    <string name="core_ui_search">Buscar</string>
+    <string name="core_ui_search">Pesquisar</string>
     <string name="core_ui_search_field">Pesquisar</string>
     <string name="core_ui_selected">Selecionado</string>
     <string name="core_ui_currency_title">Moedas</string>

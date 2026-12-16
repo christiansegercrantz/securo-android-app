@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -39,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
 import com.usesecuro.core.designsystem.theme.CappedFontScale
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -227,6 +228,11 @@ private fun StillNeeded(missing: List<String>) {
  * Real buttons, not two words in a corner: Cancel outlined and the action filled (the error color
  * when it destroys), each half the width so either is an easy thumb target. A notice's only button
  * takes the whole width.
+ *
+ * When either label doesn't fit on one line in its half ("Sign out and remove from this device",
+ * or any label in a longer language), the buttons stack, each the full width, the action on top
+ * and Cancel under it (Material 3's stacked dialog actions): a label never wraps inside a button,
+ * and the two never end up with different heights side by side.
  */
 @Composable
 private fun DialogButtons(
@@ -238,21 +244,10 @@ private fun DialogButtons(
     onDismissClick: () -> Unit,
 ) {
     val dims = MaterialTheme.dims
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = dims.spacing.xs),
-        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
-    ) {
-        if (dismissText != null) {
-            OutlinedButton(onClick = onDismissClick, modifier = Modifier.weight(1f)) {
-                Text(dismissText, textAlign = TextAlign.Center)
-            }
-        }
+    val confirm: @Composable () -> Unit = {
         Button(
             onClick = onConfirm,
             enabled = confirmEnabled,
-            modifier = Modifier.weight(1f),
             colors = if (destructive) {
                 ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
@@ -262,6 +257,67 @@ private fun DialogButtons(
                 ButtonDefaults.buttonColors()
             },
         ) { Text(confirmText, textAlign = TextAlign.Center) }
+    }
+    val dismiss: (@Composable () -> Unit)? = dismissText?.let { label ->
+        {
+            OutlinedButton(onClick = onDismissClick) { Text(label, textAlign = TextAlign.Center) }
+        }
+    }
+    DialogButtonsLayout(
+        spacing = dims.spacing.s,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = dims.spacing.xs),
+        confirm = confirm,
+        dismiss = dismiss,
+    )
+}
+
+/**
+ * Lays [confirm] and [dismiss] out side by side, half the width each, when both labels fit on one
+ * line there; otherwise one under the other, full width, [confirm] first. A lone [confirm] takes
+ * the whole width.
+ */
+@Composable
+private fun DialogButtonsLayout(
+    spacing: Dp,
+    confirm: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    dismiss: (@Composable () -> Unit)?,
+) {
+    Layout(
+        contents = listOf(confirm, dismiss ?: {}),
+        modifier = modifier,
+    ) { (confirmMeasurables, dismissMeasurables), constraints ->
+        val width = constraints.maxWidth
+        val gap = spacing.roundToPx()
+        val confirmButton = confirmMeasurables.first()
+        val dismissButton = dismissMeasurables.firstOrNull()
+        if (dismissButton == null) {
+            val placeable = confirmButton.measure(constraints.copy(minWidth = width))
+            return@Layout layout(width, placeable.height) { placeable.placeRelative(0, 0) }
+        }
+        val half = (width - gap) / 2
+        val fitsSideBySide = confirmButton.maxIntrinsicWidth(constraints.maxHeight) <= half &&
+            dismissButton.maxIntrinsicWidth(constraints.maxHeight) <= half
+        if (fitsSideBySide) {
+            val halfConstraints = constraints.copy(minWidth = half, maxWidth = half)
+            val dismissPlaceable = dismissButton.measure(halfConstraints)
+            val confirmPlaceable = confirmButton.measure(halfConstraints)
+            val height = maxOf(dismissPlaceable.height, confirmPlaceable.height)
+            layout(width, height) {
+                dismissPlaceable.placeRelative(0, (height - dismissPlaceable.height) / 2)
+                confirmPlaceable.placeRelative(width - half, (height - confirmPlaceable.height) / 2)
+            }
+        } else {
+            val fullConstraints = constraints.copy(minWidth = width, maxWidth = width, minHeight = 0)
+            val confirmPlaceable = confirmButton.measure(fullConstraints)
+            val dismissPlaceable = dismissButton.measure(fullConstraints)
+            layout(width, confirmPlaceable.height + gap + dismissPlaceable.height) {
+                confirmPlaceable.placeRelative(0, 0)
+                dismissPlaceable.placeRelative(0, confirmPlaceable.height + gap)
+            }
+        }
     }
 }
 
@@ -327,6 +383,22 @@ private fun SuccessDialogPreview() {
             onDismiss = {},
             dismissText = "View history",
             success = true,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun StackedButtonsDialogPreview() {
+    SecuroTheme {
+        SecuroAlertDialog(
+            title = "Delete your account",
+            text = "Only the server's administrator deletes accounts. Signing out erases everything this app keeps on the device.",
+            confirmText = "Sign out and remove from this device",
+            onConfirm = {},
+            onDismiss = {},
+            dismissText = "Close",
+            destructive = true,
         )
     }
 }

@@ -67,6 +67,7 @@ internal fun RulesRoute(
     onNavigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    initialTab: RulesTab = RulesTab.RULES,
     viewModel: RulesViewModel = hiltViewModel(),
     matchingViewModel: MatchingViewModel = hiltViewModel(),
 ) {
@@ -129,6 +130,7 @@ internal fun RulesRoute(
         onNavigate = onNavigate,
         onBack = onBack,
         modifier = modifier,
+        initialTab = initialTab,
         matching = matching,
         matchingActions = MatchingActions(
             onRefreshSets = matchingViewModel::loadSets,
@@ -210,13 +212,14 @@ internal fun RulesScreen(
     onNavigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    initialTab: RulesTab = RulesTab.RULES,
     matching: MatchingUiState = MatchingUiState(),
     matchingActions: MatchingActions = MatchingActions(),
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     // The tabs are pages: swiping the content moves between them, like tapping a tab.
-    val pagerState = rememberPagerState { RulesTab.entries.size }
+    val pagerState = rememberPagerState(initialPage = initialTab.ordinal) { RulesTab.entries.size }
     val scope = rememberCoroutineScope()
     val tab = RulesTab.entries[pagerState.currentPage]
     var deletingMatch by remember { mutableStateOf<MatchRule?>(null) }

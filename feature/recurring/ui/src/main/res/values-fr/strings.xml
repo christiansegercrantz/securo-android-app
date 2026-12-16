@@ -95,6 +95,7 @@
     <string name="feature_recurring_ui_delete_title">Supprimer l\'opération récurrente ?</string>
     <string name="feature_recurring_ui_delete_body">La définition récurrente « %1$s » sera supprimée. Les opérations existantes resteront, mais perdront leur lien récurrent.</string>
     <string name="feature_recurring_ui_view_calendar">Calendrier</string>
+    <string name="feature_recurring_ui_calendar_title">Calendrier des récurrences</string>
     <string name="feature_recurring_ui_filter_income">Revenus</string>
     <string name="feature_recurring_ui_filter_expenses">Dépenses</string>
     <string name="feature_recurring_ui_filters">Filtres</string>

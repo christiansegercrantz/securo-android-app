@@ -8,6 +8,8 @@ import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.painter.Painter
@@ -109,6 +111,38 @@ internal class NotificationTextWriter(
             string(R.string.feature_notifications_ui_backup_detail, dateTime(details.failedAtEpochMillis)),
         )
 
+        is NotificationDetails.CategorySuggestions -> NotificationText(
+            string(R.string.feature_notifications_ui_category_suggestions_title, details.count),
+            string(R.string.feature_notifications_ui_category_suggestions_detail),
+        )
+
+        is NotificationDetails.QuotaExcess -> quotaExcess(details)
+
+        is NotificationDetails.AccountClosing -> NotificationText(
+            string(R.string.feature_notifications_ui_account_closing_title, date(details.closingOn)),
+            string(R.string.feature_notifications_ui_account_closing_detail),
+        )
+
+        // The title is the agent's own words, already in the person's language (ADR 0070).
+        is NotificationDetails.AgentRoutine -> NotificationText(
+            details.title,
+            string(R.string.feature_notifications_ui_routine_detail, details.routine),
+        )
+
+        // The assistant found them when agents are on; otherwise Securo did (ADR 0077).
+        is NotificationDetails.RecurringDetected -> NotificationText(
+            resources.getQuantityString(
+                if (details.byAssistant) {
+                    R.plurals.feature_notifications_ui_detected_assistant
+                } else {
+                    R.plurals.feature_notifications_ui_detected_neutral
+                },
+                details.count,
+                details.count,
+            ),
+            string(R.string.feature_notifications_ui_detected_detail),
+        )
+
         // A kind newer than this app: said without its words, so the rest still shows.
         NotificationDetails.Unknown -> NotificationText(string(R.string.feature_notifications_ui_unknown_title), null)
     }
@@ -127,6 +161,25 @@ internal class NotificationTextWriter(
                 string(R.string.feature_notifications_ui_group_share, details.group, amount(expense.share)),
             )
         }
+    }
+
+    /** One line per limit the account is above, like the web's; sync paused leads when it is. */
+    private fun quotaExcess(details: NotificationDetails.QuotaExcess): NotificationText {
+        val lines = details.counters.filter { it.excess > 0 }.mapNotNull { counter ->
+            QUOTA_LINES[counter.counter]?.let { string(it, counter.current, counter.maximum ?: 0, counter.excess) }
+        }
+        val detail = listOfNotNull(
+            string(R.string.feature_notifications_ui_quota_sync_paused).takeIf { details.syncPaused },
+            lines.joinToString(" · ").takeIf { it.isNotEmpty() },
+        ).joinToString(" ")
+        return NotificationText(
+            if (details.inEffect) {
+                string(R.string.feature_notifications_ui_quota_title)
+            } else {
+                string(R.string.feature_notifications_ui_quota_title_from, date(details.effectiveOn))
+            },
+            detail.ifEmpty { null },
+        )
     }
 
     private fun string(id: Int, vararg args: Any): String = resources.getString(id, *args)
@@ -158,6 +211,11 @@ internal val NotificationDetails.icon: Painter
         is NotificationDetails.InvoiceOverdue -> painterResource(SecuroIcons.Invoices)
         is NotificationDetails.GroupExpense, is NotificationDetails.GroupSettlement -> painterResource(SecuroIcons.Groups)
         is NotificationDetails.BackupFailed -> rememberVectorPainter(Icons.Rounded.CloudOff)
+        is NotificationDetails.CategorySuggestions -> painterResource(SecuroIcons.Categories)
+        is NotificationDetails.QuotaExcess -> rememberVectorPainter(Icons.Rounded.Speed)
+        is NotificationDetails.AccountClosing -> rememberVectorPainter(Icons.Rounded.EventBusy)
+        is NotificationDetails.AgentRoutine -> rememberVectorPainter(Icons.Rounded.Schedule)
+        is NotificationDetails.RecurringDetected -> painterResource(SecuroIcons.Repeat)
         NotificationDetails.Unknown -> rememberVectorPainter(Icons.Rounded.Notifications)
     }
 
@@ -171,6 +229,14 @@ internal fun NotificationDetails.BudgetThreshold.spentPercent(): Int =
     } else {
         threshold
     }
+
+/** The line for each limit a managed Securo counts; a limit newer than this app is left out. */
+private val QUOTA_LINES = mapOf(
+    "max_personal_workspaces" to R.string.feature_notifications_ui_quota_personal_workspaces,
+    "max_business_workspaces" to R.string.feature_notifications_ui_quota_business_workspaces,
+    "max_bank_connections" to R.string.feature_notifications_ui_quota_bank_connections,
+    "max_members_per_workspace" to R.string.feature_notifications_ui_quota_members,
+)
 
 /** A budget notification at 100% says "reached" rather than a percentage. */
 private const val FULL_BUDGET_PERCENT = 100

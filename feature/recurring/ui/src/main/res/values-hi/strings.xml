@@ -92,6 +92,7 @@
     <string name="feature_recurring_ui_delete_title">आवर्ती लेन-देन हटाएँ?</string>
     <string name="feature_recurring_ui_delete_body">आवर्ती परिभाषा \"%1$s\" हटा दी जाएगी। मौजूदा लेन-देन बने रहेंगे, पर उनका आवर्ती लिंक हट जाएगा।</string>
     <string name="feature_recurring_ui_view_calendar">कैलेंडर</string>
+    <string name="feature_recurring_ui_calendar_title">आवर्ती कैलेंडर</string>
     <string name="feature_recurring_ui_filter_income">आय</string>
     <string name="feature_recurring_ui_filter_expenses">खर्च</string>
     <string name="feature_recurring_ui_filters">फ़िल्टर</string>

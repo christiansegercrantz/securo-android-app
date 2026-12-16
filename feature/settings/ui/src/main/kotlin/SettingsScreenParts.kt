@@ -609,8 +609,12 @@ internal fun LazyListScope.transactionsAndAttachmentsSections(
     }
 }
 
-/** Preferences' About section. */
-internal fun LazyListScope.aboutSection(onOpenLicenses: () -> Unit) {
+/**
+ * Preferences' About section. The supported server range only means something to whoever runs
+ * their own server (it says which Securo to install next to this app): on the hosted Securo the
+ * team keeps the server in step with the app, so the row is left out there.
+ */
+internal fun LazyListScope.aboutSection(serverHost: String?, onOpenLicenses: () -> Unit) {
     item { SectionTitle(R.string.feature_settings_ui_section_about) }
     item {
         InfoRow(
@@ -619,6 +623,7 @@ internal fun LazyListScope.aboutSection(onOpenLicenses: () -> Unit) {
         )
     }
     item {
+        if (isHostedSecuro(serverHost)) return@item
         InfoRow(
             title = stringResource(R.string.feature_settings_ui_supported_server),
             subtitle = stringResource(

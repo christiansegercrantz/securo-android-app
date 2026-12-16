@@ -1,5 +1,6 @@
 package com.usesecuro.feature.recurring.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import androidx.compose.foundation.layout.Box
 import com.usesecuro.core.ui.progress.WorkingBar
 import com.usesecuro.core.designsystem.theme.listItemMotion
@@ -112,7 +113,7 @@ internal fun RecurringCalendarScreen(
         modifier = modifier,
         topBar = {
             SecuroTopAppBar(
-                title = stringResource(R.string.feature_recurring_ui_view_calendar),
+                title = stringResource(R.string.feature_recurring_ui_calendar_title),
                 onBack = onBack,
             )
         },
@@ -168,7 +169,7 @@ internal fun RecurringScreen(
         // Embedded under the host's bar, which handles the system bars; the content and the button
         // stop above the floating section bar.
         contentWindowInsets = if (embedded) {
-            WindowInsets(bottom = dims.layout.floatingNavBarClearance)
+            WindowInsets(bottom = floatingNavBarClearance())
         } else {
             ScaffoldDefaults.contentWindowInsets
         },

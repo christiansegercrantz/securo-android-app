@@ -92,6 +92,7 @@
     <string name="feature_recurring_ui_delete_title">Διαγραφή επαναλαμβανόμενης συναλλαγής;</string>
     <string name="feature_recurring_ui_delete_body">Ο ορισμός επανάληψης «%1$s» θα διαγραφεί. Οι υπάρχουσες συναλλαγές θα παραμείνουν, αλλά χωρίς τη σύνδεση επανάληψης.</string>
     <string name="feature_recurring_ui_view_calendar">Ημερολόγιο</string>
+    <string name="feature_recurring_ui_calendar_title">Ημερολόγιο επαναλαμβανόμενων</string>
     <string name="feature_recurring_ui_filter_income">Έσοδα</string>
     <string name="feature_recurring_ui_filter_expenses">Έξοδα</string>
     <string name="feature_recurring_ui_filters">Φίλτρα</string>

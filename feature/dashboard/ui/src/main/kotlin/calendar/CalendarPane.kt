@@ -1,5 +1,6 @@
 package com.usesecuro.feature.dashboard.ui.calendar
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import com.usesecuro.core.ui.sheet.SheetChipGroup
 import com.usesecuro.core.ui.sheet.SheetBody
 import com.usesecuro.core.ui.sheet.SheetChoice
@@ -101,7 +102,7 @@ internal fun CalendarPane(
 ) {
     val dims = MaterialTheme.dims
     // Room for the Add / Ask buttons and the floating bar.
-    val bottom = dims.layout.calendarClearance + dims.layout.floatingNavBarClearance
+    val bottom = dims.layout.calendarClearance + floatingNavBarClearance()
     SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = actions.onRefresh,

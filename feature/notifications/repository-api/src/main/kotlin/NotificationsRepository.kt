@@ -93,6 +93,32 @@ sealed interface NotificationDetails {
 
     data class BackupFailed(val failedAtEpochMillis: Long) : NotificationDetails
 
+    /** Categories the agent suggested for transactions no rule matched, waiting for a decision. */
+    data class CategorySuggestions(val count: Int) : NotificationDetails
+
+    /**
+     * The account is above a limit of the managed Securo it runs on: from [effectiveOn], or already
+     * ([inEffect]); bank sync stops while [syncPaused]. [counters] are the limits it is above.
+     */
+    data class QuotaExcess(
+        val effectiveOn: LocalDate,
+        val inEffect: Boolean,
+        val syncPaused: Boolean,
+        val counters: List<QuotaCounter>,
+    ) : NotificationDetails
+
+    /** One limit the account is above: [current] of [maximum], [excess] to remove to fit. */
+    data class QuotaCounter(val counter: String, val current: Int, val maximum: Int?, val excess: Int)
+
+    /** The account closes on [closingOn]; until then everything reads and exports, nothing changes. */
+    data class AccountClosing(val closingOn: LocalDate) : NotificationDetails
+
+    /** An agent's routine reported something: [title] in the agent's own words, from [routine]. */
+    data class AgentRoutine(val routine: String, val title: String) : NotificationDetails
+
+    /** Recurring items created from patterns in the transactions, by the assistant or by Securo. */
+    data class RecurringDetected(val count: Int, val byAssistant: Boolean) : NotificationDetails
+
     /** A kind newer than this app, or facts it can't read: shown without its words. */
     data object Unknown : NotificationDetails
 }
@@ -126,6 +152,11 @@ enum class NotificationKind(val wireName: String) {
     GROUP_EXPENSE("group_expense"),
     GROUP_SETTLEMENT("group_settlement"),
     BACKUP_FAILED("backup_failed"),
+    CATEGORY_SUGGESTIONS("category_suggestions"),
+    QUOTA_EXCESS("quota_excess"),
+    ACCOUNT_CLOSING("account_closing"),
+    AGENT_ROUTINE("agent_routine"),
+    RECURRING_DETECTED("recurring_detected"),
     ;
 
     companion object {

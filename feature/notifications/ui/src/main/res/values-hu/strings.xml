@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">Veled megosztott kiadások</string>
     <string name="feature_notifications_ui_kind_group_payment">Fizetések a csoportjaidban</string>
     <string name="feature_notifications_ui_kind_backup">Sikertelen ütemezett biztonsági mentések</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Átnézendő kategóriák: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">Az ügynök kategóriát javasolt olyan tranzakciókhoz, amelyekre egyik szabály sem illett.</string>
+    <string name="feature_notifications_ui_quota_title">A fiókod túllépi a korlátait</string>
+    <string name="feature_notifications_ui_quota_title_from">A fiókod túllépi a korlátait. Ez %1$s naptól lép életbe</string>
+    <string name="feature_notifications_ui_quota_sync_paused">A banki szinkronizálás szünetel, amíg a korláton belülre nem kerülsz.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Személyes munkaterületek: %1$d / %2$d, távolíts el %3$d darabot</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Üzleti munkaterületek: %1$d / %2$d, távolíts el %3$d darabot</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Banki kapcsolatok: %1$d / %2$d, távolíts el %3$d darabot</string>
+    <string name="feature_notifications_ui_quota_members">Tagok egy munkaterületen: %1$d / %2$d, távolíts el %3$d főt</string>
+    <string name="feature_notifications_ui_account_closing_title">A fiókja %1$s napon megszűnik</string>
+    <string name="feature_notifications_ui_account_closing_detail">Addig mindent megtekinthet és exportálhat, de semmi sem módosítható.</string>
+    <string name="feature_notifications_ui_routine_detail">Rutin: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Ha valamelyik nem igazán ismétlődő, törölheted.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Az ügynök által javasolt kategóriák</string>
+    <string name="feature_notifications_ui_kind_quota">Fiókkorlátok</string>
+    <string name="feature_notifications_ui_kind_account_closing">Fiók megszüntetése</string>
+    <string name="feature_notifications_ui_kind_routine">Rutinok</string>
+    <string name="feature_notifications_ui_kind_detected">Felismert ismétlődő tételek</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Az asszisztensed mintákat talált a tranzakcióidban, és létrehozott %1$d ismétlődő tételt.</item>
+        <item quantity="other">Az asszisztensed mintákat talált a tranzakcióidban, és létrehozott %1$d ismétlődő tételt.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">Mintákat találtunk a tranzakcióidban, és létrehoztunk %1$d ismétlődő tételt.</item>
+        <item quantity="other">Mintákat találtunk a tranzakcióidban, és létrehoztunk %1$d ismétlődő tételt.</item>
+    </plurals>
 </resources>

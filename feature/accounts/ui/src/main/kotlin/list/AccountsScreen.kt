@@ -1,5 +1,6 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.Add
@@ -227,7 +228,7 @@ private fun AccountsList(
     val rows: LazyListScope.() -> Unit = {
         accountRows(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, onOpenConnections)
     }
-    val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+    val bottom = dims.layout.fabClearance + floatingNavBarClearance()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val netWorth = uiState.netWorth
         if (maxWidth >= dims.layout.twoColumnMinWidth) {

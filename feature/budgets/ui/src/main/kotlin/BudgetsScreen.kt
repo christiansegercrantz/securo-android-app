@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.EditCalendar
 import androidx.compose.material.icons.Icons
@@ -221,7 +222,7 @@ internal fun BudgetsScreen(
                     } else {
                         dims.contentSidePadding(maxWidth).coerceAtLeast(dims.spacing.l)
                     }
-                    val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+                    val bottom = dims.layout.fabClearance + floatingNavBarClearance()
                     // The page left under the month strip, for an empty month's message to center in.
                     val emptyHeight = (maxHeight - dims.spacing.s - bottom).coerceAtLeast(0.dp)
                     val gridState = rememberLazyGridState()
@@ -258,8 +259,7 @@ internal fun BudgetsScreen(
                                 key = BudgetsScreenKeys.EMPTY.key,
                                 span = FullLine,
                             ) {
-                                // No "Budgets" heading over nothing: its options sit under the message,
-                                // centered in the whole page.
+                                // No "Budgets" heading over nothing: its options sit under the message.
                                 BudgetsEmptyState(
                                     onAdd = { onOpenEditor(BudgetEditorKey(month)) },
                                     modifier = Modifier.heightIn(min = emptyHeight),

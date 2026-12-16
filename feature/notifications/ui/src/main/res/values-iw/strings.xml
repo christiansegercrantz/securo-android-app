@@ -45,4 +45,32 @@
     <string name="feature_notifications_ui_kind_group_expense">הוצאות ששותפו איתכם</string>
     <string name="feature_notifications_ui_kind_group_payment">תשלומים בקבוצות שלכם</string>
     <string name="feature_notifications_ui_kind_backup">גיבויים מתוזמנים שנכשלו</string>
+    <string name="feature_notifications_ui_category_suggestions_title">קטגוריות לבדיקה: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">הסוכן הציע קטגוריות לעסקאות שאף כלל לא תפס.</string>
+    <string name="feature_notifications_ui_quota_title">החשבון שלך חורג מהמגבלות שלו</string>
+    <string name="feature_notifications_ui_quota_title_from">החשבון שלך חורג מהמגבלות שלו. זה נכנס לתוקף ב-%1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">סנכרון הבנק מושהה עד שתהיה בתוך המגבלה.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">סביבות עבודה אישיות: %1$d מתוך %2$d, יש להסיר %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">סביבות עבודה עסקיות: %1$d מתוך %2$d, יש להסיר %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">חיבורי בנק: %1$d מתוך %2$d, יש להסיר %3$d</string>
+    <string name="feature_notifications_ui_quota_members">חברים בסביבת עבודה: %1$d מתוך %2$d, יש להסיר %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">החשבון שלך ייסגר ב-%1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">עד אז אפשר לקרוא ולייצא הכול, אבל אי אפשר לשנות דבר.</string>
+    <string name="feature_notifications_ui_routine_detail">שגרה: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">אם אחד מהם לא באמת חוזר, אפשר למחוק אותו.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">קטגוריות שהסוכן הציע</string>
+    <string name="feature_notifications_ui_kind_quota">מגבלות החשבון</string>
+    <string name="feature_notifications_ui_kind_account_closing">סגירת החשבון</string>
+    <string name="feature_notifications_ui_kind_routine">שגרות</string>
+    <string name="feature_notifications_ui_kind_detected">פריטים חוזרים שזוהו</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">העוזר שלך מצא דפוסים בתנועות שלך ויצר פריט חוזר %1$d.</item>
+        <item quantity="two">העוזר שלך מצא דפוסים בתנועות שלך ויצר %1$d פריטים חוזרים.</item>
+        <item quantity="other">העוזר שלך מצא דפוסים בתנועות שלך ויצר %1$d פריטים חוזרים.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">מצאנו דפוסים בתנועות שלך ויצרנו פריט חוזר %1$d.</item>
+        <item quantity="two">מצאנו דפוסים בתנועות שלך ויצרנו %1$d פריטים חוזרים.</item>
+        <item quantity="other">מצאנו דפוסים בתנועות שלך ויצרנו %1$d פריטים חוזרים.</item>
+    </plurals>
 </resources>

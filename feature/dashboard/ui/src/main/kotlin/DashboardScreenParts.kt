@@ -1,5 +1,6 @@
 package com.usesecuro.feature.dashboard.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
@@ -108,7 +109,7 @@ internal fun MonthContent(
                     start = dims.spacing.l,
                     top = dims.spacing.s,
                     end = dims.spacing.l,
-                    bottom = dims.layout.fabClearanceCompact + dims.layout.floatingNavBarClearance
+                    bottom = dims.layout.fabClearanceCompact + floatingNavBarClearance()
                 ),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -174,7 +175,7 @@ private fun DashboardColumns(
             start = sidePadding,
             top = dims.spacing.s,
             end = sidePadding,
-            bottom = dims.layout.fabClearanceCompact + dims.layout.floatingNavBarClearance
+            bottom = dims.layout.fabClearanceCompact + floatingNavBarClearance()
         ),
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),

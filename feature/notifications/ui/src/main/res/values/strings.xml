@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">Expenses shared with you</string>
     <string name="feature_notifications_ui_kind_group_payment">Payments in your groups</string>
     <string name="feature_notifications_ui_kind_backup">Failed scheduled backups</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Categories to review: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">The agent suggested categories for transactions no rule matched.</string>
+    <string name="feature_notifications_ui_quota_title">Your account is above its limits</string>
+    <string name="feature_notifications_ui_quota_title_from">Your account is above its limits. This takes effect on %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">Bank sync is paused until you are within your limit.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Personal workspaces: %1$d of %2$d, remove %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Business workspaces: %1$d of %2$d, remove %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Bank connections: %1$d of %2$d, remove %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Members in a workspace: %1$d of %2$d, remove %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Your account closes on %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">Until then you can read and export everything, but nothing can be changed.</string>
+    <string name="feature_notifications_ui_routine_detail">Routine: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">If any of them isn\'t really recurring, you can delete it.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Categories suggested by the agent</string>
+    <string name="feature_notifications_ui_kind_quota">Account limits</string>
+    <string name="feature_notifications_ui_kind_account_closing">Account closing</string>
+    <string name="feature_notifications_ui_kind_routine">Routines</string>
+    <string name="feature_notifications_ui_kind_detected">Detected recurring</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Your assistant found patterns in your transactions and created %1$d recurring item.</item>
+        <item quantity="other">Your assistant found patterns in your transactions and created %1$d recurring items.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">We found patterns in your transactions and created %1$d recurring item.</item>
+        <item quantity="other">We found patterns in your transactions and created %1$d recurring items.</item>
+    </plurals>
 </resources>

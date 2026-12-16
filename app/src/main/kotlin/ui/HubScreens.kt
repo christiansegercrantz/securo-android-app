@@ -1,5 +1,6 @@
 package com.usesecuro.securoapp.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import com.usesecuro.core.ui.transition.selectionFade
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.rememberUpdatedState
@@ -149,7 +150,7 @@ internal fun HubList(groups: List<HubGroup>, onOpen: (NavKey) -> Unit, modifier:
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             // Wide windows (a tablet in landscape): square-like tiles under each section's heading.
-            HubTiles(shown, onOpen, bottom = dims.spacing.l + dims.layout.floatingNavBarClearance)
+            HubTiles(shown, onOpen, bottom = dims.spacing.l + floatingNavBarClearance())
             return@BoxWithConstraints
         }
         val scroll = rememberScrollState()
@@ -162,7 +163,7 @@ internal fun HubList(groups: List<HubGroup>, onOpen: (NavKey) -> Unit, modifier:
                     start = dims.spacing.l,
                     top = dims.spacing.l,
                     end = dims.spacing.l,
-                    bottom = dims.spacing.l + dims.layout.floatingNavBarClearance
+                    bottom = dims.spacing.l + floatingNavBarClearance()
                 ),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
         ) {

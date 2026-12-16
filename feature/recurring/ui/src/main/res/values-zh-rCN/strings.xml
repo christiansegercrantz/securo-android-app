@@ -89,6 +89,7 @@
     <string name="feature_recurring_ui_delete_title">删除周期性交易？</string>
     <string name="feature_recurring_ui_delete_body">周期性交易“%1$s”将被删除。已有交易会保留，但不再与其关联。</string>
     <string name="feature_recurring_ui_view_calendar">日历</string>
+    <string name="feature_recurring_ui_calendar_title">周期性交易日历</string>
     <string name="feature_recurring_ui_filter_income">收入</string>
     <string name="feature_recurring_ui_filter_expenses">支出</string>
     <string name="feature_recurring_ui_filters">筛选</string>

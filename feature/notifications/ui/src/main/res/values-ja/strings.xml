@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">あなたと共有された支出</string>
     <string name="feature_notifications_ui_kind_group_payment">グループ内の支払い</string>
     <string name="feature_notifications_ui_kind_backup">失敗したスケジュールバックアップ</string>
+    <string name="feature_notifications_ui_category_suggestions_title">確認待ちのカテゴリ: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">どのルールにも一致しなかった取引に、エージェントがカテゴリを提案しました。</string>
+    <string name="feature_notifications_ui_quota_title">アカウントが上限を超えています</string>
+    <string name="feature_notifications_ui_quota_title_from">アカウントが上限を超えています。%1$s から適用されます</string>
+    <string name="feature_notifications_ui_quota_sync_paused">上限内に収まるまで、銀行の同期は一時停止されています。</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">個人ワークスペース: %1$d / %2$d、%3$d 件を削除してください</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">ビジネスワークスペース: %1$d / %2$d、%3$d 件を削除してください</string>
+    <string name="feature_notifications_ui_quota_bank_connections">銀行連携: %1$d / %2$d、%3$d 件を削除してください</string>
+    <string name="feature_notifications_ui_quota_members">ワークスペースのメンバー: %1$d / %2$d、%3$d 人を削除してください</string>
+    <string name="feature_notifications_ui_account_closing_title">このアカウントは %1$s に閉鎖されます</string>
+    <string name="feature_notifications_ui_account_closing_detail">それまではすべて閲覧・エクスポートできますが、変更はできません。</string>
+    <string name="feature_notifications_ui_routine_detail">ルーティン: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">実際には定期的でないものがあれば、削除できます。</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">エージェントが提案したカテゴリ</string>
+    <string name="feature_notifications_ui_kind_quota">アカウントの上限</string>
+    <string name="feature_notifications_ui_kind_account_closing">アカウントの閉鎖</string>
+    <string name="feature_notifications_ui_kind_routine">ルーティン</string>
+    <string name="feature_notifications_ui_kind_detected">検出された定期項目</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">アシスタントが取引のパターンを見つけ、定期項目を%1$d件作成しました。</item>
+        <item quantity="other">アシスタントが取引のパターンを見つけ、定期項目を%1$d件作成しました。</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">取引のパターンが見つかり、定期項目を%1$d件作成しました。</item>
+        <item quantity="other">取引のパターンが見つかり、定期項目を%1$d件作成しました。</item>
+    </plurals>
 </resources>

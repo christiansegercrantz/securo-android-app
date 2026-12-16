@@ -45,4 +45,30 @@
     <string name="feature_notifications_ui_kind_group_expense">Έξοδα που μοιράστηκαν μαζί σας</string>
     <string name="feature_notifications_ui_kind_group_payment">Πληρωμές στις ομάδες σας</string>
     <string name="feature_notifications_ui_kind_backup">Αποτυχημένα προγραμματισμένα αντίγραφα ασφαλείας</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Κατηγορίες για έλεγχο: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">Ο πράκτορας πρότεινε κατηγορίες για συναλλαγές που δεν κάλυψε κανένας κανόνας.</string>
+    <string name="feature_notifications_ui_quota_title">Ο λογαριασμός σας ξεπερνά τα όριά του</string>
+    <string name="feature_notifications_ui_quota_title_from">Ο λογαριασμός σας ξεπερνά τα όριά του. Αυτό ισχύει από %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">Ο τραπεζικός συγχρονισμός είναι σε παύση μέχρι να είστε εντός του ορίου.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Προσωπικοί χώροι: %1$d από %2$d, αφαιρέστε %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Επαγγελματικοί χώροι: %1$d από %2$d, αφαιρέστε %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Τραπεζικές συνδέσεις: %1$d από %2$d, αφαιρέστε %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Μέλη σε έναν χώρο: %1$d από %2$d, αφαιρέστε %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Ο λογαριασμός σας κλείνει στις %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">Μέχρι τότε μπορείτε να διαβάζετε και να εξάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
+    <string name="feature_notifications_ui_routine_detail">Ρουτίνα: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Αν κάποιο δεν είναι πραγματικά επαναλαμβανόμενο, μπορείτε να το διαγράψετε.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Κατηγορίες που προτείνει ο πράκτορας</string>
+    <string name="feature_notifications_ui_kind_quota">Όρια λογαριασμού</string>
+    <string name="feature_notifications_ui_kind_account_closing">Κλείσιμο λογαριασμού</string>
+    <string name="feature_notifications_ui_kind_routine">Ρουτίνες</string>
+    <string name="feature_notifications_ui_kind_detected">Επαναλαμβανόμενα που εντοπίστηκαν</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Ο βοηθός σας βρήκε μοτίβα στις συναλλαγές σας και δημιούργησε %1$d επαναλαμβανόμενο στοιχείο.</item>
+        <item quantity="other">Ο βοηθός σας βρήκε μοτίβα στις συναλλαγές σας και δημιούργησε %1$d επαναλαμβανόμενα στοιχεία.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">Βρήκαμε μοτίβα στις συναλλαγές σας και δημιουργήσαμε %1$d επαναλαμβανόμενο στοιχείο.</item>
+        <item quantity="other">Βρήκαμε μοτίβα στις συναλλαγές σας και δημιουργήσαμε %1$d επαναλαμβανόμενα στοιχεία.</item>
+    </plurals>
 </resources>

@@ -45,4 +45,32 @@
     <string name="feature_notifications_ui_kind_group_expense">Gastos compartidos contigo</string>
     <string name="feature_notifications_ui_kind_group_payment">Pagos en tus grupos</string>
     <string name="feature_notifications_ui_kind_backup">Copias de seguridad programadas fallidas</string>
+    <string name="feature_notifications_ui_category_suggestions_title">Categorías por revisar: %1$d</string>
+    <string name="feature_notifications_ui_category_suggestions_detail">El agente sugirió categorías para transacciones que ninguna regla cubrió.</string>
+    <string name="feature_notifications_ui_quota_title">Tu cuenta supera sus límites</string>
+    <string name="feature_notifications_ui_quota_title_from">Tu cuenta supera sus límites. Esto se aplica a partir del %1$s</string>
+    <string name="feature_notifications_ui_quota_sync_paused">La sincronización bancaria está en pausa hasta que estés dentro del límite.</string>
+    <string name="feature_notifications_ui_quota_personal_workspaces">Espacios personales: %1$d de %2$d, elimina %3$d</string>
+    <string name="feature_notifications_ui_quota_business_workspaces">Espacios de empresa: %1$d de %2$d, elimina %3$d</string>
+    <string name="feature_notifications_ui_quota_bank_connections">Conexiones bancarias: %1$d de %2$d, elimina %3$d</string>
+    <string name="feature_notifications_ui_quota_members">Miembros en un espacio: %1$d de %2$d, elimina %3$d</string>
+    <string name="feature_notifications_ui_account_closing_title">Tu cuenta se cerrará el %1$s</string>
+    <string name="feature_notifications_ui_account_closing_detail">Hasta entonces puedes leer y exportar todo, pero no se puede cambiar nada.</string>
+    <string name="feature_notifications_ui_routine_detail">Rutina: %1$s</string>
+    <string name="feature_notifications_ui_detected_detail">Si alguna no es realmente recurrente, puedes eliminarla.</string>
+    <string name="feature_notifications_ui_kind_category_suggestions">Categorías sugeridas por el agente</string>
+    <string name="feature_notifications_ui_kind_quota">Límites de la cuenta</string>
+    <string name="feature_notifications_ui_kind_account_closing">Cierre de la cuenta</string>
+    <string name="feature_notifications_ui_kind_routine">Rutinas</string>
+    <string name="feature_notifications_ui_kind_detected">Recurrencias detectadas</string>
+    <plurals name="feature_notifications_ui_detected_assistant">
+        <item quantity="one">Tu asistente encontró patrones en tus transacciones y creó %1$d recurrencia.</item>
+        <item quantity="many">Tu asistente encontró patrones en tus transacciones y creó %1$d recurrencias.</item>
+        <item quantity="other">Tu asistente encontró patrones en tus transacciones y creó %1$d recurrencias.</item>
+    </plurals>
+    <plurals name="feature_notifications_ui_detected_neutral">
+        <item quantity="one">Encontramos patrones en tus transacciones y creamos %1$d recurrencia.</item>
+        <item quantity="many">Encontramos patrones en tus transacciones y creamos %1$d recurrencias.</item>
+        <item quantity="other">Encontramos patrones en tus transacciones y creamos %1$d recurrencias.</item>
+    </plurals>
 </resources>

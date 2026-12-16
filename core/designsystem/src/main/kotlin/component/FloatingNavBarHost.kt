@@ -4,6 +4,14 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -34,8 +42,20 @@ fun FloatingNavBarHost(
     val dims = MaterialTheme.dims
     // The screens behind the floating bar, which shows them blurred (frosted glass).
     val backdrop = rememberGlassBackdrop()
+    // Edge to edge under the bar: while it shows, the screens don't stop above the system
+    // navigation bar (a strip of plain background under the floating bar); they run to the bottom
+    // edge and get that height back as part of the bar's clearance (LocalFloatingNavBarInset).
+    val navigationBar = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)
+    val navigationBarHeight = with(LocalDensity.current) { navigationBar.getBottom(this).toDp() }
     Box(modifier) {
-        content(Modifier.fillMaxSize().glassBackdropSource(backdrop))
+        CompositionLocalProvider(LocalFloatingNavBarInset provides if (showBar) navigationBarHeight else 0.dp) {
+            content(
+                Modifier
+                    .fillMaxSize()
+                    .then(if (showBar) Modifier.consumeWindowInsets(navigationBar) else Modifier)
+                    .glassBackdropSource(backdrop),
+            )
+        }
 
         // Only the main screens show the bar; it fades out for everything opened from them.
         AnimatedVisibility(

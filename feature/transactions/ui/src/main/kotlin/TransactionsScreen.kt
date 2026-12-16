@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.designsystem.component.floatingNavBarClearance
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
@@ -374,7 +375,7 @@ internal fun TransactionsScreen(
                             contentPadding = PaddingValues(
                                 start = side,
                                 end = side,
-                                bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+                                bottom = dims.layout.fabClearance + floatingNavBarClearance()
                             ),
                             horizontalArrangement = Arrangement.spacedBy(gap),
                             verticalArrangement = Arrangement.spacedBy(gap),

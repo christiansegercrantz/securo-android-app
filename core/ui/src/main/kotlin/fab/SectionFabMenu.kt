@@ -10,9 +10,9 @@ import com.usesecuro.core.ui.profile.agentFabAction
 
 /**
  * A section's first screen's FAB menu: the agent (it left the top bar for here), then [actions],
- * the last one nearest the button: with one action the agent is the second item from the button,
- * with more it's the last. With nothing to show (a view-only workspace on a server
- * without agents) there's no button at all.
+ * the last one nearest the button. With a single thing to offer (one action on a server without
+ * agents) it's that action's own extended FAB, no menu ([ExpandableFab]); with nothing to show (a
+ * view-only workspace on a server without agents) there's no button at all.
  */
 @Composable
 fun SectionFabMenu(
@@ -31,5 +31,14 @@ fun SectionFabMenu(
 private fun SectionFabMenuPreview() {
     SecuroTheme {
         SectionFabMenu(listOf(FabAction(Icons.Rounded.Add, "Add") {}))
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SectionFabSingleActionPreview() {
+    SecuroTheme {
+        // No agents on the server and one action: the action's own FAB, not a menu of one.
+        ExpandableFab(listOf(FabAction(Icons.Rounded.Add, "Add account") {}))
     }
 }

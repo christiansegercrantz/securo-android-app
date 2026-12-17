@@ -34,7 +34,7 @@ data class NotificationBellState(
 @Composable
 fun NotificationBellButton(modifier: Modifier = Modifier, inRail: Boolean = false) {
     val avatar = LocalProfileAvatar.current ?: return
-    if (avatar.shownInRail != inRail) return
+    if (avatar.actionsInRail != inRail) return
     val state = avatar.notificationBell ?: return
     val count = state.unreadCount
     val description = if (count > 0) {

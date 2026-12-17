@@ -43,6 +43,12 @@ data class ProfileAvatarState(
     val workspaceName: String? = null,
     /** On wide windows the navigation rail shows the avatar and the bell, so the top bars leave them out. */
     val shownInRail: Boolean = false,
+    /**
+     * Whether the rail also shows the agent and the bell under the avatar. On a short window (a phone
+     * in landscape) only the avatar fits there: the bell stays in the top bars and the agent in the
+     * FAB menu.
+     */
+    val actionsInRail: Boolean = shownInRail,
     /** The notifications bell beside the avatar; `null` when the server has no notifications (before 0.23). */
     val notificationBell: NotificationBellState? = null,
     /** The agent button beside the bell; `null` when the server runs without agents. */

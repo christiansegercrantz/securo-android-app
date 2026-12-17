@@ -28,3 +28,24 @@ private fun SecuroNavigationRailPreview() {
         }
     }
 }
+
+/** A phone in landscape: the rail is shorter than its sections, which scroll instead of falling off. */
+@PreviewLightDark
+@Composable
+private fun SecuroNavigationRailShortPreview() {
+    SecuroTheme {
+        Surface {
+            SecuroNavigationRail(
+                items = listOf(
+                    FloatingNavItem(SecuroIcons.Home, "Home", selectedIcon = SecuroIcons.Home),
+                    FloatingNavItem(SecuroIcons.AccountsOutlined, "Transactions", selectedIcon = SecuroIcons.Accounts),
+                    FloatingNavItem(SecuroIcons.BudgetsOutlined, "Budgets", selectedIcon = SecuroIcons.Budgets),
+                    FloatingNavItem(SecuroIcons.Setup, "Setup"),
+                ),
+                selectedIndex = 0,
+                onSelect = {},
+                modifier = Modifier.height(240.dp),
+            )
+        }
+    }
+}

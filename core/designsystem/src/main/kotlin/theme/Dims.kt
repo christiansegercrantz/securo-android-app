@@ -215,6 +215,12 @@ data class LayoutSizes(
     /** From this window width (medium: tablets, unfolded foldables) a rail replaces the floating bar. */
     val navigationRailMinWindowWidth: Dp = 600.dp,
     val navigationRailWidth: Dp = 88.dp,
+    /**
+     * From this window height the rail also holds the agent and the bell under the avatar. Shorter
+     * (Material's compact height: a phone in landscape) the sections would not fit under them, so
+     * the bell stays in the top bars and the agent in the FAB menu, as on a phone held upright.
+     */
+    val navigationRailActionsMinHeight: Dp = 480.dp,
     /** From this content width (expanded: tablets in landscape) the Dashboard's cards sit in two columns. */
     val twoColumnMinWidth: Dp = 840.dp,
     /** The widest two columns of cards get. */

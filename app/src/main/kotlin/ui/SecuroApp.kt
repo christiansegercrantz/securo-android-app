@@ -9,6 +9,9 @@ import com.usesecuro.core.ui.profile.ProfileAvatarButton
 import com.usesecuro.core.designsystem.theme.forNavigationRail
 import com.usesecuro.core.designsystem.theme.LocalDims
 import com.usesecuro.core.designsystem.component.SecuroNavigationRail
+import com.usesecuro.core.designsystem.component.navigationRailWindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -372,12 +375,16 @@ private fun MainSections(
                 .closesOpenFabMenuOnOutsideTap(openFabMenu)
         ) {
             if (maxWidth >= dims.layout.navigationRailMinWindowWidth) {
+                val actionsInRail = maxHeight >= dims.layout.navigationRailActionsMinHeight
                 // Tablets, unfolded foldables and desktop windows: a rail on the start side, shown on
                 // every screen (a detail opened from a section keeps the sections in reach).
                 Row(Modifier.fillMaxSize()) {
                     // The profile avatar and the notifications bell head the rail instead of every
-                    // section's top bar.
-                    val railAvatar = remember(avatar) { avatar.copy(shownInRail = true) }
+                    // section's top bar. On a short window (a phone in landscape) the four sections
+                    // wouldn't fit under all three, so the rail keeps only the avatar there.
+                    val railAvatar = remember(avatar, actionsInRail) {
+                        avatar.copy(shownInRail = true, actionsInRail = actionsInRail)
+                    }
                     CompositionLocalProvider(LocalProfileAvatar provides railAvatar) {
                         SecuroNavigationRail(
                             items = navItems,
@@ -395,7 +402,13 @@ private fun MainSections(
                         LocalDims provides dims.forNavigationRail(),
                         LocalProfileAvatar provides railAvatar,
                     ) {
-                        screens(Modifier.weight(1f).fillMaxHeight())
+                        // The rail already clears a start cutout: the screens don't leave it again.
+                        screens(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .consumeWindowInsets(navigationRailWindowInsets.only(WindowInsetsSides.Start))
+                        )
                     }
                 }
             } else {

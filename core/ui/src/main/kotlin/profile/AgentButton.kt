@@ -54,7 +54,7 @@ data class AgentButtonState(
 @Composable
 fun AgentButton(modifier: Modifier = Modifier, inRail: Boolean = false) {
     val avatar = LocalProfileAvatar.current ?: return
-    if (avatar.shownInRail != inRail) return
+    if (avatar.actionsInRail != inRail) return
     val state = avatar.agentButton ?: return
     val count = state.unreadCount
     val description = when {
@@ -89,7 +89,7 @@ fun AgentButton(modifier: Modifier = Modifier, inRail: Boolean = false) {
 fun agentFabAction(): FabAction? {
     val avatar = LocalProfileAvatar.current ?: return null
     // On wide windows (tablets) the rail already shows the agent ([AgentButton] with inRail).
-    if (avatar.shownInRail) return null
+    if (avatar.actionsInRail) return null
     val state = avatar.agentButton ?: return null
     return FabAction(Icons.Rounded.SmartToy, stringResource(R.string.core_ui_agent), state.onClick)
 }
